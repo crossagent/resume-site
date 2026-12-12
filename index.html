@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周笑宇｜技术策划负责人 · AI Agent 与研发效能</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: '#06090F',
+            panel: '#0C121E',
+            panelLight: '#121B2D',
+            cyanGlow: '#22D3EE',
+            amberGlow: '#F59E0B'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #06090F;
+      --cyan: #22D3EE;
+      --amber: #F59E0B;
+      --scroll-p: 0;
+      --mx: 0;
+      --my: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #E2E8F0;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle sci-fi grid backdrop for content sections */
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Hero Scroll-Driven Parallax Stage */
+    #hero-track {
+      position: relative;
+      height: 185vh;
+      width: 100%;
+    }
+
+    #hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: #05080E;
+      perspective: 1400px;
+    }
+
+    #parallax-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .p-layer {
+      position: absolute;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: box-shadow 0.5s ease, border-color 0.5s ease, background-color 0.5s ease;
+      pointer-events: none;
+    }
+
+    .p-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .p-layer-mid img,
+    .p-layer-near img {
+      object-position: center bottom;
+    }
+
+    /* Sandwiched typography layer */
+    .p-layer-type {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(4.25rem, 7.5vh, 5.5rem);
+      z-index: 20;
+    }
+
+    .hero-name-cn {
+      font-size: clamp(3.4rem, 9.8vw, 7.6rem);
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFFFFF 15%, #BAE6FD 65%, rgba(34, 211, 238, 0.55) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 12px 48px rgba(34, 211, 238, 0.22);
+      padding-left: 0.16em;
+    }
+
+    .hero-name-en {
+      font-size: clamp(0.9rem, 2.2vw, 1.55rem);
+      letter-spacing: 0.55em;
+      padding-left: 0.55em;
+      color: rgba(186, 230, 253, 0.72);
+      font-weight: 600;
+    }
+
+    /* Exploded 3D Layer Inspector Mode */
+    .layer-tag {
+      position: absolute;
+      top: 14%;
+      left: 7%;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(6, 9, 15, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #67E8F9;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+      white-space: nowrap;
+    }
+
+    #hero-stage.exploded #parallax-rig {
+      transform: scale(0.68) rotateY(-24deg) rotateX(10deg) translateX(4%);
+    }
+
+    #hero-stage.exploded .p-layer {
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(34, 211, 238, 0.08);
+      overflow: hidden;
+    }
+
+    #hero-stage.exploded .p-layer-type {
+      background: rgba(12, 18, 30, 0.28);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    #hero-stage.exploded .layer-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphism & 3D Tilt Cards */
+    .tilt-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(16, 24, 40, 0.82), rgba(9, 14, 24, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(34, 211, 238, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(34, 211, 238, 0.42);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.7), 0 0 24px rgba(34, 211, 238, 0.08);
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle animated pulse ring */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); opacity: 0; }
+      50% { opacity: 0.35; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .hud-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.45), transparent);
+      animation: scanline 7s linear infinite;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Print Stylesheet for clean PDF export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      #top-nav, #hero-track, .no-print, #toast {
+        display: none !important;
+      }
+      #print-header {
+        display: block !important;
+      }
+      .tilt-card, .glass-panel {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+        transform: none !important;
+        break-inside: avoid;
+      }
+      .text-slate-300, .text-slate-400, .text-slate-200 {
+        color: #334155 !important;
+      }
+      .text-white, .text-cyan-300, .text-cyan-400, .text-amber-400 {
+        color: #0F172A !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .project-panel {
+        display: block !important;
+        margin-bottom: 1rem !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #hero-track {
+        height: 145vh;
+      }
+      .p-layer-type {
+        padding-top: 6.2rem;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Print-only Clean Header -->
+  <div id="print-header" class="hidden p-6 border-b border-slate-300 mb-6">
+    <h1 class="text-3xl font-bold text-slate-900">周笑宇</h1>
+    <p class="text-sm text-slate-700 mt-1">求职意向：技术策划负责人 / 资深技术策划（玩法与工具链 / 研发效能方向）</p>
+    <p class="text-xs text-slate-600 mt-1">上海 ｜ 150273112@qq.com ｜ 江苏大学 · 计算机科学与技术（工学学士）</p>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/70 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#hero-track" class="flex items-center gap-2.5 text-sm font-mono font-semibold tracking-wider text-white hover:text-cyan-300 transition-colors shrink-0">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22D3EE]"></span>
+        <span>ZHOU.XY</span>
+        <span class="hidden sm:inline text-xs text-slate-400 font-normal">// TECH DESIGN LEAD</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide text-slate-300">
+        <a href="#hero-track" class="hover:text-cyan-300 transition-colors">视差首屏</a>
+        <a href="#advantages" class="hover:text-cyan-300 transition-colors">核心优势</a>
+        <a href="#projects" class="hover:text-cyan-300 transition-colors">重点项目</a>
+        <a href="#experience" class="hover:text-cyan-300 transition-colors">职业履历</a>
+        <a href="#skills" class="hover:text-cyan-300 transition-colors">专业技能</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-nav-explode" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-mono border border-cyan-400/35 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition-all flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">切片透视</span>
+        </button>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-all">
+          联系
+        </a>
+        <button id="btn-mobile-menu" type="button" aria-label="打开导航菜单" class="md:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-xl px-4 py-3 space-y-2 text-sm">
+      <a href="#hero-track" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-cyan-300">视差首屏</a>
+      <a href="#advantages" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-cyan-300">核心优势</a>
+      <a href="#projects" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-cyan-300">重点项目</a>
+      <a href="#experience" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-cyan-300">职业履历</a>
+      <a href="#skills" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-cyan-300">专业技能</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-cyan-300 font-medium">联系与导出</a>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="h-[2px] w-full bg-white/5">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400 transition-[width] duration-75"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO: NANO BANANA 3 LAYERED 2.5D PARALLAX STAGE                       -->
+  <!-- ===================================================================== -->
+  <section id="hero-track" aria-label="首屏多图层视差展示">
+    <div id="hero-stage">
+      <div class="hud-scanline"></div>
+
+      <!-- 4-Layer 3D Rig -->
+      <div id="parallax-rig">
+        <!-- Z-00: Background Engine Hall (Opaque) -->
+        <div id="layer-bg" class="p-layer p-layer-bg" style="z-index: 10;">
+          <img src="./assets/hero_bg.webp" alt="暗色科幻游戏引擎大厅远景层" />
+          <div class="absolute inset-0 bg-gradient-to-b from-obsidian/65 via-transparent to-obsidian/90"></div>
+          <span class="layer-tag">Z-00 // SCENE BACKGROUND</span>
+        </div>
+
+        <!-- Z-01: Sandwiched Giant Typography Layer -->
+        <div id="layer-type" class="p-layer p-layer-type" style="z-index: 20;">
+          <span class="layer-tag" style="border-color: rgba(245, 158, 11, 0.65); color: #FCD34D;">Z-01 // SANDWICHED TYPOGRAPHY</span>
+          <div class="flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-400/30 backdrop-blur-md mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-mono tracking-widest text-cyan-200 uppercase">
+              TECHNICAL DESIGN LEAD · AI AGENT PIPELINE · ENGINE PERFORMANCE
+            </span>
+          </div>
+          <h1 class="hero-name-cn select-none text-center">周笑宇</h1>
+          <p class="hero-name-en mt-2 select-none text-center">ZHOU XIAOYU</p>
+        </div>
+
+        <!-- Z-02: Midground Holographic Core (Transparent PNG/WebP Alpha) -->
+        <div id="layer-mid" class="p-layer p-layer-mid" style="z-index: 30;">
+          <img src="./assets/hero_mid.webp" alt="科幻全息引擎多面体核心与工作台透明中景层" />
+          <span class="layer-tag" style="top: 22%; left: 11%;">Z-02 // CORE MIDGROUND [ALPHA PNG]</span>
+        </div>
+
+        <!-- Z-03: Foreground Tactical Frame & Prisms (Transparent PNG/WebP Alpha) -->
+        <div id="layer-near" class="p-layer p-layer-near" style="z-index: 40;">
+          <img src="./assets/hero_near.webp" alt="近景机械视窗边缘与全息棱镜碎片透明前景层" />
+          <span class="layer-tag" style="top: 30%; left: 15%;">Z-03 // FOREGROUND FRAME [ALPHA PNG]</span>
+        </div>
+      </div>
+
+      <!-- Bottom Cinematic Gradient & HUD Control Deck -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent z-40"></div>
+
+      <div class="absolute inset-x-0 bottom-5 sm:bottom-8 z-50 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-end justify-between gap-4">
+          <!-- Positioning & Quick CTA -->
+          <div class="text-center md:text-left">
+            <p class="text-sm sm:text-base font-medium text-white tracking-wide">
+              技术策划负责人 / 资深技术策划
+              <span class="text-cyan-300 font-normal">· 玩法与工具链 / 研发效能方向</span>
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              上海 ｜ 腾讯 · 字节 · 沐瞳 · 无端 一线历练 ｜ AI Agent 研发效能 &amp; 端服性能总接口
+            </p>
+            <div class="mt-3.5 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+              <a href="#projects" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-all shadow-[0_0_24px_rgba(34,211,238,0.35)] flex items-center gap-1.5">
+                <span>浏览核心项目</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <button id="btn-hero-explode" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-900/85 hover:bg-slate-800 text-cyan-200 border border-cyan-400/35 backdrop-blur-md transition-all flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
+                <span id="explode-btn-label">3D 切片透视拆解</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Parallax Telemetry & Depth Control -->
+          <div class="bg-slate-950/80 border border-white/10 backdrop-blur-md rounded-xl px-3.5 py-2.5 flex items-center gap-4 text-[11px] font-mono text-slate-300">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-slate-500">PARALLAX ENGINE</span>
+              <span id="hud-telemetry" class="text-cyan-300">SCROLL 00% · TILT 0.0°, 0.0°</span>
+            </div>
+            <div class="h-7 w-px bg-white/10"></div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-slate-400">深度</span>
+              <button type="button" data-depth="0.5" class="depth-btn px-2 py-0.5 rounded text-[11px] border border-white/10 text-slate-400 hover:text-white">微</button>
+              <button type="button" data-depth="1" class="depth-btn px-2 py-0.5 rounded text-[11px] border border-cyan-400/60 bg-cyan-500/20 text-cyan-200">标准</button>
+              <button type="button" data-depth="1.65" class="depth-btn px-2 py-0.5 rounded text-[11px] border border-white/10 text-slate-400 hover:text-white">强</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 bg-obsidian tech-grid-bg">
+
+    <!-- KPI Impact Strip -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="tilt-card reveal rounded-2xl p-5">
+          <div class="flex items-center justify-between text-cyan-400 mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">AI TOOLCHAIN REACH</span>
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">160<span class="text-cyan-400">+</span></div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">生产级 AI Agent 工具链服务项目成员</p>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-5">
+          <div class="flex items-center justify-between text-amber-400 mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">PRODUCTION RUNS</span>
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">9,000<span class="text-amber-400">+</span></div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">AI 工具链累计运行（正式区真实任务 5,000+）</p>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-5">
+          <div class="flex items-center justify-between text-cyan-400 mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">CORE MODE DAU</span>
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">280<span class="text-xl text-cyan-400 font-bold">万+</span></div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">MLBB 自走棋模式 DAU（总 DAU 3,000万+）</p>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-5">
+          <div class="flex items-center justify-between text-amber-400 mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">SKILL PIPELINE</span>
+            <i data-lucide="zap" class="w-4 h-4"></i>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">50<span class="text-amber-400">%+</span></div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">自研技能工具提效 · 助力 iOS 畅销榜第 7</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Advantages -->
+    <section id="advantages" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="reveal mb-8 sm:mb-10">
+        <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">01 // CORE ADVANTAGES</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">个人优势与工程定位</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-4">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">核心玩法与工程底座</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            兼具创意设计与架构思维，擅长复杂规则建模与前置风险管控，大幅降低策划与技术团队的沟通返工。
+          </p>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-400/25 flex items-center justify-center text-amber-300 mb-4">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">工具链与 AI 研发提效</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            深耕多语言、分包及编辑器等研发管线，主导生产级 AI Agent 工具链落地（服务 160+ 成员，累计运行 9,000+ 次）。
+          </p>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-4">
+            <i data-lucide="gauge" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">性能管控侧总接口</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            统筹策划侧性能预算与全周期调优，具备引擎、客户端与服务端跨部门性能协同治理经验。
+          </p>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-400/25 flex items-center justify-center text-amber-300 mb-4">
+            <i data-lucide="trophy" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">头部大厂商业化验证</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            腾讯、字节、沐瞳一线历练，兼具 280 万 DAU 长线运营与 iOS 畅销榜第 7 战斗核心带队交付战绩。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Projects Interactive Showcase -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">02 // SIGNATURE PROJECTS</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">核心项目经历与落地成果</h2>
+        </div>
+        <button id="btn-toggle-all-projects" type="button" class="no-print self-start sm:self-auto px-3.5 py-1.5 rounded-lg text-xs font-mono border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition-colors">
+          展开全部 4 个项目
+        </button>
+      </div>
+
+      <!-- Project Switcher Tabs -->
+      <div id="project-tabs" class="no-print reveal grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6" role="tablist">
+        <button type="button" role="tab" data-project="p1" class="proj-tab text-left p-3.5 rounded-xl border border-cyan-400/60 bg-cyan-500/15 text-white transition-all">
+          <div class="text-[11px] font-mono text-cyan-300">01 · 杭州无端科技</div>
+          <div class="text-sm font-semibold mt-0.5">《失控进化》</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">AI 效能 · 性能管控 · 管线</div>
+        </button>
+        <button type="button" role="tab" data-project="p2" class="proj-tab text-left p-3.5 rounded-xl border border-white/10 bg-panel/70 text-slate-300 hover:border-white/25 transition-all">
+          <div class="text-[11px] font-mono text-slate-400">02 · 沐瞳科技</div>
+          <div class="text-sm font-semibold mt-0.5">MLBB Magic Chess</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">自走棋模式 · DAU 280万+</div>
+        </button>
+        <button type="button" role="tab" data-project="p3" class="proj-tab text-left p-3.5 rounded-xl border border-white/10 bg-panel/70 text-slate-300 hover:border-white/25 transition-all">
+          <div class="text-[11px] font-mono text-slate-400">03 · 字节跳动</div>
+          <div class="text-sm font-semibold mt-0.5">《花亦山心之月》</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">战斗底层 · 技能编辑器</div>
+        </button>
+        <button type="button" role="tab" data-project="p4" class="proj-tab text-left p-3.5 rounded-xl border border-white/10 bg-panel/70 text-slate-300 hover:border-white/25 transition-all">
+          <div class="text-[11px] font-mono text-slate-400">04 · 腾讯互娱</div>
+          <div class="text-sm font-semibold mt-0.5">《王牌NBA》&amp; 研究组</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">实时对抗 · 原型预研</div>
+        </button>
+      </div>
+
+      <!-- Project Panels -->
+      <div class="space-y-6">
+        <!-- Project 1 -->
+        <article id="panel-p1" class="project-panel tilt-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">杭州无端科技</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">技术策划</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-400/25">生存射击类项目</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">《失控进化》— 工具链、性能管控与 AI 效能专项</h3>
+            </div>
+            <div class="flex gap-3 text-right">
+              <div class="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-white/10">
+                <div class="text-lg font-bold text-cyan-300">5,000+</div>
+                <div class="text-[10px] font-mono text-slate-400">正式区真实 AI 任务</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-white/10">
+                <div class="text-lg font-bold text-amber-300">3,000+/月</div>
+                <div class="text-[10px] font-mono text-slate-400">改表 Agent 使用量</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5">
+              <div class="flex items-center gap-2 text-cyan-300 font-semibold text-sm mb-3">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span>端 / 服性能管控与持续调优</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <li>• 担任性能调优策划侧总接口人，统筹对接引擎、客户端与服务端团队。</li>
+                <li>• <strong class="text-white">客户端</strong>：协同设计画质分级、同屏实体管理与视距裁剪策略，负责参数制定与全周期调优。</li>
+                <li>• <strong class="text-white">服务端</strong>：协同设计实体数量控制与网络同步方案，把控帧率与带宽开销。</li>
+                <li>• 联合引擎及测试团队建立常态化性能测试 Case，梳理策划侧性能预算机制。</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl bg-slate-950/60 border border-cyan-400/20 p-5">
+              <div class="flex items-center gap-2 text-amber-300 font-semibold text-sm mb-3">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>AI 工具与流程效能落地</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <li>• <strong class="text-white">策划改表助手（月使用 3,000+）</strong>：动态识别关联表、秒级检索表结构/源数据并引入增量 Diff 审核，以「AI 规划 + 人工审核 + 确定性落表」保障正式区数据安全。</li>
+                <li>• <strong class="text-white">项目知识问答助手（月使用 2,000+）</strong>：打通策划文档与表结构研发知识检索，降低跨部门对齐成本。</li>
+                <li>• <strong class="text-white">策划案撰写辅助工具</strong>：基于项目规范快速生成结构化设计草稿。</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5">
+              <div class="flex items-center gap-2 text-cyan-300 font-semibold text-sm mb-3">
+                <i data-lucide="package" class="w-4 h-4"></i>
+                <span>基础支持系统与管线业绩</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <li>• 梳理<strong class="text-white">多语言本地化管线</strong>及配套工具，打通文本提取、翻译对齐与动态更新。</li>
+                <li>• 规划<strong class="text-white">资源下载分包与动态加载</strong>，主导资产入版配置规范与上架流程，压缩首包体积并把控下载转化率。</li>
+                <li>• 两款核心 AI Agent 在资产管理与跨分支合并场景稳定运行，累计真实业务任务突破 5,000+ 次。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article id="panel-p2" class="project-panel hidden tilt-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">沐瞳科技</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">核心模式主要负责人 / 资深战斗策划</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">《Mobile Legends: Bang Bang》Magic Chess</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">全球现象级 MOBA 手游（总 DAU 3,000 万+）核心独立玩法模块</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-right">
+              <div class="text-2xl font-extrabold text-cyan-300">280 万+</div>
+              <div class="text-[11px] font-mono text-slate-400">自走棋模式 DAU</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5">
+              <h4 class="text-sm font-semibold text-white mb-3">核心职责与系统架构</h4>
+              <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                <li>• 负责自走棋模式整体玩法规划、规则设计与全球多语言版本长线迭代。</li>
+                <li>• 搭建棋子战斗底层逻辑、英雄羁绊拓扑网络与局内经济数值模型。</li>
+                <li>• 梳理高频跨国发版下的逻辑回归测试与数据协同规范，保障高并发竞技平衡性与稳定性。</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-slate-950/60 border border-cyan-400/20 p-5 flex flex-col justify-center">
+              <h4 class="text-sm font-semibold text-cyan-300 mb-2">商业化与留存成果</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                推动 Magic Chess 自走棋模块达成 <strong class="text-white">日活跃用户（DAU）280 万+</strong>，成为这款总 DAU 3,000 万+ 全球顶级 MOBA 产品中最具黏性与留存贡献的核心玩法模式之一。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article id="panel-p3" class="project-panel hidden tilt-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">字节跳动</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">战斗组组长</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">《花亦山心之月》— 战斗底层与自研技能工具</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">字节跳动自研高品质国风策略卡牌手游</p>
+            </div>
+            <div class="flex gap-3 text-right">
+              <div class="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-400/30">
+                <div class="text-xl font-extrabold text-amber-300">iOS Top 7</div>
+                <div class="text-[10px] font-mono text-slate-400">畅销榜最高排名</div>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/30">
+                <div class="text-xl font-extrabold text-cyan-300">-50%+</div>
+                <div class="text-[10px] font-mono text-slate-400">单技能制作调试周期</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5">
+              <h4 class="text-sm font-semibold text-white mb-3">核心工作与工具建设</h4>
+              <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                <li>• 从 0 到 1 架构核心战斗底层，设计模块化、低耦合的技能管线与状态机（FSM）机制。</li>
+                <li>• <strong class="text-white">自研策略技能配置工具</strong>：打破复杂技能严重依赖程序开发的瓶颈，主导可视化配置与调试工具，使策划可自主配置复杂机制并即时联调。</li>
+                <li>• 带领 3 人战斗组推进角色表现与手感打磨，建立「设计 → 工具验证 → 闭环」标准。</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-slate-950/60 border border-amber-400/20 p-5 flex flex-col justify-center">
+              <h4 class="text-sm font-semibold text-amber-300 mb-2">项目业绩</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                自研技能配置工具将单技能制作与调试周期<strong class="text-white">缩短 50% 以上</strong>，大幅释放客户端程序生产力，助力产品上线后最高进入 <strong class="text-white">iOS 畅销榜第 7</strong>。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article id="panel-p4" class="project-panel hidden tilt-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">腾讯互娱</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300 border border-white/10">系统 / 数值策划 &amp; 游戏策划</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">《王牌NBA》&amp; 深圳游戏研究组</h3>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-right">
+              <div class="text-lg font-extrabold text-cyan-300">iOS 免费榜 #1</div>
+              <div class="text-[11px] font-mono text-amber-300">畅销榜前 10</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5">
+              <h4 class="text-sm font-semibold text-white mb-3">核心工作</h4>
+              <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                <li>• 负责《王牌NBA》核心实时对抗战斗机制、竞技排位系统及特训养成数值闭环构建。</li>
+                <li>• 在深圳游戏研究组拆解热门产品战斗与数值模型，带队完成横版过关 Demo 原型预研，并对接支持《全民突击》《变形金刚Online》等核心在研项目。</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-slate-950/60 border border-cyan-400/20 p-5 flex flex-col justify-center">
+              <h4 class="text-sm font-semibold text-cyan-300 mb-2">项目业绩</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                《王牌NBA》上线后斩获 <strong class="text-white">iOS 免费榜第一、畅销榜前 10</strong>，验证了强实时对抗系统的数值架构与体验平衡。
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Work Experience Timeline -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">03 // CAREER TIMELINE</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">工作经历</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="no-print flex flex-wrap gap-2" id="exp-filters">
+          <button type="button" data-filter="all" class="exp-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 transition-all">全部 (6)</button>
+          <button type="button" data-filter="ai" class="exp-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-white/25 transition-all">AI 与工具链</button>
+          <button type="button" data-filter="combat" class="exp-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-white/25 transition-all">战斗与玩法</button>
+          <button type="button" data-filter="perf" class="exp-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-white/25 transition-all">性能与底层</button>
+        </div>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l border-cyan-400/25 space-y-5" id="timeline-list">
+        <!-- 1. Wuduan -->
+        <div class="exp-item reveal relative tilt-card rounded-2xl p-5 sm:p-6" data-tags="ai perf">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-cyan-400 ring-4 ring-obsidian shadow-[0_0_12px_#22D3EE]"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-white">杭州无端科技 <span class="text-cyan-300 font-medium text-sm ml-1">｜ 技术策划</span></h3>
+            </div>
+            <span class="text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/25 px-2.5 py-0.5 rounded-full">2023.02 - 至今</span>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-300 leading-relaxed">
+            <li>• <strong class="text-white">策划工具与管线</strong>：主导项目多语言本地化管线、资源下载分包及资产入版配置与上架管理等核心工程工具与流程落地。</li>
+            <li>• <strong class="text-white">性能管控总接口</strong>：作为项目性能调优的策划侧总接口人，协同程序团队制定端/服性能管控策略，负责全周期参数调优与性能预算落地。</li>
+            <li>• <strong class="text-white">AI 效能落地</strong>：主导策划改表助手、项目知识问答助手与写案辅助工具的生产级落地（服务 160+ 项目成员、累计执行 9,000+ 次）。</li>
+          </ul>
+        </div>
+
+        <!-- 2. Moonton -->
+        <div class="exp-item reveal relative tilt-card rounded-2xl p-5 sm:p-6" data-tags="combat">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="text-lg font-bold text-white">沐瞳科技 <span class="text-slate-300 font-medium text-sm ml-1">｜ 资深战斗策划 / 核心模式负责人</span></h3>
+            <span class="text-xs font-mono text-slate-400">2021.07 - 2023.01</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            负责 MLBB 自走棋模式（Magic Chess）版本规划、底层规则构建与海外高频版本长线迭代（模式 DAU 280 万+）。
+          </p>
+        </div>
+
+        <!-- 3. ByteDance -->
+        <div class="exp-item reveal relative tilt-card rounded-2xl p-5 sm:p-6" data-tags="ai combat">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="text-lg font-bold text-white">字节跳动 <span class="text-slate-300 font-medium text-sm ml-1">｜ 战斗组组长</span></h3>
+            <span class="text-xs font-mono text-slate-400">2018.02 - 2021.06</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            带领 3 人战斗组负责《花亦山心之月》战斗底层框架与手感打磨；主导自研技能配置工具，推行「设计 → 工具验证 → 闭环」流程。
+          </p>
+        </div>
+
+        <!-- 4. Molin -->
+        <div class="exp-item reveal relative tilt-card rounded-2xl p-5 sm:p-6" data-tags="combat">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="text-lg font-bold text-white">墨麟科技 <span class="text-slate-300 font-medium text-sm ml-1">｜ 游戏策划组长</span></h3>
+            <span class="text-xs font-mono text-slate-400">2016.05 - 2018.01</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            负责 MMOARPG《长城》职业 Build 体系、核心战斗平衡、BOSS 关卡难度及生活寻宝系统设计与团队推进。
+          </p>
+        </div>
+
+        <!-- 5. Tencent -->
+        <div class="exp-item reveal relative tilt-card rounded-2xl p-5 sm:p-6" data-tags="combat">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="text-lg font-bold text-white">腾讯互动娱乐 <span class="text-slate-300 font-medium text-sm ml-1">｜ 系统 / 数值策划 &amp; 游戏策划</span></h3>
+            <span class="text-xs font-mono text-slate-400">2010.09 - 2016.04</span>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-300 leading-relaxed">
+            <li>• <strong class="text-white">腾讯上海（2014.08 - 2016.04）</strong>：负责《王牌NBA》核心实时对抗战斗、竞技排位及特训养成系统设计。</li>
+            <li>• <strong class="text-white">腾讯深圳 · 游戏研究组（2010.09 - 2014.07）</strong>：拆解热门产品战斗与数值模型，带队制作横版过关 Demo 原型，对接《全民突击》《变形金刚Online》等项目。</li>
+          </ul>
+        </div>
+
+        <!-- 6. Kingsoft -->
+        <div class="exp-item reveal relative tilt-card rounded-2xl p-5 sm:p-6" data-tags="perf">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="text-lg font-bold text-white">金山软件 / 上海博康智能 <span class="text-slate-300 font-medium text-sm ml-1">｜ 开发组长 / 软件工程师</span></h3>
+            <span class="text-xs font-mono text-slate-400">2007.07 - 2010.08</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            曾任金山软件开发组长，参与《金山毒霸企业版》网络与系统底层模块研发；早期负责监控系统的前端开发。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Education -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="reveal mb-8">
+        <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">04 // TECHNICAL MATRIX</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">专业技能与教育背景</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="text-xs font-mono text-cyan-400 mb-3">01 · CORE GAMEPLAY &amp; MECHANICS</div>
+          <h3 class="text-base font-semibold text-white mb-3">核心玩法与机制</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">战斗底层框架</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">状态机（FSM）与技能解耦</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">3C 手感调优</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">自走棋羁绊与经济模型</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">玩法原型（Demo）预研</span>
+          </div>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="text-xs font-mono text-amber-400 mb-3">02 · TOOLCHAIN &amp; AI AGENT</div>
+          <h3 class="text-base font-semibold text-white mb-3">工具链与 AI 提效</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-amber-500/10 border border-amber-400/25 text-amber-200">AI Agent 改表 Diff 审核</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-amber-500/10 border border-amber-400/25 text-amber-200">项目知识库问答 / 写案辅助</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">多语言本地化工具链</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">资源下载分包与资产上架</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">自研技能编辑器</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">Unity Editor 扩展</span>
+          </div>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="text-xs font-mono text-cyan-400 mb-3">03 · PERFORMANCE GOVERNANCE</div>
+          <h3 class="text-base font-semibold text-white mb-3">端服性能管控</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-cyan-500/10 border border-cyan-400/25 text-cyan-200">策划侧性能调优总接口</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">画质分级 / 视距裁剪</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">同屏实体管理</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">服务端实体与同步控制</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-200">常态化性能测试 Case</span>
+          </div>
+        </div>
+
+        <div class="tilt-card reveal rounded-2xl p-6">
+          <div class="text-xs font-mono text-amber-400 mb-3">04 · ENGINEERING STACK &amp; EDUCATION</div>
+          <h3 class="text-base font-semibold text-white mb-3">技术语言与学历</h3>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-cyan-200">Python</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-cyan-200">C#</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-cyan-200">Lua</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-slate-200">C / C++（底层基础）</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-slate-200">SQL</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-slate-200">Git / SVN 管线</span>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-xs sm:text-sm text-slate-300">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <span><strong class="text-white">江苏大学</strong> ｜ 计算机科学与技术 ｜ 工学学士</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Export Footer -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+      <div class="reveal tilt-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+        <div class="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">05 // CONNECT</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">期待与您探讨玩法架构、工具链与 AI 研发效能</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
+          求职意向：技术策划负责人 / 资深技术策划（玩法与工具链 / 研发效能方向） · 坐标：上海
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-copy-email" type="button" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm transition-all flex items-center gap-2 shadow-[0_0_24px_rgba(34,211,238,0.3)]">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>复制邮箱：150273112@qq.com</span>
+          </button>
+          <button id="btn-print-resume" type="button" class="no-print px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-medium text-sm transition-all flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4 text-cyan-300"></i>
+            <span>打印 / 存为 PDF</span>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-6 font-mono">
+          公开网页版已隐藏个人手机号以保护隐私 · 视差图层由 Nano Banana 3 分层切片驱动
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/45 text-cyan-200 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    已复制到剪贴板
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // ===== 1. Parallax & 3D Tilt Engine =====
+      const heroTrack = document.getElementById('hero-track');
+      const heroStage = document.getElementById('hero-stage');
+      const layerBg = document.getElementById('layer-bg');
+      const layerType = document.getElementById('layer-type');
+      const layerMid = document.getElementById('layer-mid');
+      const layerNear = document.getElementById('layer-near');
+      const hudTelemetry = document.getElementById('hud-telemetry');
+      const scrollProgressBar = document.getElementById('scroll-progress');
+
+      const state = {
+        exploded: false,
+        depthMultiplier: 1,
+        targetMouseX: 0,
+        targetMouseY: 0,
+        mouseX: 0,
+        mouseY: 0,
+        scrollProgress: 0,
+        allProjectsExpanded: false,
+        activeProject: 'p1',
+        rafId: null
+      };
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        state.depthMultiplier = 0.25;
+      }
+
+      function computeScrollProgress() {
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const globalPct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+        if (scrollProgressBar) {
+          scrollProgressBar.style.width = globalPct.toFixed(1) + '%';
+        }
+
+        if (!heroTrack) return;
+        const rect = heroTrack.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        state.scrollProgress = progress;
+      }
+
+      window.addEventListener('scroll', computeScrollProgress, { passive: true });
+      window.addEventListener('resize', computeScrollProgress, { passive: true });
+      computeScrollProgress();
+
+      // Pointer tracking for Hero 3D tilt
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+        state.targetMouseX = Math.max(-1, Math.min(1, nx));
+        state.targetMouseY = Math.max(-1, Math.min(1, ny));
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', function () {
+        state.targetMouseX = 0;
+        state.targetMouseY = 0;
+      });
+
+      function renderParallaxFrame() {
+        // Smooth lerp damping
+        state.mouseX += (state.targetMouseX - state.mouseX) * 0.085;
+        state.mouseY += (state.targetMouseY - state.mouseY) * 0.085;
+
+        const p = state.scrollProgress;
+        const d = state.depthMultiplier;
+        const mx = state.mouseX * d;
+        const my = state.mouseY * d;
+
+        if (state.exploded) {
+          // 3D Exploded Layer Inspector (Misthollow / Nano Banana 3 style)
+          if (layerBg) {
+            layerBg.style.transform = `translate3d(${(-mx * 10).toFixed(1)}px, ${(-my * 6).toFixed(1)}px, -170px) scale(1.02)`;
+          }
+          if (layerType) {
+            layerType.style.transform = `translate3d(${(mx * 6).toFixed(1)}px, ${(my * 4).toFixed(1)}px, -20px)`;
+            layerType.style.opacity = '1';
+          }
+          if (layerMid) {
+            layerMid.style.transform = `translate3d(${(mx * 18).toFixed(1)}px, ${(my * 12).toFixed(1)}px, 120px) scale(1.02)`;
+          }
+          if (layerNear) {
+            layerNear.style.transform = `translate3d(${(mx * 30).toFixed(1)}px, ${(my * 18).toFixed(1)}px, 240px) scale(1.02)`;
+          }
+        } else {
+          // Seamless 2.5D Scroll-Driven + Mouse-Tilt Parallax
+          const bgY = -p * 48 * d;
+          const bgScale = 1.06 + p * 0.06 * d;
+          const typeY = p * 120 * d;
+          const typeOpacity = Math.max(0.18, 1 - p * 0.85);
+          const midY = (window.innerHeight * 0.11) - p * 115 * d;
+          const midScale = 0.96 + p * 0.11 * d;
+          const nearY = -p * 170 * d;
+          const nearScale = 1.05 + p * 0.14 * d;
+
+          if (layerBg) {
+            layerBg.style.transform = `translate3d(${(-mx * 16).toFixed(1)}px, ${(bgY - my * 10).toFixed(1)}px, 0) scale(${bgScale.toFixed(4)}) rotateX(${(-my * 1.4).toFixed(2)}deg) rotateY(${(mx * 1.8).toFixed(2)}deg)`;
+          }
+          if (layerType) {
+            layerType.style.transform = `translate3d(${(mx * 8).toFixed(1)}px, ${(typeY + my * 6).toFixed(1)}px, 0)`;
+            layerType.style.opacity = typeOpacity.toFixed(3);
+          }
+          if (layerMid) {
+            layerMid.style.transform = `translate3d(${(mx * 24).toFixed(1)}px, ${(midY + my * 14).toFixed(1)}px, 0) scale(${midScale.toFixed(4)}) rotateX(${(-my * 2.2).toFixed(2)}deg) rotateY(${(mx * 2.8).toFixed(2)}deg)`;
+          }
+          if (layerNear) {
+            layerNear.style.transform = `translate3d(${(mx * 46).toFixed(1)}px, ${(nearY + my * 24).toFixed(1)}px, 0) scale(${nearScale.toFixed(4)})`;
+          }
+        }
+
+        if (hudTelemetry) {
+          const pctStr = String(Math.round(p * 100)).padStart(2, '0');
+          const tx = (mx * 4.5).toFixed(1);
+          const ty = (-my * 3.5).toFixed(1);
+          hudTelemetry.textContent = state.exploded
+            ? `3D EXPLODE VIEW · TILT ${tx}°, ${ty}°`
+            : `SCROLL ${pctStr}% · TILT ${tx}°, ${ty}°`;
+        }
+
+        state.rafId = window.requestAnimationFrame(renderParallaxFrame);
+      }
+
+      if (state.rafId) window.cancelAnimationFrame(state.rafId);
+      state.rafId = window.requestAnimationFrame(renderParallaxFrame);
+
+      // Explode Layer Toggle Buttons
+      const btnHeroExplode = document.getElementById('btn-hero-explode');
+      const btnNavExplode = document.getElementById('btn-nav-explode');
+      const explodeBtnLabel = document.getElementById('explode-btn-label');
+
+      function toggleExplode() {
+        state.exploded = !state.exploded;
+        if (heroStage) {
+          heroStage.classList.toggle('exploded', state.exploded);
+        }
+        if (explodeBtnLabel) {
+          explodeBtnLabel.textContent = state.exploded ? '恢复合层视差' : '3D 切片透视拆解';
+        }
+        if (state.exploded && window.scrollY > window.innerHeight * 0.5) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        showToast(state.exploded ? '已开启 3D 切片透视模式（可移动鼠标观察分层）' : '已恢复合层视差模式');
+      }
+
+      if (btnHeroExplode) btnHeroExplode.addEventListener('click', toggleExplode);
+      if (btnNavExplode) btnNavExplode.addEventListener('click', toggleExplode);
+
+      // Depth Strength Buttons
+      const depthBtns = document.querySelectorAll('.depth-btn');
+      depthBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = parseFloat(btn.getAttribute('data-depth') || '1');
+          state.depthMultiplier = isNaN(val) ? 1 : val;
+          depthBtns.forEach(function (b) {
+            b.className = 'depth-btn px-2 py-0.5 rounded text-[11px] border border-white/10 text-slate-400 hover:text-white';
+          });
+          btn.className = 'depth-btn px-2 py-0.5 rounded text-[11px] border border-cyan-400/60 bg-cyan-500/20 text-cyan-200';
+        });
+      });
+
+      // ===== 2. Mouse 3D Micro-Tilt on Cards =====
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch' || prefersReducedMotion) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / Math.max(1, rect.height)) - 0.5) * -5.5;
+          const ry = ((x / Math.max(1, rect.width)) - 0.5) * 5.5;
+          card.style.setProperty('--spot-x', x.toFixed(0) + 'px');
+          card.style.setProperty('--spot-y', y.toFixed(0) + 'px');
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.transform = '';
+        });
+      });
+
+      // ===== 3. Project Tabs & Expand-All Toggle =====
+      const projTabs = document.querySelectorAll('.proj-tab');
+      const projPanels = document.querySelectorAll('.project-panel');
+      const btnToggleAllProjects = document.getElementById('btn-toggle-all-projects');
+
+      function renderProjects() {
+        projTabs.forEach(function (tab) {
+          const pid = tab.getAttribute('data-project');
+          const isActive = !state.allProjectsExpanded && pid === state.activeProject;
+          if (isActive) {
+            tab.className = 'proj-tab text-left p-3.5 rounded-xl border border-cyan-400/60 bg-cyan-500/15 text-white transition-all';
+          } else {
+            tab.className = 'proj-tab text-left p-3.5 rounded-xl border border-white/10 bg-panel/70 text-slate-300 hover:border-white/25 transition-all';
+          }
+        });
+
+        projPanels.forEach(function (panel) {
+          const isMatch = state.allProjectsExpanded || panel.id === 'panel-' + state.activeProject;
+          panel.classList.toggle('hidden', !isMatch);
+        });
+
+        if (btnToggleAllProjects) {
+          btnToggleAllProjects.textContent = state.allProjectsExpanded ? '切换为单项目聚焦' : '展开全部 4 个项目';
+        }
+      }
+
+      projTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.allProjectsExpanded = false;
+          state.activeProject = tab.getAttribute('data-project') || 'p1';
+          renderProjects();
+        });
+      });
+
+      if (btnToggleAllProjects) {
+        btnToggleAllProjects.addEventListener('click', function () {
+          state.allProjectsExpanded = !state.allProjectsExpanded;
+          renderProjects();
+        });
+      }
+
+      // ===== 4. Experience Timeline Filters =====
+      const expFilterBtns = document.querySelectorAll('.exp-filter-btn');
+      const expItems = document.querySelectorAll('.exp-item');
+
+      expFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter') || 'all';
+          expFilterBtns.forEach(function (b) {
+            b.className = 'exp-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-white/25 transition-all';
+          });
+          btn.className = 'exp-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 transition-all';
+
+          expItems.forEach(function (item) {
+            const tags = (item.getAttribute('data-tags') || '').split(' ');
+            const show = filter === 'all' || tags.includes(filter);
+            item.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // ===== 5. Mobile Navigation =====
+      const btnMobileMenu = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (btnMobileMenu && mobileMenu) {
+        btnMobileMenu.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // ===== 6. Scroll Reveal Observer =====
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      // ===== 7. Copy Email & Print Resume =====
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      const btnCopyEmail = document.getElementById('btn-copy-email');
+      if (btnCopyEmail) {
+        btnCopyEmail.addEventListener('click', function () {
+          const email = '150273112@qq.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('已复制邮箱：' + email);
+            }).catch(function () {
+              fallbackCopy(email);
+            });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制邮箱：' + text);
+        } catch (err) {
+          showToast('邮箱地址：' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      const btnPrintResume = document.getElementById('btn-print-resume');
+      if (btnPrintResume) {
+        btnPrintResume.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
