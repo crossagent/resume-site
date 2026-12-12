@@ -268,12 +268,33 @@
     }
 
     @media (max-width: 768px) {
-      #hero-track {
-        height: 138vh;
+      #hero-track { height: 118vh; }
+      .p-layer-mid img { opacity: 0.34; }
+      .p-layer-near img { opacity: 0.55; }
+      .p-layer-type {
+        background: linear-gradient(180deg, rgba(7,7,9,0.25), rgba(7,7,9,0.62) 55%, rgba(7,7,9,0.88));
+        align-items: flex-end;
+        padding-bottom: 7.5rem;
       }
-      .p-layer-mid img {
-        opacity: 0.72;
+      .editorial-display {
+        font-size: clamp(1.85rem, 8.6vw, 2.4rem);
+        line-height: 1.18;
+        text-shadow: 0 2px 18px rgba(0,0,0,0.85);
       }
+      .hero-stats {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem !important;
+        width: 100%;
+      }
+      .hero-stats > span { display: flex; flex-direction: column; gap: 2px; }
+      section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+      #contact { padding-bottom: 4rem !important; }
+      .btn-case-toggle { min-height: 44px; padding: 10px 4px; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+    }
+    @media (max-width: 480px) {
+      .editorial-display { font-size: clamp(1.7rem, 8.2vw, 2rem); }
     }
   </style>
 </head>
@@ -390,7 +411,7 @@
 
       <div class="absolute inset-x-0 bottom-6 sm:bottom-8 z-50 px-6 sm:px-10">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 hairline-t pt-4">
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[11px] font-mono tracking-wider text-stoneMuted">
+          <div class="hero-stats flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[11px] font-mono tracking-wider text-stoneMuted">
             <span><strong class="text-alabaster font-medium">160+</strong> 研发成员 AI 工具落地</span>
             <span><strong class="text-alabaster font-medium">9,000+</strong> 生产级 Agent 运行</span>
             <span><strong class="text-alabaster font-medium">280万+</strong> DAU 核心玩法交付</span>
