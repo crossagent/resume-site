@@ -71,7 +71,7 @@
 
 /* Editorial Fluid Display Typography */
 .editorial-display {
-  font-size: clamp(2.1rem, 5.4vw, 4.75rem);
+  font-size: clamp(1.95rem, 5.4vw, 4.75rem);
   line-height: 1.12;
   letter-spacing: -0.025em;
   font-weight: 500;
