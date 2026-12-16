@@ -1,0 +1,194 @@
+---
+import { ArrowDown, ArrowRight, CircleCheck, Clock, Cpu, ShieldCheck, User } from '@lucide/astro';
+import { humanAiWorkflow, humanOnlyWorkflow, workflowContrasts, type WorkflowActor } from '../data/portfolio';
+
+function nodeCardClass(actor: WorkflowActor): string {
+  switch (actor) {
+    case 'human':
+      return 'bg-void/85 border border-warm-serif/25';
+    case 'ai':
+      return 'bg-void/85 border border-vermilion/35';
+    case 'gate':
+      return 'bg-void/90 border border-white/25';
+    case 'tool':
+      return 'bg-void/85 border border-white/20';
+  }
+}
+
+function actorBadgeClass(actor: WorkflowActor): string {
+  switch (actor) {
+    case 'human':
+      return 'text-warm-serif bg-warm-serif/10 border border-warm-serif/25';
+    case 'ai':
+      return 'text-vermilion bg-vermilion/12 border border-vermilion/30';
+    case 'gate':
+    case 'tool':
+      return 'text-alabaster bg-white/10 border border-white/20';
+  }
+}
+---
+
+<div class="reveal workflow-panel rounded-2xl bg-surface hairline-all p-5 sm:p-8 space-y-6 sm:space-y-7 mb-10 sm:mb-12">
+  <!-- Header & Role Legend -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 hairline-b">
+    <div class="text-[11px] font-mono tracking-[0.16em] uppercase text-stone-muted">
+      END-TO-END FLOW · 从布置任务到拿到成果
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono">
+      <span class="inline-flex items-center gap-1.5 text-warm-serif">
+        <User class="w-3.5 h-3.5 shrink-0" />
+        <span>人类（目标 / 拍板）</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 text-vermilion">
+        <Cpu class="w-3.5 h-3.5 shrink-0" />
+        <span>AI Agent（探索 / 草拟）</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 text-alabaster">
+        <ShieldCheck class="w-3.5 h-3.5 shrink-0" />
+        <span>确定性工具 / 协议（校验 / 落表）</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Lane A: Traditional Human-Only Workflow -->
+  <div class="space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="text-sm font-medium text-zinc-200 flex items-center gap-2">
+        <span class="font-mono text-xs text-stone-muted">A ·</span>
+        <span>传统纯人流程</span>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-stone-muted bg-void/60 hairline-all">
+        <Clock class="w-3 h-3 shrink-0" />
+        <span>全链路串行 · 约 1.5 天/批</span>
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-2.5 lg:gap-3.5">
+      {humanOnlyWorkflow.map((node, idx) => (
+        <div class="relative flex flex-col">
+          <article class="workflow-node flex-1 rounded-xl bg-void/70 border border-white/8 p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono text-stone-muted">{node.step}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono text-stone-muted bg-white/5 border border-white/10">
+                  <User class="w-2.5 h-2.5 shrink-0" />
+                  <span>{node.actorLabel}</span>
+                </span>
+              </div>
+              <h3 class="text-sm font-medium text-zinc-200">{node.title}</h3>
+              <p class="text-xs text-stone-muted leading-relaxed">{node.action}</p>
+            </div>
+            <div class="pt-2.5 hairline-t text-[11px] font-mono text-stone-muted/80">
+              {node.note}
+            </div>
+          </article>
+
+          {idx < humanOnlyWorkflow.length - 1 && (
+            <>
+              <div
+                aria-hidden="true"
+                class="hidden lg:flex absolute -right-[17px] top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-surface border border-white/12 items-center justify-center text-stone-muted/70"
+              >
+                <ArrowRight class="w-3 h-3" />
+              </div>
+              <div aria-hidden="true" class="lg:hidden flex justify-center pt-2 text-stone-muted/45">
+                <ArrowDown class="w-3.5 h-3.5" />
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Center Contrast Divider -->
+  <div class="relative flex items-center justify-between gap-4 py-1">
+    <div class="flex-1 h-px bg-white/10"></div>
+    <div class="flex items-center gap-3 shrink-0">
+      <span class="px-3 py-1 rounded-full text-[11px] font-mono tracking-wider text-vermilion bg-vermilion/10 border border-vermilion/25">
+        VS · 重新切分人机分工
+      </span>
+      <span class="hidden md:inline text-[11px] font-mono text-stone-muted">
+        人类退出 02–03 搬砖与全量自查，只守首尾高价值节点
+      </span>
+    </div>
+    <div class="flex-1 h-px bg-white/10"></div>
+  </div>
+
+  <!-- Lane B: Human-AI Collaborative Workflow -->
+  <div class="space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="text-sm font-medium text-alabaster flex items-center gap-2">
+        <span class="font-mono text-xs text-vermilion">B ·</span>
+        <span>人机协作流程</span>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-alabaster bg-vermilion/12 border border-vermilion/30">
+        <CircleCheck class="w-3 h-3 text-vermilion shrink-0" />
+        <span>AI 探索 + 协议护栏 + 人审拍板 · 约 0.5 天/批</span>
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-2.5 lg:gap-3.5">
+      {humanAiWorkflow.map((node, idx) => (
+        <div class="relative flex flex-col">
+          <article class:list={['workflow-node flex-1 rounded-xl p-4 flex flex-col justify-between gap-3', nodeCardClass(node.actor)]}>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class:list={['text-[11px] font-mono', node.actor === 'ai' ? 'text-vermilion' : 'text-stone-muted']}>
+                  {node.step}
+                </span>
+                <span class:list={['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono shrink-0', actorBadgeClass(node.actor)]}>
+                  {node.actor === 'human' && <User class="w-2.5 h-2.5 shrink-0" />}
+                  {node.actor === 'ai' && <Cpu class="w-2.5 h-2.5 shrink-0" />}
+                  {node.actor === 'gate' && (
+                    <>
+                      <ShieldCheck class="w-2.5 h-2.5 shrink-0" />
+                      <User class="w-2.5 h-2.5 shrink-0" />
+                    </>
+                  )}
+                  {node.actor === 'tool' && <ShieldCheck class="w-2.5 h-2.5 shrink-0" />}
+                  <span>{node.actorLabel}</span>
+                </span>
+              </div>
+              <h3 class="text-sm font-medium text-alabaster">{node.title}</h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">{node.action}</p>
+            </div>
+            <div class="pt-2.5 hairline-t text-[11px] font-mono text-stone-muted">
+              {node.note}
+            </div>
+          </article>
+
+          {idx < humanAiWorkflow.length - 1 && (
+            <>
+              <div
+                aria-hidden="true"
+                class="hidden lg:flex absolute -right-[17px] top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-surface border border-vermilion/35 items-center justify-center text-vermilion"
+              >
+                <ArrowRight class="w-3 h-3" />
+              </div>
+              <div aria-hidden="true" class="lg:hidden flex justify-center pt-2 text-vermilion/70">
+                <ArrowDown class="w-3.5 h-3.5" />
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Core Difference Summary -->
+  <div class="pt-6 hairline-t grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+    {workflowContrasts.map((item) => (
+      <div class="workflow-contrast-card rounded-xl bg-void/55 hairline-all p-4 space-y-2">
+        <div class="text-xs font-mono text-alabaster">{item.dimension}</div>
+        <p class="text-xs text-stone-muted leading-relaxed">
+          <span class="font-mono text-stone-muted/85">纯人：</span>{item.humanOnly}
+        </p>
+        <p class="text-xs text-zinc-200 leading-relaxed">
+          <span class="font-mono text-vermilion">人机：</span>{item.humanAi}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>

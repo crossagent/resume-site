@@ -30,6 +30,23 @@ export interface PhilosophyStep {
   boundary: string;
 }
 
+export type WorkflowActor = 'human' | 'ai' | 'gate' | 'tool';
+
+export interface WorkflowNode {
+  step: string;
+  title: string;
+  actor: WorkflowActor;
+  actorLabel: string;
+  action: string;
+  note: string;
+}
+
+export interface WorkflowContrast {
+  dimension: string;
+  humanOnly: string;
+  humanAi: string;
+}
+
 export interface PedigreeItem {
   company: string;
   period: string;
@@ -139,6 +156,110 @@ export const philosophySteps: PhilosophyStep[] = [
     description:
       '用分级置信度、最小化 Diff 与母版对照将审核成本压到最低——人类不再从零搬砖，而是站在更高维度负责玩法目标定义、美术品控、例外裁决与正式区放行。',
     boundary: '人类主导 · 目标定义 / 关键审核 / 最终交付',
+  },
+];
+
+export const humanOnlyWorkflow: WorkflowNode[] = [
+  {
+    step: '01',
+    title: '布置任务',
+    actor: 'human',
+    actorLabel: '人类全包',
+    action: '文档/口头下发需求，人工拆解目标与影响范围',
+    note: '跨部门反复口头对齐',
+  },
+  {
+    step: '02',
+    title: '翻查资料',
+    actor: 'human',
+    actorLabel: '人类全包',
+    action: '手动翻多本大表、历史策划案、资产路径与缺陷单',
+    note: '上下文割裂，极易漏查',
+  },
+  {
+    step: '03',
+    title: '手工执行',
+    actor: 'human',
+    actorLabel: '人类全包',
+    action: '逐行改 Excel、手调资产、跨工具导出与拼接',
+    note: '机械搬砖，手误高发',
+  },
+  {
+    step: '04',
+    title: '全量自查',
+    actor: 'human',
+    actorLabel: '人类全包',
+    action: '肉眼通览整张大表或手动跑验，排查合表冲突',
+    note: '审核体积大，难兜底',
+  },
+  {
+    step: '05',
+    title: '交付成果',
+    actor: 'human',
+    actorLabel: '人类全包',
+    action: '手工提交版本并上线验证，依赖老员工个人经验',
+    note: '约 1.5 天/批 · 返工成本高',
+  },
+];
+
+export const humanAiWorkflow: WorkflowNode[] = [
+  {
+    step: '01',
+    title: '布置任务',
+    actor: 'human',
+    actorLabel: '人 · 定目标',
+    action: '自然语言说明需求与约束，给参考样板即可启动',
+    note: '人类只定标准与边界',
+  },
+  {
+    step: '02',
+    title: '跨源检索',
+    actor: 'ai',
+    actorLabel: 'AI Agent',
+    action: '通过 MCP 秒级读取表结构、文档、资产源与缺陷单',
+    note: '自动定位全部关联上下文',
+  },
+  {
+    step: '03',
+    title: '方案生成',
+    actor: 'ai',
+    actorLabel: 'AI Agent',
+    action: '生成 original/planned 方案、归因报告或校准脚本',
+    note: 'AI 绝不直写正式生产库',
+  },
+  {
+    step: '04',
+    title: '门禁审核',
+    actor: 'gate',
+    actorLabel: '工具 + 人审',
+    action: 'Schema 与脚本先拦违规，人只审最小 Diff 与置信度',
+    note: '审核量压缩 90%，一键拍板',
+  },
+  {
+    step: '05',
+    title: '交付成果',
+    actor: 'tool',
+    actorLabel: '确定性落表',
+    action: '确定性脚本执行落表、装配或归档，全链路留痕',
+    note: '约 0.5 天/批 · 可追溯可回滚',
+  },
+];
+
+export const workflowContrasts: WorkflowContrast[] = [
+  {
+    dimension: '人类精力分配',
+    humanOnly: '串行扛下全部 5 个环节，70%+ 时间耗在查表与搬砖',
+    humanAi: '退出中间 3 环高耗作业，聚焦「布置目标 + 审 Diff 拍板」',
+  },
+  {
+    dimension: '审核与风控对象',
+    humanOnly: '肉眼通览整张大表或全量资产，漏改错改难发现',
+    humanAi: 'Schema/脚本前置拦截，人只需核对最小增量 Diff 与证据链',
+  },
+  {
+    dimension: '交付速度与稳定性',
+    humanOnly: '单批约 1.5 天，强依赖个人熟练度，返工代价大',
+    humanAi: '压缩至 0.5 天（-66.7%），标准可复用、结果可回滚',
   },
 ];
 

@@ -194,7 +194,10 @@
     display: block !important;
   }
 
-  .studio-card {
+  .studio-card,
+  .workflow-panel,
+  .workflow-node,
+  .workflow-contrast-card {
     background: #FFFFFF !important;
     border: 1px solid #D4D4D8 !important;
     color: #111111 !important;
@@ -209,7 +212,8 @@
   }
 
   .text-alabaster,
-  .text-white {
+  .text-white,
+  .text-zinc-200 {
     color: #111111 !important;
   }
 
