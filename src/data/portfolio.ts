@@ -130,9 +130,9 @@ export interface ToolTrimItem {
 }
 
 export const siteMeta = {
-  title: '周笑宇 — 独立产品与系统架构工作室',
+  title: '周笑宇 — 资深技术策划 · AI Agent 与游戏研发管线',
   description:
-    '周笑宇 — 独立产品构建者与资深技术策划负责人。历经腾讯、字节跳动、沐瞳与无端一线商业项目，专注游戏工业级系统架构、研发工具链与生产级 AI Agent 工程。',
+    '周笑宇 — 资深技术策划负责人。历经腾讯、字节跳动、沐瞳与无端一线商业项目，专注游戏系统架构、研发工具链与生产级 AI Agent 工程落地。',
   name: '周笑宇',
   englishName: 'ZHOU XIAOYU',
   eyebrow: 'SHANGHAI · AI AGENT × GAME PRODUCTION PIPELINES',
@@ -141,7 +141,7 @@ export const siteMeta = {
   education: '江苏大学 ｜ 计算机科学与技术 ｜ 工学学士',
   techStack:
     'Python · C# · Lua · C/C++（底层基础）· SQL · Git / SVN 管线 · Unity Editor 扩展 · AI Agent（Diff 审核 / 知识库检索 / 写案辅助）',
-  printSubtitle: '独立产品与系统架构实践｜技术策划负责人 · AI Agent 与研发效能',
+  printSubtitle: '资深技术策划负责人｜游戏系统架构 · AI Agent 与研发效能',
   printMeta: '上海 ｜ 150273112@qq.com ｜ 江苏大学 · 计算机科学与技术（工学学士）',
 };
 
@@ -399,7 +399,7 @@ export const studioPedigree: string[] = [
 ];
 
 export const collaborateTags = [
-  'AI Agent 与工作流定制',
-  '游戏系统与工具链架构',
-  '独立产品联合共创',
+  '资深技术策划 / 技术策划负责人',
+  'AI Agent 与研发效能工具链',
+  '游戏工业级系统与生产管线架构',
 ];
