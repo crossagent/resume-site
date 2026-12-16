@@ -9,16 +9,6 @@ export interface HeroStat {
   label: string;
 }
 
-export interface CapabilityItem {
-  index: string;
-  tag: string;
-  title: string;
-  subtitle: string;
-  accentSubtitle?: boolean;
-  description: string;
-  pills: string[];
-}
-
 export interface CaseStudy {
   id: string;
   tag: string;
@@ -68,47 +58,15 @@ export const siteMeta = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: '能力矩阵', mobileIndex: '01', href: '#capabilities' },
-  { label: '精选案例', mobileIndex: '02', href: '#works' },
-  { label: '落地理念', mobileIndex: '03', href: '#philosophy' },
-  { label: '过往履历', mobileIndex: '04', href: '#track-record' },
+  { label: '精选案例', mobileIndex: '01', href: '#works' },
+  { label: '落地理念', mobileIndex: '02', href: '#philosophy' },
+  { label: '过往履历', mobileIndex: '03', href: '#track-record' },
 ];
 
 export const heroStats: HeroStat[] = [
   { value: '160+', label: '研发成员 AI 工具落地' },
   { value: '9,000+', label: '生产级 Agent 运行' },
   { value: '280万+', label: 'DAU 核心玩法交付' },
-];
-
-export const capabilities: CapabilityItem[] = [
-  {
-    index: '01',
-    tag: 'AI SYSTEMS',
-    title: 'AI Agent 与自动化工作流产品',
-    subtitle: 'PRODUCTION-GRADE HARNESS',
-    accentSubtitle: true,
-    description:
-      '面向多表联动、知识检索、文档生成与复杂审批等一线高频痛点，设计「AI 规划 + 规则校验 + 增量 Diff 审核 + 确定性落表」的安全闭环，已在 160+ 人研发团队稳定运行 9,000+ 次。',
-    pills: ['多表 Diff 审核 Agent', '领域知识库 RAG', '自动化写案管线'],
-  },
-  {
-    index: '02',
-    tag: 'CORE SYSTEMS',
-    title: '复杂交互系统与核心玩法架构',
-    subtitle: 'GAMEPLAY & VISUAL EDITORS',
-    description:
-      '擅长从 0 到 1 搭建模块化、低耦合的底层规则框架、状态机（FSM）与可视化配置工具，打通「设计 → 工具验证 → 闭环」，曾交付 280 万 DAU 全球自走棋核心模式与提效 50%+ 的自研技能编辑器。',
-    pills: ['规则与经济拓扑建模', '可视化编辑器', '3C 与战斗手感'],
-  },
-  {
-    index: '03',
-    tag: 'INFRA & PERF',
-    title: '跨端性能治理与研发管线工程化',
-    subtitle: 'PERFORMANCE GOVERNANCE',
-    description:
-      '横跨引擎、客户端与服务端协同制定性能预算与常态化测试 Case（画质分级、同屏实体、视距裁剪、网络同步），并搭建多语言本地化、资源分包加载与资产入版上架全链路。',
-    pills: ['端/服性能预算', '多语言与分包管线', '资产入版治理'],
-  },
 ];
 
 export const selectedWorks: CaseStudy[] = [
