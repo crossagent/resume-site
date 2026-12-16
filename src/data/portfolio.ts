@@ -22,15 +22,13 @@ export interface CaseStudy {
   delivery: string;
 }
 
-export interface PedigreeItem {
-  company: string;
-  period: string;
-}
-
-export interface CareerEntry {
-  role: string;
-  period: string;
-  summary: string;
+export interface ToolTrimItem {
+  id: 'excel' | 'blender' | 'engine';
+  heavyTool: string;
+  heavyPain: string;
+  trimAction: string;
+  tailoredTool: string;
+  tailoredValue: string;
 }
 
 export const siteMeta = {
@@ -52,7 +50,7 @@ export const siteMeta = {
 export const navLinks: NavLink[] = [
   { label: '精选案例', mobileIndex: '01', href: '#works' },
   { label: '落地理念', mobileIndex: '02', href: '#philosophy' },
-  { label: '过往履历', mobileIndex: '03', href: '#track-record' },
+  { label: '工具本质', mobileIndex: '03', href: '#toolcraft' },
 ];
 
 export const heroStats: HeroStat[] = [
@@ -109,52 +107,38 @@ export const selectedWorks: CaseStudy[] = [
   },
 ];
 
-export const pedigree: PedigreeItem[] = [
-  { company: '杭州无端科技', period: '2023 – 至今' },
-  { company: '沐瞳科技', period: '2021 – 2023' },
-  { company: '字节跳动', period: '2018 – 2021' },
-  { company: '墨麟科技', period: '2016 – 2018' },
-  { company: '腾讯互动娱乐', period: '2010 – 2016' },
-  { company: '金山软件', period: '2007 – 2010' },
+export const toolTrims: ToolTrimItem[] = [
+  {
+    id: 'excel',
+    heavyTool: 'Excel / 多本大表',
+    heavyPain: '全量单元格 · 易手误 · 难合表',
+    trimAction: '裁掉整表操作',
+    tailoredTool: 'Excel 剪裁版 · 局部 Diff 工具',
+    tailoredValue: '只暴露关联字段与 original/planned 增量对比，供 AI 调度与策划秒审落表',
+  },
+  {
+    id: 'blender',
+    heavyTool: 'Blender / 3D 建模软件',
+    heavyPain: '功能庞杂 · 手工重绑成本高',
+    trimAction: '裁掉冗余雕刻',
+    tailoredTool: 'Blender 剪裁版 · 局部校准工具',
+    tailoredValue: '锁死标准拓扑与联合模板，只开放局部形变与零位移脚本复验',
+  },
+  {
+    id: 'engine',
+    heavyTool: 'Unity / UE 完整引擎',
+    heavyPain: '面板繁杂 · 跨工具切换耗时',
+    trimAction: '收束专属管线',
+    tailoredTool: '引擎专属 Pipeline · MCP 自动化入口',
+    tailoredValue: '将资产入版校验、MetaHuman 原生装配与场景自动截图封装为标准指令',
+  },
 ];
 
-export const fullTimeline: CareerEntry[] = [
-  {
-    role: '杭州无端科技 ｜ 技术策划',
-    period: '2023.02 - 至今',
-    summary:
-      '主导多语言本地化、资源下载分包与资产入版上架管线；担任端/服性能调优策划侧总接口人；主导策划改表助手、项目知识问答与写案辅助 AI 工具落地（服务 160+ 成员、累计执行 9,000+ 次）。',
-  },
-  {
-    role: '沐瞳科技 ｜ 资深战斗策划 / 核心模式负责人',
-    period: '2021.07 - 2023.01',
-    summary:
-      '负责 MLBB 自走棋模式（Magic Chess）版本规划、底层规则构建与海外高频版本长线迭代（模式 DAU 280 万+）。',
-  },
-  {
-    role: '字节跳动 ｜ 战斗组组长',
-    period: '2018.02 - 2021.06',
-    summary:
-      '带领 3 人战斗组负责《花亦山心之月》战斗底层框架与手感打磨；主导自研技能配置工具，推行「设计 → 工具验证 → 闭环」，助力产品进入 iOS 畅销榜第 7。',
-  },
-  {
-    role: '墨麟科技 ｜ 游戏策划组长',
-    period: '2016.05 - 2018.01',
-    summary:
-      '负责 MMOARPG《长城》职业 Build 体系、核心战斗平衡、BOSS 关卡难度及生活寻宝系统设计与团队推进。',
-  },
-  {
-    role: '腾讯互动娱乐 ｜ 系统 / 数值策划 & 游戏策划',
-    period: '2010.09 - 2016.04',
-    summary:
-      '腾讯上海（2014.08 - 2016.04）负责《王牌NBA》实时对抗战斗、竞技排位及特训养成（iOS 免费榜第 1、畅销榜前 10）；腾讯深圳游戏研究组（2010.09 - 2014.07）负责头部产品模型拆解与横版过关 Demo 预研，对接《全民突击》《变形金刚Online》等项目。',
-  },
-  {
-    role: '金山软件 / 上海博康智能 ｜ 开发组长 / 软件工程师',
-    period: '2007.07 - 2010.08',
-    summary:
-      '曾任金山软件开发组长，参与《金山毒霸企业版》网络与系统底层模块研发；早期负责监控系统前端开发。',
-  },
+export const studioPedigree: string[] = [
+  '腾讯互动娱乐',
+  '字节跳动',
+  '沐瞳科技',
+  '杭州无端科技',
 ];
 
 export const collaborateTags = [

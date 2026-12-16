@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import SelectedWorks from '../components/SelectedWorks.astro';
 import Philosophy from '../components/Philosophy.astro';
-import TrackRecord from '../components/TrackRecord.astro';
+import Toolcraft from '../components/Toolcraft.astro';
 import Contact from '../components/Contact.astro';
 ---
 
@@ -15,7 +15,7 @@ import Contact from '../components/Contact.astro';
   <main class="relative z-10 bg-void">
     <SelectedWorks />
     <Philosophy />
-    <TrackRecord />
+    <Toolcraft />
     <Contact />
   </main>
 
@@ -110,28 +110,7 @@ import Contact from '../components/Contact.astro';
         });
       });
 
-      // ===== 4. Full Resume Drawer Toggle =====
-      const btnToggleResume = document.getElementById('btn-toggle-resume');
-      const fullResumeDrawer = document.getElementById('full-resume-drawer');
-      const resumeToggleText = document.getElementById('resume-toggle-text');
-      const resumeToggleIcon = document.getElementById('resume-toggle-icon');
-      let resumeOpen = false;
-
-      if (btnToggleResume && fullResumeDrawer) {
-        btnToggleResume.addEventListener('click', function () {
-          resumeOpen = !resumeOpen;
-          fullResumeDrawer.classList.toggle('hidden', !resumeOpen);
-          btnToggleResume.setAttribute('aria-expanded', resumeOpen ? 'true' : 'false');
-          if (resumeToggleText) {
-            resumeToggleText.textContent = resumeOpen ? '收起完整履历' : '展开完整履历与技术栈';
-          }
-          if (resumeToggleIcon) {
-            resumeToggleIcon.classList.toggle('rotate-180', resumeOpen);
-          }
-        });
-      }
-
-      // ===== 5. Scroll Reveal =====
+      // ===== 4. Scroll Reveal =====
       const revealEls = document.querySelectorAll('.reveal');
       const prefersReducedMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
