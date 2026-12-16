@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Capabilities from '../components/Capabilities.astro';
+import SelectedWorks from '../components/SelectedWorks.astro';
+import InHouseLab from '../components/InHouseLab.astro';
+import Philosophy from '../components/Philosophy.astro';
+import TrackRecord from '../components/TrackRecord.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout>
+  <Navbar />
+  <Hero />
+
+  <main class="relative z-10 bg-void">
+    <Capabilities />
+    <SelectedWorks />
+    <InHouseLab />
+    <Philosophy />
+    <TrackRecord />
+    <Contact />
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===== 1. Scroll-Throttled Reading Progress Hairline =====
+      const scrollProgressBar = document.getElementById('scroll-progress');
+      let scrollRafPending = false;
+
+      function updateProgress() {
+        scrollRafPending = false;
+        if (!scrollProgressBar) return;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+        scrollProgressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      function onScrollOrResize() {
+        if (scrollRafPending) return;
+        scrollRafPending = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      updateProgress();
+
+      // ===== 2. Mobile Navigation Drawer =====
+      const topNav = document.getElementById('top-nav');
+      const btnMobileMenu = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenuOpen = document.getElementById('icon-menu-open');
+      const iconMenuClose = document.getElementById('icon-menu-close');
+
+      function setMobileMenu(open: boolean) {
+        if (!mobileMenu || !btnMobileMenu) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        btnMobileMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (iconMenuOpen) iconMenuOpen.classList.toggle('hidden', open);
+        if (iconMenuClose) iconMenuClose.classList.toggle('hidden', !open);
+      }
+
+      if (btnMobileMenu && mobileMenu) {
+        btnMobileMenu.addEventListener('click', function () {
+          const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+          setMobileMenu(!isCurrentlyOpen);
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenu(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+            setMobileMenu(false);
+            btnMobileMenu.focus();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (
+            !mobileMenu.classList.contains('hidden') &&
+            topNav &&
+            e.target instanceof Node &&
+            !topNav.contains(e.target)
+          ) {
+            setMobileMenu(false);
+          }
+        });
+      }
+
+      // ===== 3. Case Study Expand/Collapse =====
+      document.querySelectorAll<HTMLButtonElement>('.btn-case-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cid = btn.getAttribute('data-case');
+          if (!cid) return;
+          const detail = document.getElementById('detail-' + cid);
+          if (!detail) return;
+          const isHidden = detail.classList.toggle('hidden');
+          const expanded = !isHidden;
+          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          const labelSpan = btn.querySelector('.case-toggle-label');
+          const plusIcon = btn.querySelector('.case-icon-plus');
+          const minusIcon = btn.querySelector('.case-icon-minus');
+          if (labelSpan) labelSpan.textContent = expanded ? '收起拆解' : '展开架构拆解';
+          if (plusIcon) plusIcon.classList.toggle('hidden', expanded);
+          if (minusIcon) minusIcon.classList.toggle('hidden', !expanded);
+        });
+      });
+
+      // ===== 4. Full Resume Drawer Toggle =====
+      const btnToggleResume = document.getElementById('btn-toggle-resume');
+      const fullResumeDrawer = document.getElementById('full-resume-drawer');
+      const resumeToggleText = document.getElementById('resume-toggle-text');
+      const resumeToggleIcon = document.getElementById('resume-toggle-icon');
+      let resumeOpen = false;
+
+      if (btnToggleResume && fullResumeDrawer) {
+        btnToggleResume.addEventListener('click', function () {
+          resumeOpen = !resumeOpen;
+          fullResumeDrawer.classList.toggle('hidden', !resumeOpen);
+          btnToggleResume.setAttribute('aria-expanded', resumeOpen ? 'true' : 'false');
+          if (resumeToggleText) {
+            resumeToggleText.textContent = resumeOpen ? '收起完整履历' : '展开完整履历与技术栈';
+          }
+          if (resumeToggleIcon) {
+            resumeToggleIcon.classList.toggle('rotate-180', resumeOpen);
+          }
+        });
+      }
+
+      // ===== 5. Scroll Reveal =====
+      const revealEls = document.querySelectorAll('.reveal');
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // ===== 6. Toast, Copy Email & Print =====
+      const toastEl = document.getElementById('toast');
+      let toastTimer: number | null = null;
+
+      function showToast(msg: string) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      }
+
+      function fallbackCopy(text: string) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制邮箱：' + text);
+        } catch {
+          showToast('邮箱地址：' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      const btnCopyEmail = document.getElementById('btn-copy-email');
+      if (btnCopyEmail) {
+        btnCopyEmail.addEventListener('click', function () {
+          const email = btnCopyEmail.getAttribute('data-email') || '150273112@qq.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(email)
+              .then(function () {
+                showToast('已复制邮箱：' + email);
+              })
+              .catch(function () {
+                fallbackCopy(email);
+              });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      const btnPrintResume = document.getElementById('btn-print-resume');
+      if (btnPrintResume) {
+        btnPrintResume.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</Layout>

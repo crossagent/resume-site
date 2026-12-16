@@ -1,0 +1,53 @@
+---
+import { Plus, Minus } from '@lucide/astro';
+import { selectedWorks } from '../data/portfolio';
+---
+
+<section id="works" class="max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-22">
+  <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+    <div>
+      <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">02 / SELECTED WORKS</div>
+      <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster">精选产品与系统案例</h2>
+    </div>
+    <p class="text-xs font-mono text-stone-muted">点击任意案例展开完整「痛点 → 架构 → 成果」拆解</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+    {selectedWorks.map((work) => (
+      <article class="studio-card reveal rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-muted mb-4 sm:mb-5">
+            <span>{work.tag}</span>
+            <span class:list={['shrink-0', work.accentMetric ? 'text-vermilion' : 'text-alabaster']}>{work.metric}</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-medium text-alabaster leading-snug">{work.title}</h3>
+          <p class="text-sm text-stone-muted mt-2.5 leading-relaxed">{work.summary}</p>
+        </div>
+
+        <div
+          id={`detail-${work.id}`}
+          class="case-detail hidden mt-6 pt-5 hairline-t space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed"
+        >
+          <p><strong class="font-medium text-alabaster">痛点：</strong>{work.pain}</p>
+          <p><strong class="font-medium text-alabaster">架构解法：</strong>{work.architecture}</p>
+          <p><strong class="font-medium text-alabaster">量化交付：</strong>{work.delivery}</p>
+        </div>
+
+        <div class="mt-6 pt-4 hairline-t flex items-center justify-between gap-3">
+          <span class="text-[11px] font-mono text-stone-muted">{work.orgRole}</span>
+          <button
+            type="button"
+            data-case={work.id}
+            aria-expanded="false"
+            aria-controls={`detail-${work.id}`}
+            class="btn-case-toggle no-print min-h-[44px] px-2 -mr-2 text-xs font-mono text-alabaster hover:text-vermilion transition-colors inline-flex items-center gap-1.5 shrink-0"
+          >
+            <span class="case-toggle-label">展开架构拆解</span>
+            <Plus class="case-icon-plus w-3.5 h-3.5" />
+            <Minus class="case-icon-minus w-3.5 h-3.5 hidden" />
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

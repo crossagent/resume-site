@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import studioBg from '../assets/studio-bg.webp';
+import { heroStats, siteMeta } from '../data/portfolio';
+---
+
+<section
+  id="hero"
+  aria-label="工作室首屏"
+  class="relative min-h-[88svh] lg:min-h-[min(100svh,860px)] flex flex-col justify-between overflow-hidden bg-void pt-24 sm:pt-28 pb-8 sm:pb-12"
+>
+  <!-- Atmospheric Architectural Studio Backdrop -->
+  <div class="hero-backdrop absolute inset-0 pointer-events-none select-none">
+    <Image
+      src={studioBg}
+      alt="暗调混凝土与暖光束建筑工作室空间"
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="w-full h-full object-cover object-[66%_center] md:object-center opacity-75 sm:opacity-85"
+    />
+    <!-- Vertical dark fade for mobile & bottom seamless transition -->
+    <div class="absolute inset-0 bg-gradient-to-b from-void/80 via-void/35 to-void"></div>
+    <!-- Horizontal readability scrim on left for editorial display typography -->
+    <div class="absolute inset-0 bg-gradient-to-r from-void/90 via-void/65 sm:via-void/50 to-void/25 sm:to-transparent"></div>
+  </div>
+
+  <!-- Editorial Foreground Copy -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 my-auto py-8 sm:py-12">
+    <div class="max-w-3xl">
+      <p class="text-[11px] font-mono tracking-[0.16em] sm:tracking-[0.2em] uppercase text-stone-muted mb-5 sm:mb-6 flex items-center gap-2.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-vermilion shrink-0"></span>
+        <span>{siteMeta.eyebrow}</span>
+      </p>
+
+      <h1 class="editorial-display">
+        用游戏工业级<span class="editorial-serif-accent font-normal ml-1.5">Systems</span><br />
+        与 AI Agent 工程，<br />
+        打造高完成度产品。
+      </h1>
+
+      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed font-light">
+        周笑宇 — 独立产品构建者与资深技术策划负责人。历经腾讯、字节跳动、沐瞳与无端一线商业项目，专注将复杂玩法架构、研发工具链与生产级 AI 工作流转化为可交付的数字产品。
+      </p>
+
+      <div class="no-print mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+        <a
+          href="#works"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-void hover:bg-white transition-colors"
+        >
+          <span>查看精选案例</span>
+          <ArrowDown class="w-3.5 h-3.5" />
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono tracking-wider hairline-all bg-void/55 backdrop-blur-sm text-alabaster hover:border-white/35 transition-colors"
+        >
+          <span>合作沟通</span>
+          <ArrowUpRight class="w-3.5 h-3.5 text-vermilion" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Metrics & Scroll Cue -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10">
+    <div class="hairline-t pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-x-8 text-[10.5px] sm:text-[11px] font-mono tracking-normal sm:tracking-wider text-stone-muted">
+        {heroStats.map((stat) => (
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+            <strong class="text-sm sm:text-xs text-alabaster font-medium">{stat.value}</strong>
+            <span class="leading-snug">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <a
+        href="#capabilities"
+        class="no-print hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono tracking-widest uppercase text-alabaster hover:text-vermilion transition-colors py-2"
+      >
+        <span>SCROLL</span>
+        <ArrowDown class="w-3.5 h-3.5" />
+      </a>
+    </div>
+  </div>
+</section>
