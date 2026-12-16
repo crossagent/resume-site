@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowRight, Blocks, Box, FileSpreadsheet, Scissors } from '@lucide/astro';
+import { ArrowDown, ArrowRight, Blocks, Database, FileSpreadsheet, Scissors } from '@lucide/astro';
 import { studioPedigree, toolTrims } from '../data/portfolio';
 ---
 
@@ -10,7 +10,7 @@ import { studioPedigree, toolTrims } from '../data/portfolio';
       定制项目专用<span class="editorial-serif-accent font-normal mx-1.5">Harness</span>，本质是技术策划对现有工具的剪裁
     </h2>
     <p class="mt-2.5 text-sm sm:text-base text-stone-muted max-w-2xl leading-relaxed">
-      不是靠提示词反复抽卡，也不必从零造重型软件——把 Excel、Blender 与引擎里 90% 的冗余复杂度裁掉，封装成只给 AI 调度和人类局部微调的专属 Harness。
+      不是靠提示词反复抽卡，也不必从零造重型软件——把 Excel、多平台知识库与引擎里 90% 的冗余复杂度裁掉，封装成只给 AI 调度和人类审核拍板的专属 Harness。
     </p>
   </div>
 
@@ -30,7 +30,7 @@ import { studioPedigree, toolTrims } from '../data/portfolio';
           <div class="md:col-span-4 rounded-xl bg-void/65 border border-white/8 px-4 py-3.5 flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-stone-muted shrink-0">
               {item.id === 'excel' && <FileSpreadsheet class="w-4 h-4" />}
-              {item.id === 'blender' && <Box class="w-4 h-4" />}
+              {item.id === 'knowledge' && <Database class="w-4 h-4" />}
               {item.id === 'engine' && <Blocks class="w-4 h-4" />}
             </div>
             <div class="min-w-0">

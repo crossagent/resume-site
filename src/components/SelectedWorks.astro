@@ -1,6 +1,119 @@
 ---
-import { Plus, Minus } from '@lucide/astro';
-import { selectedWorks } from '../data/portfolio';
+import { Image, getImage } from 'astro:assets';
+import { Plus, Minus, Expand, ChevronLeft, ChevronRight, X } from '@lucide/astro';
+import {
+  selectedWorks,
+  type CaseAssistantDiffSample,
+  type CaseAssistantStat,
+  type CaseBugEvidenceItem,
+  type CaseEvalDimension,
+  type CaseEvalScenario,
+} from '../data/portfolio';
+
+type LightboxMedia =
+  | {
+      kind: 'image';
+      id: string;
+      tabLabel: string;
+      title: string;
+      caption: string;
+      alt: string;
+      src: string;
+    }
+  | {
+      kind: 'eval';
+      id: string;
+      tabLabel: string;
+      title: string;
+      caption: string;
+      period: string;
+      source: string;
+      usage: CaseEvalDimension;
+      effect: CaseEvalDimension;
+      breakdownTitle?: string;
+      scenarios?: CaseEvalScenario[];
+    }
+  | {
+      kind: 'assistant';
+      id: string;
+      tabLabel: string;
+      title: string;
+      caption: string;
+      systemTag: string;
+      gateBadge: string;
+      subjectLine: string;
+      sourceLine: string;
+      stats: CaseAssistantStat[];
+      samples: CaseAssistantDiffSample[];
+      riskNote: string;
+    }
+  | {
+      kind: 'bug';
+      id: string;
+      tabLabel: string;
+      title: string;
+      caption: string;
+      issueId: string;
+      issueTitle: string;
+      confidence: string;
+      agentVersion: string;
+      rootCategory: string;
+      summary: string;
+      fixAdvice: string;
+      evidence: CaseBugEvidenceItem[];
+    };
+
+interface LightboxCase {
+  id: string;
+  tag: string;
+  title: string;
+  media: LightboxMedia[];
+}
+
+const worksWithFullMedia = await Promise.all(
+  selectedWorks.map(async (work) => {
+    const resolvedMedia = await Promise.all(
+      work.media.map(async (item) => {
+        if (item.kind !== 'image') {
+          return item;
+        }
+        const optimized = await getImage({
+          src: item.image,
+          width: 1600,
+          format: 'webp',
+          quality: 88,
+        });
+        return {
+          ...item,
+          fullSrc: optimized.src,
+        };
+      })
+    );
+    return {
+      ...work,
+      media: resolvedMedia,
+    };
+  })
+);
+
+const galleryData: LightboxCase[] = worksWithFullMedia.map((work) => ({
+  id: work.id,
+  tag: work.tag,
+  title: work.title,
+  media: work.media.map((m) =>
+    m.kind === 'image'
+      ? {
+          kind: 'image',
+          id: m.id,
+          tabLabel: m.tabLabel,
+          title: m.title,
+          caption: m.caption,
+          alt: m.alt,
+          src: m.fullSrc,
+        }
+      : m
+  ),
+}));
 ---
 
 <section id="works" class="max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-22">
@@ -9,38 +122,284 @@ import { selectedWorks } from '../data/portfolio';
       <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">01 / SELECTED WORKS</div>
       <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster">精选产品与系统案例</h2>
     </div>
-    <p class="text-xs font-mono text-stone-muted">点击任意案例展开完整「痛点 → 架构 → 成果」拆解</p>
+    <p class="text-xs font-mono text-stone-muted">先看现状痛点 · 再看下方「解决效果 + 工具形态」· 展开工程架构拆解</p>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-start">
-    {selectedWorks.map((work) => (
-      <article class="studio-card reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-mono text-stone-muted mb-4 sm:mb-5">
-            <span>{work.tag}</span>
-            <span class:list={['shrink-0', work.accentMetric ? 'text-vermilion' : 'text-alabaster']}>{work.metric}</span>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-start">
+    {worksWithFullMedia.map((work) => (
+      <article
+        class="studio-card reveal rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-w-0"
+        data-case-card={work.id}
+      >
+        <div class="min-w-0">
+          <!-- Top Tag + Metric Pill -->
+          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-[11px] font-mono text-stone-muted mb-3.5">
+            <span class="truncate">{work.tag}</span>
+            <span
+              class:list={[
+                'shrink-0 px-2 py-0.5 rounded-full bg-void/60 text-[10.5px]',
+                work.accentMetric ? 'text-vermilion border border-vermilion/35' : 'text-alabaster hairline-all',
+              ]}
+            >
+              {work.metric}
+            </span>
           </div>
-          <h3 class="text-lg sm:text-xl font-medium text-alabaster leading-snug">{work.title}</h3>
-          <p class="text-sm text-stone-muted mt-2.5 leading-relaxed">{work.summary}</p>
+
+          <!-- Title & Prior Pain Statement -->
+          <h3 class="text-lg sm:text-[19px] font-medium text-alabaster leading-snug">
+            {work.title}
+          </h3>
+          <p class="text-xs sm:text-[13px] text-stone-muted mt-2.5 leading-relaxed lg:min-h-[3.8rem]">
+            <span class="inline-block px-1.5 py-0.5 mr-1.5 rounded bg-white/5 hairline-all text-[10px] font-mono text-zinc-300 align-baseline">现状痛点</span>{work.summary}
+          </p>
+
+          <!-- Below: Solution Effect & Tool Form (Default Tab: 成效量化) -->
+          <div class="mt-4 flex items-center justify-between text-[10px] font-mono tracking-[0.14em] uppercase text-stone-muted/85 px-0.5">
+            <span>解决效果与工具形态</span>
+            <span class="text-vermilion/85">EFFECT & TOOL</span>
+          </div>
+          <div class="mt-1.5 rounded-xl bg-void/85 hairline-all overflow-hidden">
+            <!-- Tab Switcher -->
+            <div
+              class:list={[
+                'no-print grid gap-1 p-1.5 hairline-b bg-surface-elevated/80',
+                work.media.length === 4 ? 'grid-cols-4' : 'grid-cols-3',
+              ]}
+              role="tablist"
+              aria-label={`${work.title}实证视图切换`}
+            >
+              {work.media.map((item, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-case-tab={work.id}
+                  data-tab-index={idx}
+                  class:list={[
+                    'case-tab-btn min-h-[36px] px-1 py-1 rounded-lg text-[10.5px] sm:text-[11px] font-mono transition-colors border truncate cursor-pointer',
+                    idx === 0
+                      ? 'bg-vermilion/15 text-alabaster border-vermilion/45'
+                      : 'text-stone-muted hover:text-alabaster border-transparent hover:bg-white/5',
+                  ]}
+                >
+                  {item.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            <!-- Active Panels -->
+            {work.media.map((item, idx) => (
+              <div
+                data-case-panel={work.id}
+                data-panel-index={idx}
+                class:list={[idx !== 0 && 'hidden']}
+              >
+                {item.kind === 'image' && (
+                  <button
+                    type="button"
+                    data-lightbox-open
+                    data-case-id={work.id}
+                    data-media-idx={idx}
+                    aria-label={`放大查看 ${item.title}`}
+                    class="group relative block w-full aspect-[16/10] bg-[#0B0C0F] overflow-hidden cursor-zoom-in focus-visible:outline-none"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      widths={[480, 880]}
+                      sizes="(max-width: 1023px) 92vw, 520px"
+                      loading="lazy"
+                      class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                    />
+                  </button>
+                )}
+
+                {item.kind === 'eval' && (
+                  <button
+                    type="button"
+                    data-lightbox-open
+                    data-case-id={work.id}
+                    data-media-idx={idx}
+                    aria-label={`放大查看 ${item.title}`}
+                    class="group w-full min-h-[196px] bg-[#0B0C0F] p-3 text-left flex flex-col justify-between gap-2.5 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
+                  >
+                    <div class="flex items-center justify-between gap-2 text-[9.5px] font-mono text-stone-muted">
+                      <span class="truncate">{item.period}</span>
+                      <span class="shrink-0 text-vermilion/90">点击看明细</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="rounded-lg bg-surface/90 hairline-all p-2.5 space-y-2 min-w-0">
+                        <div class="text-[9.5px] font-mono text-stone-muted tracking-wider truncate">
+                          {item.usage.heading}
+                        </div>
+                        <div class="space-y-1.5">
+                          {item.usage.items.map((metric) => (
+                            <div class="flex items-baseline justify-between gap-1.5">
+                              <span class="text-[10px] text-zinc-400 truncate">{metric.shortLabel}</span>
+                              <span class="text-[12px] font-mono font-semibold text-alabaster tabular-nums shrink-0">
+                                {metric.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div class="rounded-lg bg-surface/90 border border-vermilion/25 p-2.5 space-y-2 min-w-0">
+                        <div class="text-[9.5px] font-mono text-vermilion tracking-wider truncate">
+                          {item.effect.heading}
+                        </div>
+                        <div class="space-y-1.5">
+                          {item.effect.items.map((metric) => (
+                            <div class="flex items-baseline justify-between gap-1.5">
+                              <span class="text-[10px] text-zinc-400 truncate">{metric.shortLabel}</span>
+                              <span
+                                class:list={[
+                                  'text-[12px] font-mono font-semibold tabular-nums shrink-0',
+                                  metric.accent ? 'text-vermilion' : 'text-alabaster',
+                                ]}
+                              >
+                                {metric.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {item.footnote && (
+                      <div class="text-[10px] font-mono text-stone-muted/90 truncate pt-1 hairline-t">
+                        {item.footnote}
+                      </div>
+                    )}
+                  </button>
+                )}
+
+                {item.kind === 'assistant' && (
+                  <button
+                    type="button"
+                    data-lightbox-open
+                    data-case-id={work.id}
+                    data-media-idx={idx}
+                    aria-label={`放大查看 ${item.title}`}
+                    class="group w-full min-h-[196px] bg-[#0B0C0F] p-3 text-left flex flex-col justify-between gap-2 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
+                  >
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                      <span class="text-alabaster font-medium truncate">{item.systemTag}</span>
+                      <span class="shrink-0 px-1.5 py-0.5 rounded bg-vermilion/15 border border-vermilion/40 text-vermilion text-[9.5px]">
+                        {item.gateBadge}
+                      </span>
+                    </div>
+
+                    <div class="rounded-lg bg-surface/90 hairline-all p-2.5 space-y-2">
+                      <div class="text-[11px] font-medium text-alabaster truncate">{item.subjectLine}</div>
+                      <div class="text-[10px] font-mono text-stone-muted truncate">{item.sourceLine}</div>
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-0.5">
+                        {item.stats.map((st) => (
+                          <div class="rounded bg-void/75 hairline-all px-2 py-1.5 min-w-0">
+                            <div
+                              class:list={[
+                                'text-[12px] font-mono font-semibold tabular-nums',
+                                st.accent ? 'text-vermilion' : 'text-alabaster',
+                              ]}
+                            >
+                              {st.value}
+                            </div>
+                            <div class="text-[9.5px] text-stone-muted truncate mt-0.5">{st.label}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div class="text-[10px] font-mono text-zinc-300/90 truncate pt-0.5">
+                      示例 Diff：{item.samples.map((s) => `${s.cell} ${s.field}`).join(' · ')}
+                    </div>
+                  </button>
+                )}
+
+                {item.kind === 'bug' && (
+                  <button
+                    type="button"
+                    data-lightbox-open
+                    data-case-id={work.id}
+                    data-media-idx={idx}
+                    aria-label={`放大查看 ${item.title}`}
+                    class="group w-full min-h-[196px] bg-[#0B0C0F] p-3 text-left flex flex-col justify-between gap-2 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
+                  >
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                      <span class="text-alabaster font-medium truncate">
+                        Redmine {item.issueId} · {item.agentVersion}
+                      </span>
+                      <span class="shrink-0 px-1.5 py-0.5 rounded bg-vermilion/15 border border-vermilion/40 text-vermilion text-[9.5px]">
+                        {item.confidence}
+                      </span>
+                    </div>
+
+                    <div class="rounded-lg bg-surface/90 hairline-all p-2.5 space-y-1.5">
+                      <div class="text-[11px] font-medium text-alabaster leading-snug line-clamp-1">
+                        {item.issueTitle}
+                      </div>
+                      <div class="text-[10px] font-mono text-vermilion/90 truncate">
+                        根因：{item.rootCategory}
+                      </div>
+                      <p class="text-[10.5px] text-zinc-300 leading-relaxed line-clamp-3">
+                        {item.summary}
+                      </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                      {item.evidence.map((ev) => (
+                        <span class="px-1.5 py-0.5 rounded bg-surface/90 hairline-all text-[9.5px] font-mono text-stone-muted">
+                          {ev.layer}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                )}
+
+                <div class="px-3 py-2.5 hairline-t bg-surface/65">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-[11px] font-mono text-alabaster truncate">{item.title}</div>
+                    <button
+                      type="button"
+                      data-lightbox-open
+                      data-case-id={work.id}
+                      data-media-idx={idx}
+                      aria-label={`放大预览 ${item.title}`}
+                      class="no-print shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-void/70 hairline-all text-[10px] font-mono text-stone-muted hover:text-vermilion transition-colors cursor-pointer"
+                    >
+                      <Expand class="w-2.5 h-2.5" />
+                      <span>放大</span>
+                    </button>
+                  </div>
+                  <p class="text-[11px] text-stone-muted mt-1 leading-relaxed line-clamp-2">
+                    {item.caption}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
+        <!-- Collapsible Engineering Detail -->
         <div
           id={`detail-${work.id}`}
-          class="case-detail hidden mt-6 pt-5 hairline-t space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed"
+          class="case-detail hidden mt-5 pt-4 hairline-t space-y-3 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
         >
           <p><strong class="font-medium text-alabaster">痛点：</strong>{work.pain}</p>
           <p><strong class="font-medium text-alabaster">架构解法：</strong>{work.architecture}</p>
           <p><strong class="font-medium text-alabaster">量化交付：</strong>{work.delivery}</p>
         </div>
 
-        <div class="mt-6 pt-4 hairline-t flex items-center justify-between gap-3">
-          <span class="text-[11px] font-mono text-stone-muted">{work.orgRole}</span>
+        <!-- Card Footer -->
+        <div class="mt-5 pt-3.5 hairline-t flex items-center justify-between gap-3">
+          <span class="text-[11px] font-mono text-stone-muted truncate">{work.orgRole}</span>
           <button
             type="button"
             data-case={work.id}
             aria-expanded="false"
             aria-controls={`detail-${work.id}`}
-            class="btn-case-toggle no-print min-h-[44px] px-2 -mr-2 text-xs font-mono text-alabaster hover:text-vermilion transition-colors inline-flex items-center gap-1.5 shrink-0"
+            class="btn-case-toggle no-print min-h-[44px] px-2 -mr-2 text-xs font-mono text-alabaster hover:text-vermilion transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <span class="case-toggle-label">展开架构拆解</span>
             <Plus class="case-icon-plus w-3.5 h-3.5" />
@@ -50,4 +409,536 @@ import { selectedWorks } from '../data/portfolio';
       </article>
     ))}
   </div>
+
+  <!-- Full-Screen Lightbox Modal for Case Evidence -->
+  <div
+    id="case-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-title"
+    class="no-print hidden fixed inset-0 z-[70] bg-void/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]"
+  >
+    <!-- Header -->
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-3 pb-3 hairline-b">
+      <div class="min-w-0">
+        <div id="lightbox-case-tag" class="text-[10.5px] font-mono uppercase tracking-[0.18em] text-vermilion truncate"></div>
+        <h3 id="lightbox-title" class="text-sm sm:text-base font-medium text-alabaster truncate mt-0.5"></h3>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="lightbox-counter" class="text-xs font-mono text-stone-muted px-2">1 / 3</span>
+        <button
+          id="lightbox-close"
+          type="button"
+          aria-label="关闭预览"
+          class="min-w-[44px] min-h-[44px] rounded-full hairline-all bg-surface flex items-center justify-center text-alabaster hover:text-vermilion hover:border-vermilion/40 transition-colors cursor-pointer"
+        >
+          <X class="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage (Image / Usage×Effect Dashboard / Redmine Bug Attribution Report) -->
+    <div
+      id="lightbox-stage"
+      class="relative flex-1 min-h-0 max-w-6xl w-full mx-auto my-3 flex items-center justify-center"
+    >
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="上一项证据"
+        class="hidden sm:flex min-w-[44px] min-h-[44px] rounded-full hairline-all bg-surface/90 items-center justify-center text-alabaster hover:text-vermilion hover:border-vermilion/40 transition-colors shrink-0 mr-3 cursor-pointer"
+      >
+        <ChevronLeft class="w-5 h-5" />
+      </button>
+
+      <div
+        id="lightbox-img-wrap"
+        class="relative max-w-full max-h-[72svh] flex items-center justify-center rounded-2xl hairline-all bg-[#0B0C0F] overflow-hidden p-2 sm:p-3"
+      >
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-w-full max-h-[68svh] w-auto h-auto object-contain select-none"
+        />
+      </div>
+
+      <div
+        id="lightbox-rich-wrap"
+        class="hidden w-full max-w-4xl max-h-[72svh] overflow-y-auto rounded-2xl hairline-all bg-surface p-4 sm:p-6 space-y-4"
+      ></div>
+
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="下一项证据"
+        class="hidden sm:flex min-w-[44px] min-h-[44px] rounded-full hairline-all bg-surface/90 items-center justify-center text-alabaster hover:text-vermilion hover:border-vermilion/40 transition-colors shrink-0 ml-3 cursor-pointer"
+      >
+        <ChevronRight class="w-5 h-5" />
+      </button>
+    </div>
+
+    <!-- Footer Caption & Quick View Switcher -->
+    <div class="max-w-6xl w-full mx-auto pt-3 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+      <div id="lightbox-pills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 shrink-0"></div>
+    </div>
+  </div>
+
+  <script type="application/json" id="case-gallery-data" set:html={JSON.stringify(galleryData)} />
 </section>
+
+<script>
+  (function () {
+    // 1. Card Evidence Tab Switcher
+    document.querySelectorAll<HTMLButtonElement>('[data-case-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const caseId = btn.getAttribute('data-case-tab');
+        const idx = btn.getAttribute('data-tab-index');
+        if (!caseId || idx === null) return;
+
+        document
+          .querySelectorAll<HTMLButtonElement>(`[data-case-tab="${caseId}"]`)
+          .forEach((tab) => {
+            const active = tab.getAttribute('data-tab-index') === idx;
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.classList.toggle('bg-vermilion/15', active);
+            tab.classList.toggle('text-alabaster', active);
+            tab.classList.toggle('border-vermilion/45', active);
+            tab.classList.toggle('text-stone-muted', !active);
+            tab.classList.toggle('border-transparent', !active);
+          });
+
+        document
+          .querySelectorAll<HTMLElement>(`[data-case-panel="${caseId}"]`)
+          .forEach((panel) => {
+            const active = panel.getAttribute('data-panel-index') === idx;
+            panel.classList.toggle('hidden', !active);
+          });
+      });
+    });
+
+    // 2. Lightbox Preview & Touch Swipe
+    interface EvalMetric {
+      label: string;
+      shortLabel: string;
+      value: string;
+      sub: string;
+      accent?: boolean;
+    }
+
+    interface EvalDimension {
+      heading: string;
+      items: EvalMetric[];
+    }
+
+    interface EvalScenario {
+      name: string;
+      count: number;
+      meta: string;
+    }
+
+    interface BugEvidenceItem {
+      layer: string;
+      target: string;
+      detail: string;
+    }
+
+    interface AssistantStat {
+      value: string;
+      label: string;
+      accent?: boolean;
+    }
+
+    interface AssistantDiffSample {
+      cell: string;
+      field: string;
+      before: string;
+      after: string;
+    }
+
+    type LightboxMedia =
+      | {
+          kind: 'image';
+          id: string;
+          tabLabel: string;
+          title: string;
+          caption: string;
+          alt: string;
+          src: string;
+        }
+      | {
+          kind: 'eval';
+          id: string;
+          tabLabel: string;
+          title: string;
+          caption: string;
+          period: string;
+          source: string;
+          usage: EvalDimension;
+          effect: EvalDimension;
+          breakdownTitle?: string;
+          scenarios?: EvalScenario[];
+        }
+      | {
+          kind: 'assistant';
+          id: string;
+          tabLabel: string;
+          title: string;
+          caption: string;
+          systemTag: string;
+          gateBadge: string;
+          subjectLine: string;
+          sourceLine: string;
+          stats: AssistantStat[];
+          samples: AssistantDiffSample[];
+          riskNote: string;
+        }
+      | {
+          kind: 'bug';
+          id: string;
+          tabLabel: string;
+          title: string;
+          caption: string;
+          issueId: string;
+          issueTitle: string;
+          confidence: string;
+          agentVersion: string;
+          rootCategory: string;
+          summary: string;
+          fixAdvice: string;
+          evidence: BugEvidenceItem[];
+        };
+
+    interface LightboxCase {
+      id: string;
+      tag: string;
+      title: string;
+      media: LightboxMedia[];
+    }
+
+    const dataEl = document.getElementById('case-gallery-data');
+    const lightbox = document.getElementById('case-lightbox');
+    if (!dataEl || !lightbox) return;
+    if (lightbox.parentElement !== document.body) {
+      document.body.appendChild(lightbox);
+    }
+
+    let cases: LightboxCase[] = [];
+    try {
+      cases = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      return;
+    }
+
+    const caseMap = new Map<string, LightboxCase>(cases.map((c) => [c.id, c]));
+    const imgWrapEl = document.getElementById('lightbox-img-wrap');
+    const richWrapEl = document.getElementById('lightbox-rich-wrap');
+    const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const tagEl = document.getElementById('lightbox-case-tag');
+    const titleEl = document.getElementById('lightbox-title');
+    const captionEl = document.getElementById('lightbox-caption');
+    const counterEl = document.getElementById('lightbox-counter');
+    const pillsEl = document.getElementById('lightbox-pills');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const stageEl = document.getElementById('lightbox-stage');
+
+    let activeCaseId = '';
+    let activeIdx = 0;
+    let lastFocused: HTMLElement | null = null;
+    let touchStartX = 0;
+
+    function esc(text: string): string {
+      return text
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    function renderEvalDashboard(item: Extract<LightboxMedia, { kind: 'eval' }>): string {
+      const renderDim = (dim: EvalDimension, isEffect: boolean) => `
+        <div class="rounded-xl bg-void/75 ${isEffect ? 'border border-vermilion/30' : 'hairline-all'} p-4 space-y-3">
+          <div class="text-[11px] font-mono tracking-[0.16em] uppercase ${isEffect ? 'text-vermilion' : 'text-stone-muted'}">${esc(dim.heading)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${dim.items
+              .map(
+                (m) => `
+              <div class="rounded-lg bg-surface/80 hairline-all p-3">
+                <div class="text-[11px] text-stone-muted">${esc(m.label)}</div>
+                <div class="text-lg sm:text-xl font-mono font-semibold tabular-nums mt-1 ${m.accent ? 'text-vermilion' : 'text-alabaster'}">${esc(m.value)}</div>
+                <div class="text-[10.5px] font-mono text-zinc-400 mt-1 leading-snug">${esc(m.sub)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      let breakdownHtml = '';
+      if (item.scenarios && item.scenarios.length) {
+        const maxCount = Math.max(...item.scenarios.map((s) => s.count), 1);
+        const rows = item.scenarios
+          .map((s) => {
+            const pct = Math.max(4, Math.round((s.count / maxCount) * 100));
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="text-alabaster truncate">${esc(s.name)}</span>
+                  <span class="font-mono text-[11px] text-vermilion shrink-0 tabular-nums">${esc(s.meta)}</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-void/90 overflow-hidden">
+                  <div class="h-full rounded-full bg-vermilion/80" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+        breakdownHtml = `
+          <div class="rounded-xl bg-void/65 hairline-all p-4 space-y-3">
+            <div class="text-[11px] font-mono text-stone-muted">${esc(item.breakdownTitle || '实测明细')}</div>
+            <div class="space-y-2.5">${rows}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-muted pb-3 hairline-b">
+          <span>${esc(item.period)}</span>
+          <span>${esc(item.source)}</span>
+        </div>
+        <div class="grid grid-cols-1 gap-3.5">
+          ${renderDim(item.usage, false)}
+          ${renderDim(item.effect, true)}
+        </div>
+        ${breakdownHtml}
+      `;
+    }
+
+    function renderAssistantView(item: Extract<LightboxMedia, { kind: 'assistant' }>): string {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 hairline-b">
+          <div class="text-xs font-mono text-alabaster">${esc(item.systemTag)}</div>
+          <span class="px-2.5 py-1 rounded-full bg-vermilion/15 border border-vermilion/40 text-vermilion text-xs font-mono">
+            ${esc(item.gateBadge)}
+          </span>
+        </div>
+        <div class="rounded-xl bg-void/75 hairline-all p-3.5 space-y-1.5">
+          <div class="text-sm font-medium text-alabaster">${esc(item.subjectLine)}</div>
+          <div class="text-xs font-mono text-stone-muted">${esc(item.sourceLine)}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${item.stats
+            .map(
+              (st) => `
+            <div class="rounded-xl bg-void/70 hairline-all p-3">
+              <div class="text-lg font-mono font-semibold tabular-nums ${st.accent ? 'text-vermilion' : 'text-alabaster'}">${esc(st.value)}</div>
+              <div class="text-[11px] text-stone-muted mt-1">${esc(st.label)}</div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono text-stone-muted uppercase tracking-wider">代表性逐单元格变更（前值 → 新值）</div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${item.samples
+              .map(
+                (s) => `
+              <div class="rounded-xl bg-void/65 hairline-all p-3 space-y-1.5">
+                <div class="flex items-center gap-2 text-xs font-mono">
+                  <span class="px-2 py-0.5 rounded bg-surface hairline-all text-vermilion">${esc(s.cell)}</span>
+                  <span class="text-alabaster font-medium">${esc(s.field)}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-lg bg-surface/70 px-2.5 py-2 text-stone-muted"><span class="font-mono text-[10px] mr-1.5 opacity-75">前值</span>${esc(s.before)}</div>
+                  <div class="rounded-lg bg-vermilion/10 border border-vermilion/25 px-2.5 py-2 text-alabaster"><span class="font-mono text-[10px] text-vermilion mr-1.5">新值</span>${esc(s.after)}</div>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+        <div class="rounded-xl bg-void/75 border border-vermilion/25 p-3.5 space-y-1">
+          <div class="text-[11px] font-mono text-vermilion uppercase tracking-wider">风险隔离与审核门禁</div>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${esc(item.riskNote)}</p>
+        </div>
+      `;
+    }
+
+    function renderBugReport(item: Extract<LightboxMedia, { kind: 'bug' }>): string {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 hairline-b">
+          <div class="text-xs font-mono text-stone-muted">
+            Redmine <span class="text-alabaster font-semibold">${esc(item.issueId)}</span> · ${esc(item.agentVersion)}
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-vermilion/15 border border-vermilion/40 text-vermilion text-xs font-mono">
+            ${esc(item.confidence)}
+          </span>
+        </div>
+        <div class="space-y-2">
+          <div class="text-sm sm:text-base font-medium text-alabaster">${esc(item.issueTitle)}</div>
+          <div class="text-xs font-mono text-vermilion">根因分类：${esc(item.rootCategory)}</div>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${esc(item.summary)}</p>
+        </div>
+        <div class="rounded-xl bg-void/75 border border-vermilion/25 p-3.5 space-y-1.5">
+          <div class="text-[11px] font-mono text-vermilion uppercase tracking-wider">修复建议与安全边界</div>
+          <p class="text-xs sm:text-sm text-alabaster leading-relaxed">${esc(item.fixAdvice)}</p>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-[11px] font-mono text-stone-muted uppercase tracking-wider">多源自动核查证据链</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.evidence
+              .map(
+                (ev) => `
+              <div class="rounded-xl bg-void/65 hairline-all p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded bg-surface hairline-all text-[10px] font-mono text-vermilion">${esc(ev.layer)}</span>
+                </div>
+                <div class="text-[11px] font-mono text-alabaster break-all pt-1">${esc(ev.target)}</div>
+                <p class="text-[11px] text-stone-muted leading-relaxed">${esc(ev.detail)}</p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLightbox() {
+      const currentCase = caseMap.get(activeCaseId);
+      if (!currentCase || !currentCase.media.length) return;
+      const total = currentCase.media.length;
+      activeIdx = ((activeIdx % total) + total) % total;
+      const item = currentCase.media[activeIdx];
+
+      if (item.kind === 'image') {
+        richWrapEl?.classList.add('hidden');
+        imgWrapEl?.classList.remove('hidden');
+        if (imgEl) {
+          imgEl.src = item.src;
+          imgEl.alt = item.alt;
+        }
+      } else {
+        imgWrapEl?.classList.add('hidden');
+        if (imgEl) imgEl.src = '';
+        if (richWrapEl) {
+          richWrapEl.innerHTML =
+            item.kind === 'eval'
+              ? renderEvalDashboard(item)
+              : item.kind === 'assistant'
+                ? renderAssistantView(item)
+                : renderBugReport(item);
+          richWrapEl.classList.remove('hidden');
+        }
+      }
+
+      if (tagEl) tagEl.textContent = `${currentCase.tag} · ${currentCase.title}`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (captionEl) captionEl.textContent = item.caption;
+      if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${total}`;
+
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        currentCase.media.forEach((m, i) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.textContent = m.tabLabel;
+          pill.className =
+            i === activeIdx
+              ? 'min-h-[36px] px-3 py-1 rounded-full text-xs font-mono bg-vermilion/20 text-alabaster border border-vermilion/50 whitespace-nowrap cursor-pointer'
+              : 'min-h-[36px] px-3 py-1 rounded-full text-xs font-mono bg-surface text-stone-muted hover:text-alabaster hairline-all whitespace-nowrap cursor-pointer';
+          pill.addEventListener('click', () => {
+            activeIdx = i;
+            renderLightbox();
+          });
+          pillsEl.appendChild(pill);
+        });
+      }
+    }
+
+    function openLightbox(caseId: string, idx: number) {
+      if (!caseMap.has(caseId)) return;
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      activeCaseId = caseId;
+      activeIdx = idx;
+      renderLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (imgEl) imgEl.src = '';
+      lastFocused?.focus();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cid = btn.getAttribute('data-case-id') || '';
+        const idx = Number(btn.getAttribute('data-media-idx') || '0');
+        openLightbox(cid, idx);
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    prevBtn?.addEventListener('click', () => {
+      activeIdx -= 1;
+      renderLightbox();
+    });
+    nextBtn?.addEventListener('click', () => {
+      activeIdx += 1;
+      renderLightbox();
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === stageEl) {
+        closeLightbox();
+      }
+    });
+
+    stageEl?.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    stageEl?.addEventListener(
+      'touchend',
+      (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 48) {
+          activeIdx += deltaX < 0 ? 1 : -1;
+          renderLightbox();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft') {
+        activeIdx -= 1;
+        renderLightbox();
+      } else if (e.key === 'ArrowRight') {
+        activeIdx += 1;
+        renderLightbox();
+      }
+    });
+  })();
+</script>
