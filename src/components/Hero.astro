@@ -1,8 +1,20 @@
 ---
-import { Image } from 'astro:assets';
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
-import studioBg from '../assets/studio-bg.webp';
 import { heroStats, siteMeta } from '../data/portfolio';
+
+interface HeroBgMedia {
+  src: string;
+  srcset: string;
+  sizes: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  bgMedia: HeroBgMedia;
+}
+
+const { bgMedia } = Astro.props;
 ---
 
 <section
@@ -12,12 +24,15 @@ import { heroStats, siteMeta } from '../data/portfolio';
 >
   <!-- Atmospheric Architectural Studio Backdrop -->
   <div class="hero-backdrop absolute inset-0 pointer-events-none select-none">
-    <Image
-      src={studioBg}
+    <img
+      src={bgMedia.src}
+      srcset={bgMedia.srcset}
+      sizes={bgMedia.sizes}
+      width={bgMedia.width}
+      height={bgMedia.height}
       alt="暗调混凝土与暖光束建筑工作室空间"
-      widths={[640, 1024, 1600]}
-      sizes="100vw"
       loading="eager"
+      decoding="async"
       fetchpriority="high"
       class="w-full h-full object-cover object-[66%_center] md:object-center opacity-75 sm:opacity-85"
     />
@@ -40,7 +55,7 @@ import { heroStats, siteMeta } from '../data/portfolio';
         工业级游戏生产管线
       </h1>
 
-      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed font-light">
+      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed">
         AI 难进游戏正式管线，症结不在模型不够强，而在概率输出不可控。通过重新切分人机分工——<span class="text-alabaster font-normal">AI 承担检索与方案草拟，工程协议锁死安全边界，人聚焦关键决策与验收</span>——让 Agent 在真实研发中持续产出可交付结果。
       </p>
 
