@@ -12,15 +12,15 @@ import { selectedWorks } from '../data/portfolio';
     <p class="text-xs font-mono text-stone-muted">点击任意案例展开完整「痛点 → 架构 → 成果」拆解</p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-start">
     {selectedWorks.map((work) => (
-      <article class="studio-card reveal rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+      <article class="studio-card reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-muted mb-4 sm:mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-mono text-stone-muted mb-4 sm:mb-5">
             <span>{work.tag}</span>
             <span class:list={['shrink-0', work.accentMetric ? 'text-vermilion' : 'text-alabaster']}>{work.metric}</span>
           </div>
-          <h3 class="text-xl sm:text-2xl font-medium text-alabaster leading-snug">{work.title}</h3>
+          <h3 class="text-lg sm:text-xl font-medium text-alabaster leading-snug">{work.title}</h3>
           <p class="text-sm text-stone-muted mt-2.5 leading-relaxed">{work.summary}</p>
         </div>
 
