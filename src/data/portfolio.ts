@@ -32,20 +32,12 @@ export interface CaseStudy {
   delivery: string;
 }
 
-export interface LabExperiment {
-  tag: string;
-  status: string;
-  isLive?: boolean;
-  title: string;
-  description: string;
-  footerLabel: string;
-}
-
 export interface PhilosophyStep {
   index: string;
   accentIndex?: boolean;
   title: string;
   description: string;
+  boundary: string;
 }
 
 export interface PedigreeItem {
@@ -78,9 +70,8 @@ export const siteMeta = {
 export const navLinks: NavLink[] = [
   { label: '能力矩阵', mobileIndex: '01', href: '#capabilities' },
   { label: '精选案例', mobileIndex: '02', href: '#works' },
-  { label: '自研实验', mobileIndex: '03', href: '#lab' },
-  { label: '方法论', mobileIndex: '04', href: '#philosophy' },
-  { label: '过往履历', mobileIndex: '05', href: '#track-record' },
+  { label: '落地理念', mobileIndex: '03', href: '#philosophy' },
+  { label: '过往履历', mobileIndex: '04', href: '#track-record' },
 ];
 
 export const heroStats: HeroStat[] = [
@@ -167,45 +158,28 @@ export const selectedWorks: CaseStudy[] = [
   },
 ];
 
-export const labExperiments: LabExperiment[] = [
-  {
-    tag: 'EXP-01 · WEB ARCHITECTURE',
-    status: '● LIVE',
-    isLive: true,
-    title: '独立工作室官网与全端静态架构（本站）',
-    description:
-      '基于 Astro 与 Tailwind CSS v4 构建的零冗余前端静态站点，全站资源本地化打包并针对桌面端与移动端分别优化排版与交互，通过 GitHub 与 Cloudflare Pages 实现全球边缘自动部署。',
-    footerLabel: '全端自适应 · 静态边缘分发',
-  },
-  {
-    tag: 'EXP-02 · AI WORKFLOW',
-    status: '● IN PROGRESS',
-    title: '自动化数据流与 Agent 工具箱',
-    description:
-      '将大型项目验证过的 AI Agent 规划、规则护栏与确定性校验管线沉淀为轻量化独立工具，持续开放新作品位。',
-    footerLabel: '更多独立产品即将上线',
-  },
-];
-
 export const philosophySteps: PhilosophyStep[] = [
   {
-    index: '01 · 调度（AI）',
+    index: '01 · 边界切分 / AI 承担高熵探索',
     accentIndex: true,
-    title: '让 AI 承担探索与智能调度',
+    title: '把信息检索与方案草拟交给 AI',
     description:
-      '把跨表检索、上下文聚合、结构化草稿生成与多路径拆解交给大模型，极大压缩信息对齐与试错成本。',
+      '游戏研发充斥大量跨表关联、文档核对、缺陷初筛与多方案试错。将这类高上下文、高重复的探索工作交给 AI Agent，把人从“翻表、找资料、写初稿”的机械消耗中解放出来。',
+    boundary: 'AI 主导 · 跨源检索 / 关联推理 / 增量草稿',
   },
   {
-    index: '02 · 流程（确定性工具）',
-    title: '用确定性工程锁死稳定性',
+    index: '02 · 契约隔离 / 工具锁死确定性',
+    title: '用协议与脚本隔开“概率”和“生产”',
     description:
-      '拒绝“玄学黑盒”。通过强约束 Schema、规则护栏、可视化编辑器与增量 Diff 门禁，确保每一次输出都可追溯、可回滚。',
+      '绝不让大模型直接改动线上资产、重写配置表或破坏标准拓扑。通过 MCP、Schema 合同、Diff 对比与数值校验脚本，把 AI 的概率输出收束进可验证、可回滚的确定性管线。',
+    boundary: '工程护栏 · MCP 协议 / Schema 校验 / Diff 门禁',
   },
   {
-    index: '03 · 验收（人）',
-    title: '由人把控品味与最终结果',
+    index: '03 · 决策上移 / 人类把控价值与验收',
+    title: '让人聚焦判断、审美与最终拍板',
     description:
-      '工具负责效率，人负责核心体验判断、性能底线与商业交付责任——这也是小型独立团队能打赢大工程的关键。',
+      '用分级置信度、最小化 Diff 与母版对照将审核成本压到最低——人类不再从零搬砖，而是站在更高维度负责玩法目标定义、美术品控、例外裁决与正式区放行。',
+    boundary: '人类主导 · 目标定义 / 关键审核 / 最终交付',
   },
 ];
 
