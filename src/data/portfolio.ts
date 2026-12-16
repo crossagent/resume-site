@@ -47,7 +47,7 @@ export const siteMeta = {
     '周笑宇 — 独立产品构建者与资深技术策划负责人。历经腾讯、字节跳动、沐瞳与无端一线商业项目，专注游戏工业级系统架构、研发工具链与生产级 AI Agent 工程。',
   name: '周笑宇',
   englishName: 'ZHOU XIAOYU',
-  eyebrow: 'SHANGHAI · INDEPENDENT PRODUCT & SYSTEMS PRACTICE',
+  eyebrow: 'SHANGHAI · AI AGENT × GAME PRODUCTION PIPELINES',
   email: '150273112@qq.com',
   location: '上海 · UTC+8',
   education: '江苏大学 ｜ 计算机科学与技术 ｜ 工学学士',
@@ -64,9 +64,9 @@ export const navLinks: NavLink[] = [
 ];
 
 export const heroStats: HeroStat[] = [
-  { value: '160+', label: '研发成员 AI 工具落地' },
-  { value: '9,000+', label: '生产级 Agent 运行' },
-  { value: '280万+', label: 'DAU 核心玩法交付' },
+  { value: '3,180+ 次', label: '正式区配表 Agent 交付' },
+  { value: '< 0.001mm', label: 'UE + MCP 数字人校准精度' },
+  { value: '90%+', label: '高置信 Bug 自动归因准确率' },
 ];
 
 export const selectedWorks: CaseStudy[] = [
