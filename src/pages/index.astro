@@ -214,6 +214,26 @@ import Contact from '../components/Contact.astro';
           window.print();
         });
       }
+
+      // ===== 7. Web-PPT Workflow Spotlight Switcher =====
+      const pptButtons = document.querySelectorAll<HTMLButtonElement>('[data-ppt-mode]');
+      const pptHumanLane = document.querySelector<HTMLElement>('[data-ppt-lane="human"]');
+      const pptAiLane = document.querySelector<HTMLElement>('[data-ppt-lane="ai"]');
+
+      if (pptButtons.length && pptHumanLane && pptAiLane) {
+        pptButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mode = btn.getAttribute('data-ppt-mode') || 'both';
+            pptHumanLane.classList.toggle('opacity-30', mode === 'ai');
+            pptAiLane.classList.toggle('opacity-30', mode === 'human');
+
+            pptButtons.forEach(function (tab) {
+              const active = tab === btn;
+              tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+          });
+        });
+      }
     })();
   </script>
 </Layout>

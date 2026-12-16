@@ -195,14 +195,16 @@
   }
 
   .studio-card,
-  .workflow-panel,
-  .workflow-node,
-  .workflow-contrast-card {
+  .workflow-panel {
     background: #FFFFFF !important;
     border: 1px solid #D4D4D8 !important;
     color: #111111 !important;
     transform: none !important;
     break-inside: avoid;
+  }
+
+  [data-ppt-lane] {
+    opacity: 1 !important;
   }
 
   .hairline-t,

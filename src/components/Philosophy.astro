@@ -1,39 +1,17 @@
 ---
-import { philosophySteps } from '../data/portfolio';
 import WorkflowDiagram from './WorkflowDiagram.astro';
 ---
 
 <section id="philosophy" class="max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-22 hairline-t">
-  <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-    <div>
-      <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">02 / WORKFLOW PHILOSOPHY</div>
-      <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster max-w-2xl leading-tight">
-        让 AI 在游戏工作流产出真实价值：<br />
-        重新切分人类与 AI 的分工。<br />
-        <span class="editorial-serif-accent font-normal text-2xl sm:text-4xl inline-block mt-1">Redrawing Human–AI Boundaries.</span>
-      </h2>
-    </div>
-    <p class="text-sm text-stone-muted max-w-md leading-relaxed">
-      AI 在生产中失效，往往不是模型不够强，而是把整条链路丢给黑盒。真正有效的方式，是把“概率探索”“确定性执行”与“价值判断”拆开，让 AI、工具与人各守其责。
+  <div class="reveal mb-8 sm:mb-10">
+    <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">02 / WORKFLOW PHILOSOPHY</div>
+    <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster leading-tight">
+      如何让 AI 在游戏管线产出可靠结果
+    </h2>
+    <p class="mt-2.5 text-sm sm:text-base text-stone-muted max-w-2xl leading-relaxed">
+      核心是重新切分人机分工：AI 拆解调度 → 工具局部渐进修改 → 人类审核拍板
     </p>
   </div>
 
   <WorkflowDiagram />
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 hairline-t pt-8 sm:pt-10">
-    {philosophySteps.map((step) => (
-      <div class="reveal flex flex-col justify-between gap-5">
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class:list={['text-xs font-mono', step.accentIndex ? 'text-vermilion' : 'text-alabaster']}>
-            {step.index}
-          </div>
-          <h3 class="text-lg sm:text-xl font-medium text-alabaster">{step.title}</h3>
-          <p class="text-sm text-stone-muted leading-relaxed">{step.description}</p>
-        </div>
-        <div class="pt-4 hairline-t text-[11px] font-mono text-stone-muted">
-          {step.boundary}
-        </div>
-      </div>
-    ))}
-  </div>
 </section>

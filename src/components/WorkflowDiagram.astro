@@ -1,194 +1,373 @@
 ---
-import { ArrowDown, ArrowRight, CircleCheck, Clock, Cpu, ShieldCheck, User } from '@lucide/astro';
-import { humanAiWorkflow, humanOnlyWorkflow, workflowContrasts, type WorkflowActor } from '../data/portfolio';
-
-function nodeCardClass(actor: WorkflowActor): string {
-  switch (actor) {
-    case 'human':
-      return 'bg-void/85 border border-warm-serif/25';
-    case 'ai':
-      return 'bg-void/85 border border-vermilion/35';
-    case 'gate':
-      return 'bg-void/90 border border-white/25';
-    case 'tool':
-      return 'bg-void/85 border border-white/20';
-  }
-}
-
-function actorBadgeClass(actor: WorkflowActor): string {
-  switch (actor) {
-    case 'human':
-      return 'text-warm-serif bg-warm-serif/10 border border-warm-serif/25';
-    case 'ai':
-      return 'text-vermilion bg-vermilion/12 border border-vermilion/30';
-    case 'gate':
-    case 'tool':
-      return 'text-alabaster bg-white/10 border border-white/20';
-  }
-}
+// Pure Web-PPT graphical slide comparing traditional human-only vs 3-stage Human-AI end-to-end workflows
 ---
 
-<div class="reveal workflow-panel rounded-2xl bg-surface hairline-all p-5 sm:p-8 space-y-6 sm:space-y-7 mb-10 sm:mb-12">
-  <!-- Header & Role Legend -->
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 hairline-b">
-    <div class="text-[11px] font-mono tracking-[0.16em] uppercase text-stone-muted">
-      END-TO-END FLOW · 从布置任务到拿到成果
-    </div>
-
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono">
+<div class="reveal workflow-panel rounded-2xl bg-surface hairline-all p-4 sm:p-7 space-y-4 sm:space-y-5">
+  <!-- Slide Top Bar: Role Color Legend + Web-PPT Spotlight Switcher -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 hairline-b">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-stone-muted">
       <span class="inline-flex items-center gap-1.5 text-warm-serif">
-        <User class="w-3.5 h-3.5 shrink-0" />
-        <span>人类（目标 / 拍板）</span>
+        <span class="w-2 h-2 rounded-full bg-warm-serif"></span>
+        <span>人类</span>
       </span>
       <span class="inline-flex items-center gap-1.5 text-vermilion">
-        <Cpu class="w-3.5 h-3.5 shrink-0" />
-        <span>AI Agent（探索 / 草拟）</span>
+        <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+        <span>AI Agent</span>
       </span>
       <span class="inline-flex items-center gap-1.5 text-alabaster">
-        <ShieldCheck class="w-3.5 h-3.5 shrink-0" />
-        <span>确定性工具 / 协议（校验 / 落表）</span>
+        <span class="w-2 h-2 rounded-full bg-alabaster"></span>
+        <span>确定性工具</span>
       </span>
+    </div>
+
+    <div
+      data-ppt-controls
+      role="tablist"
+      aria-label="流程对比视图切换"
+      class="no-print inline-flex items-center gap-1 p-1 rounded-full bg-void/80 hairline-all self-start sm:self-auto"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-ppt-mode="both"
+        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster"
+      >
+        对比总览
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-ppt-mode="human"
+        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster"
+      >
+        ① 纯人流程
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-ppt-mode="ai"
+        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster"
+      >
+        ② 人机协作
+      </button>
     </div>
   </div>
 
-  <!-- Lane A: Traditional Human-Only Workflow -->
-  <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="text-sm font-medium text-zinc-200 flex items-center gap-2">
-        <span class="font-mono text-xs text-stone-muted">A ·</span>
-        <span>传统纯人流程</span>
+  <!-- Lane A: Traditional Human-Only Flow -->
+  <div data-ppt-lane="human" class="transition-opacity duration-300">
+    <!-- Desktop Horizontal Vector SVG -->
+    <svg
+      viewBox="0 0 1040 192"
+      class="hidden md:block w-full h-auto"
+      role="img"
+      aria-label="传统纯人端到端流程：布置任务后由人工承担拆解翻查、全量手工修改、肉眼整表自查直到交付成果，约 1.5 天/批"
+    >
+      <defs>
+        <marker id="desk-a-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#71717A" />
+        </marker>
+      </defs>
+
+      <rect x="4" y="4" width="1032" height="184" rx="14" fill="#0D0D10" stroke="rgba(244,244,240,0.08)" />
+
+      <!-- Header -->
+      <text x="24" y="31" fill="#D4D4D8" font-size="13" font-weight="500">A · 传统纯人流程</text>
+      <rect x="818" y="14" width="200" height="24" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(244,244,240,0.12)" />
+      <text x="918" y="30" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">全链路串行 · 约 1.5 天/批</text>
+
+      <!-- Start Pill -->
+      <rect x="22" y="73" width="94" height="44" rx="22" fill="#141418" stroke="rgba(244,244,240,0.18)" />
+      <text x="69" y="99" text-anchor="middle" fill="#E4E4E7" font-size="12.5" font-weight="500">布置任务</text>
+
+      <line x1="118" y1="95" x2="144" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
+
+      <!-- Stage 01 -->
+      <rect x="150" y="54" width="206" height="82" rx="12" fill="#131317" stroke="rgba(244,244,240,0.10)" />
+      <rect x="164" y="64" width="60" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
+      <text x="194" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01 · 人类</text>
+      <text x="164" y="102" fill="#E4E4E7" font-size="14" font-weight="500">人工拆解 &amp; 翻查</text>
+      <text x="164" y="122" fill="#9A9A94" font-size="11.5">跨表检索 · 口头对齐</text>
+
+      <line x1="358" y1="95" x2="390" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
+
+      <!-- Stage 02 -->
+      <rect x="396" y="54" width="206" height="82" rx="12" fill="#131317" stroke="rgba(244,244,240,0.10)" />
+      <rect x="410" y="64" width="60" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
+      <text x="440" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">02 · 人类</text>
+      <text x="410" y="102" fill="#E4E4E7" font-size="14" font-weight="500">全量手工修改</text>
+      <text x="410" y="122" fill="#9A9A94" font-size="11.5">逐行改表 · 易错改</text>
+
+      <line x1="604" y1="95" x2="636" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
+
+      <!-- Stage 03 -->
+      <rect x="642" y="54" width="206" height="82" rx="12" fill="#131317" stroke="rgba(244,244,240,0.10)" />
+      <rect x="656" y="64" width="60" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
+      <text x="686" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">03 · 人类</text>
+      <text x="656" y="102" fill="#E4E4E7" font-size="14" font-weight="500">肉眼整表自查</text>
+      <text x="656" y="122" fill="#9A9A94" font-size="11.5">全量核对 · 难兜底</text>
+
+      <line x1="850" y1="95" x2="876" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
+
+      <!-- End Pill -->
+      <rect x="882" y="69" width="136" height="52" rx="14" fill="#141418" stroke="rgba(244,244,240,0.16)" />
+      <text x="950" y="92" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="500">拿到成果</text>
+      <text x="950" y="110" text-anchor="middle" fill="#9A9A94" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1.5 天 · 易漏改返工</text>
+
+      <!-- Bottom Span Bracket -->
+      <path d="M 150 146 V 154 H 848 V 146" fill="none" stroke="rgba(244,244,240,0.18)" stroke-width="1.2" />
+      <text x="499" y="173" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">全部压在人身上 · 查表、改表、自查强耦合</text>
+    </svg>
+
+    <!-- Mobile Vertical Vector SVG -->
+    <svg
+      viewBox="0 0 340 376"
+      class="block md:hidden w-full h-auto"
+      role="img"
+      aria-label="传统纯人端到端流程：布置任务后由人工承担拆解翻查、全量手工修改、肉眼整表自查直到交付成果，约 1.5 天/批"
+    >
+      <defs>
+        <marker id="mob-a-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#71717A" />
+        </marker>
+      </defs>
+
+      <rect x="2" y="2" width="336" height="372" rx="14" fill="#0D0D10" stroke="rgba(244,244,240,0.08)" />
+
+      <!-- Header -->
+      <text x="16" y="26" fill="#D4D4D8" font-size="12.5" font-weight="500">A · 传统纯人流程</text>
+      <rect x="224" y="11" width="100" height="21" rx="10.5" fill="rgba(255,255,255,0.04)" stroke="rgba(244,244,240,0.12)" />
+      <text x="274" y="25" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">约 1.5 天/批</text>
+
+      <!-- Start Pill -->
+      <rect x="78" y="44" width="132" height="32" rx="16" fill="#141418" stroke="rgba(244,244,240,0.18)" />
+      <text x="144" y="64.5" text-anchor="middle" fill="#E4E4E7" font-size="12" font-weight="500">布置任务</text>
+
+      <line x1="144" y1="77" x2="144" y2="88" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
+
+      <!-- Stage 01 -->
+      <rect x="16" y="92" width="256" height="60" rx="10" fill="#131317" stroke="rgba(244,244,240,0.10)" />
+      <text x="28" y="116" fill="#E4E4E7" font-size="13" font-weight="500">01 人工拆解 &amp; 翻查</text>
+      <text x="28" y="137" fill="#9A9A94" font-size="11">跨表检索 · 口头对齐</text>
+
+      <line x1="144" y1="153" x2="144" y2="164" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
+
+      <!-- Stage 02 -->
+      <rect x="16" y="168" width="256" height="60" rx="10" fill="#131317" stroke="rgba(244,244,240,0.10)" />
+      <text x="28" y="192" fill="#E4E4E7" font-size="13" font-weight="500">02 全量手工修改</text>
+      <text x="28" y="213" fill="#9A9A94" font-size="11">逐行改表 · 易错改</text>
+
+      <line x1="144" y1="229" x2="144" y2="240" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
+
+      <!-- Stage 03 -->
+      <rect x="16" y="244" width="256" height="60" rx="10" fill="#131317" stroke="rgba(244,244,240,0.10)" />
+      <text x="28" y="268" fill="#E4E4E7" font-size="13" font-weight="500">03 肉眼整表自查</text>
+      <text x="28" y="289" fill="#9A9A94" font-size="11">全量核对 · 难兜底</text>
+
+      <line x1="144" y1="305" x2="144" y2="316" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
+
+      <!-- End Pill -->
+      <rect x="44" y="320" width="200" height="38" rx="12" fill="#141418" stroke="rgba(244,244,240,0.16)" />
+      <text x="144" y="343" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="500">拿到成果 · 1.5 天 / 易返工</text>
+
+      <!-- Right Side Human Span Bracket -->
+      <path d="M 282 98 H 292 V 298 H 282" fill="none" stroke="rgba(244,244,240,0.20)" stroke-width="1.2" />
+      <text x="312" y="184" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人</text>
+      <text x="312" y="201" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">全</text>
+      <text x="312" y="218" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">包</text>
+    </svg>
+  </div>
+
+  <!-- Lane B: Human-AI Collaborative 3-Stage Flow -->
+  <div data-ppt-lane="ai" class="transition-opacity duration-300">
+    <!-- Desktop Horizontal Vector SVG -->
+    <svg
+      viewBox="0 0 1040 236"
+      class="hidden md:block w-full h-auto"
+      role="img"
+      aria-label="人机协作端到端流程：人类布置任务后，由 AI Agent 任务拆解与工具调度、确定性工具局部稳定渐进修改、人类审核拍板并支持局部微调回环，约 0.5 天/批"
+    >
+      <defs>
+        <marker id="desk-b-arrow-vermilion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#E85D2A" />
+        </marker>
+        <marker id="desk-b-arrow-alabaster" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#F4F4F0" />
+        </marker>
+        <marker id="desk-b-arrow-warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#E8D5C4" />
+        </marker>
+      </defs>
+
+      <rect x="4" y="4" width="1032" height="228" rx="14" fill="#0D0D10" stroke="rgba(232,93,42,0.32)" />
+
+      <!-- Header -->
+      <text x="24" y="32" fill="#F4F4F0" font-size="13" font-weight="500">B · 人机协作流程</text>
+      <rect x="752" y="14" width="266" height="24" rx="12" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.35)" />
+      <text x="885" y="30" text-anchor="middle" fill="#F4F4F0" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">三大核心环节 · 约 0.5 天/批（-66.7%）</text>
+
+      <!-- Start Pill -->
+      <rect x="22" y="75" width="94" height="54" rx="27" fill="rgba(232,213,196,0.06)" stroke="rgba(232,213,196,0.52)" />
+      <text x="69" y="99" text-anchor="middle" fill="#F4F4F0" font-size="12.5" font-weight="500">布置任务</text>
+      <text x="69" y="116" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人 · 定目标</text>
+
+      <line x1="118" y1="102" x2="144" y2="102" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#desk-b-arrow-vermilion)" />
+
+      <!-- Stage 01: AI Agent -->
+      <rect x="150" y="56" width="206" height="92" rx="12" fill="#131317" stroke="rgba(232,93,42,0.62)" />
+      <rect x="164" y="56" width="178" height="2.5" rx="1" fill="#E85D2A" />
+      <text x="164" y="80" fill="#E85D2A" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
+      <rect x="274" y="66" width="68" height="18" rx="9" fill="rgba(232,93,42,0.16)" stroke="rgba(232,93,42,0.35)" />
+      <text x="308" y="78.5" text-anchor="middle" fill="#E85D2A" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AI Agent</text>
+      <text x="164" y="106" fill="#F4F4F0" font-size="14.5" font-weight="500">任务拆解 &amp; 工具调度</text>
+      <text x="164" y="128" fill="#A1A1AA" font-size="11.5">读源数据 · 拆步骤 · 调 MCP</text>
+
+      <line x1="358" y1="102" x2="390" y2="102" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#desk-b-arrow-vermilion)" />
+
+      <!-- Stage 02: Deterministic Tool -->
+      <rect x="396" y="56" width="206" height="92" rx="12" fill="#131317" stroke="rgba(244,244,240,0.44)" />
+      <rect x="410" y="56" width="178" height="2.5" rx="1" fill="#F4F4F0" />
+      <text x="410" y="80" fill="#F4F4F0" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">02</text>
+      <rect x="510" y="66" width="78" height="18" rx="9" fill="rgba(244,244,240,0.12)" stroke="rgba(244,244,240,0.28)" />
+      <text x="549" y="78.5" text-anchor="middle" fill="#F4F4F0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">确定性工具</text>
+      <text x="410" y="106" fill="#F4F4F0" font-size="14.5" font-weight="500">局部稳定渐进修改</text>
+      <text x="410" y="128" fill="#A1A1AA" font-size="11.5">只改增量 · 规则校验 · 可回滚</text>
+
+      <line x1="604" y1="102" x2="636" y2="102" stroke="#F4F4F0" stroke-opacity="0.8" stroke-width="1.6" marker-end="url(#desk-b-arrow-alabaster)" />
+
+      <!-- Stage 03: Human Review -->
+      <rect x="642" y="56" width="206" height="92" rx="12" fill="#131317" stroke="rgba(232,213,196,0.55)" />
+      <rect x="656" y="56" width="178" height="2.5" rx="1" fill="#E8D5C4" />
+      <text x="656" y="80" fill="#E8D5C4" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">03</text>
+      <rect x="764" y="66" width="70" height="18" rx="9" fill="rgba(232,213,196,0.14)" stroke="rgba(232,213,196,0.34)" />
+      <text x="799" y="78.5" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人类审核</text>
+      <text x="656" y="106" fill="#F4F4F0" font-size="14.5" font-weight="500">人类审核 &amp; 拍板</text>
+      <text x="656" y="128" fill="#A1A1AA" font-size="11.5">只看最小 Diff · 置信度确认</text>
+
+      <line x1="850" y1="102" x2="876" y2="102" stroke="#E8D5C4" stroke-opacity="0.85" stroke-width="1.6" marker-end="url(#desk-b-arrow-warm)" />
+
+      <!-- End Pill -->
+      <rect x="882" y="74" width="136" height="56" rx="14" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.62)" />
+      <text x="950" y="98" text-anchor="middle" fill="#F4F4F0" font-size="13" font-weight="500">拿到成果</text>
+      <text x="950" y="116" text-anchor="middle" fill="#E8D5C4" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0.5 天 · 可追溯回滚</text>
+
+      <!-- Curved Dashed Feedback Loop (Stage 03 -> Stage 02) -->
+      <path
+        d="M 745 148 C 745 196, 499 196, 499 154"
+        fill="none"
+        stroke="#E8D5C4"
+        stroke-opacity="0.72"
+        stroke-width="1.5"
+        stroke-dasharray="5 4"
+        marker-end="url(#desk-b-arrow-warm)"
+      />
+      <rect x="522" y="180" width="200" height="24" rx="12" fill="#111114" stroke="rgba(232,213,196,0.38)" />
+      <text x="622" y="196" text-anchor="middle" fill="#E8D5C4" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">↺ 需微调 → 局部渐进修改</text>
+    </svg>
+
+    <!-- Mobile Vertical Vector SVG -->
+    <svg
+      viewBox="0 0 340 404"
+      class="block md:hidden w-full h-auto"
+      role="img"
+      aria-label="人机协作端到端流程：人类布置任务后，由 AI Agent 任务拆解与工具调度、确定性工具局部稳定渐进修改、人类审核拍板并支持局部微调回环，约 0.5 天/批"
+    >
+      <defs>
+        <marker id="mob-b-arrow-vermilion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#E85D2A" />
+        </marker>
+        <marker id="mob-b-arrow-alabaster" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#F4F4F0" />
+        </marker>
+        <marker id="mob-b-arrow-warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#E8D5C4" />
+        </marker>
+      </defs>
+
+      <rect x="2" y="2" width="336" height="400" rx="14" fill="#0D0D10" stroke="rgba(232,93,42,0.32)" />
+
+      <!-- Header -->
+      <text x="16" y="26" fill="#F4F4F0" font-size="12.5" font-weight="500">B · 人机协作流程</text>
+      <rect x="234" y="11" width="90" height="21" rx="10.5" fill="rgba(232,93,42,0.14)" stroke="rgba(232,93,42,0.35)" />
+      <text x="279" y="25" text-anchor="middle" fill="#F4F4F0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">-66.7% 工时</text>
+
+      <!-- Start Pill -->
+      <rect x="66" y="44" width="152" height="34" rx="17" fill="rgba(232,213,196,0.06)" stroke="rgba(232,213,196,0.52)" />
+      <text x="142" y="65" text-anchor="middle" fill="#F4F4F0" font-size="11.5" font-weight="500">布置任务 · 人定目标</text>
+
+      <line x1="142" y1="79" x2="142" y2="90" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#mob-b-arrow-vermilion)" />
+
+      <!-- Stage 01 -->
+      <rect x="16" y="94" width="252" height="64" rx="10" fill="#131317" stroke="rgba(232,93,42,0.62)" />
+      <text x="28" y="118" fill="#F4F4F0" font-size="13" font-weight="500">01 任务拆解 &amp; 工具调度</text>
+      <rect x="198" y="104" width="58" height="17" rx="8.5" fill="rgba(232,93,42,0.16)" stroke="rgba(232,93,42,0.35)" />
+      <text x="227" y="116" text-anchor="middle" fill="#E85D2A" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AI Agent</text>
+      <text x="28" y="141" fill="#A1A1AA" font-size="11">读源数据 · 拆步骤 · 调 MCP</text>
+
+      <line x1="142" y1="159" x2="142" y2="170" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#mob-b-arrow-vermilion)" />
+
+      <!-- Stage 02 -->
+      <rect x="16" y="174" width="252" height="64" rx="10" fill="#131317" stroke="rgba(244,244,240,0.44)" />
+      <text x="28" y="198" fill="#F4F4F0" font-size="13" font-weight="500">02 局部稳定渐进修改</text>
+      <rect x="190" y="184" width="66" height="17" rx="8.5" fill="rgba(244,244,240,0.12)" stroke="rgba(244,244,240,0.28)" />
+      <text x="223" y="196" text-anchor="middle" fill="#F4F4F0" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">确定性工具</text>
+      <text x="28" y="221" fill="#A1A1AA" font-size="11">只改增量 · 规则校验 · 可回滚</text>
+
+      <line x1="142" y1="239" x2="142" y2="250" stroke="#F4F4F0" stroke-opacity="0.8" stroke-width="1.6" marker-end="url(#mob-b-arrow-alabaster)" />
+
+      <!-- Stage 03 -->
+      <rect x="16" y="254" width="252" height="64" rx="10" fill="#131317" stroke="rgba(232,213,196,0.55)" />
+      <text x="28" y="278" fill="#F4F4F0" font-size="13" font-weight="500">03 人类审核 &amp; 拍板</text>
+      <rect x="198" y="264" width="58" height="17" rx="8.5" fill="rgba(232,213,196,0.14)" stroke="rgba(232,213,196,0.34)" />
+      <text x="227" y="276" text-anchor="middle" fill="#E8D5C4" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人类审核</text>
+      <text x="28" y="301" fill="#A1A1AA" font-size="11">只看最小 Diff · 置信度确认</text>
+
+      <line x1="142" y1="319" x2="142" y2="332" stroke="#E8D5C4" stroke-opacity="0.85" stroke-width="1.6" marker-end="url(#mob-b-arrow-warm)" />
+
+      <!-- End Pill -->
+      <rect x="40" y="336" width="204" height="42" rx="12" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.62)" />
+      <text x="142" y="361" text-anchor="middle" fill="#F4F4F0" font-size="11.5" font-weight="500">拿到成果 · 0.5 天 / 可回滚</text>
+
+      <!-- Right-Side Curved Feedback Loop (Stage 03 -> Stage 02) -->
+      <path
+        d="M 268 286 C 306 286, 306 206, 274 206"
+        fill="none"
+        stroke="#E8D5C4"
+        stroke-opacity="0.72"
+        stroke-width="1.4"
+        stroke-dasharray="4 3"
+        marker-end="url(#mob-b-arrow-warm)"
+      />
+      <rect x="286" y="229" width="44" height="34" rx="8" fill="#111114" stroke="rgba(232,213,196,0.38)" />
+      <text x="308" y="243" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">局部</text>
+      <text x="308" y="257" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">微调</text>
+    </svg>
+  </div>
+
+  <!-- Bottom Proportional Time & Effort Split Visual Bar -->
+  <div class="pt-4 hairline-t space-y-2.5">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
+      <div class="sm:w-28 shrink-0 text-xs font-mono text-stone-muted">纯人 · 1.5 天</div>
+      <div class="flex-1 h-7 rounded-lg bg-white/8 border border-white/10 px-3 flex items-center">
+        <span class="text-[11px] font-mono text-stone-muted truncate">100% 人类串行（查 · 改 · 验全包）</span>
       </div>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-stone-muted bg-void/60 hairline-all">
-        <Clock class="w-3 h-3 shrink-0" />
-        <span>全链路串行 · 约 1.5 天/批</span>
-      </span>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-2.5 lg:gap-3.5">
-      {humanOnlyWorkflow.map((node, idx) => (
-        <div class="relative flex flex-col">
-          <article class="workflow-node flex-1 rounded-xl bg-void/70 border border-white/8 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-mono text-stone-muted">{node.step}</span>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono text-stone-muted bg-white/5 border border-white/10">
-                  <User class="w-2.5 h-2.5 shrink-0" />
-                  <span>{node.actorLabel}</span>
-                </span>
-              </div>
-              <h3 class="text-sm font-medium text-zinc-200">{node.title}</h3>
-              <p class="text-xs text-stone-muted leading-relaxed">{node.action}</p>
-            </div>
-            <div class="pt-2.5 hairline-t text-[11px] font-mono text-stone-muted/80">
-              {node.note}
-            </div>
-          </article>
-
-          {idx < humanOnlyWorkflow.length - 1 && (
-            <>
-              <div
-                aria-hidden="true"
-                class="hidden lg:flex absolute -right-[17px] top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-surface border border-white/12 items-center justify-center text-stone-muted/70"
-              >
-                <ArrowRight class="w-3 h-3" />
-              </div>
-              <div aria-hidden="true" class="lg:hidden flex justify-center pt-2 text-stone-muted/45">
-                <ArrowDown class="w-3.5 h-3.5" />
-              </div>
-            </>
-          )}
+    <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
+      <div class="sm:w-28 shrink-0 text-xs font-mono text-alabaster">人机 · 0.5 天</div>
+      <div class="flex-1 h-7 rounded-lg bg-void/60 border border-dashed border-white/15 flex items-center overflow-hidden">
+        <div class="w-1/3 h-full flex shrink-0" title="人定目标 + AI 拆解调度 / 工具局部修改 + 人审 Diff">
+          <div class="w-1/5 h-full bg-warm-serif/50"></div>
+          <div class="w-3/5 h-full bg-vermilion/80"></div>
+          <div class="w-1/5 h-full bg-alabaster/70"></div>
         </div>
-      ))}
-    </div>
-  </div>
-
-  <!-- Center Contrast Divider -->
-  <div class="relative flex items-center justify-between gap-4 py-1">
-    <div class="flex-1 h-px bg-white/10"></div>
-    <div class="flex items-center gap-3 shrink-0">
-      <span class="px-3 py-1 rounded-full text-[11px] font-mono tracking-wider text-vermilion bg-vermilion/10 border border-vermilion/25">
-        VS · 重新切分人机分工
-      </span>
-      <span class="hidden md:inline text-[11px] font-mono text-stone-muted">
-        人类退出 02–03 搬砖与全量自查，只守首尾高价值节点
-      </span>
-    </div>
-    <div class="flex-1 h-px bg-white/10"></div>
-  </div>
-
-  <!-- Lane B: Human-AI Collaborative Workflow -->
-  <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="text-sm font-medium text-alabaster flex items-center gap-2">
-        <span class="font-mono text-xs text-vermilion">B ·</span>
-        <span>人机协作流程</span>
-      </div>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-alabaster bg-vermilion/12 border border-vermilion/30">
-        <CircleCheck class="w-3 h-3 text-vermilion shrink-0" />
-        <span>AI 探索 + 协议护栏 + 人审拍板 · 约 0.5 天/批</span>
-      </span>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-2.5 lg:gap-3.5">
-      {humanAiWorkflow.map((node, idx) => (
-        <div class="relative flex flex-col">
-          <article class:list={['workflow-node flex-1 rounded-xl p-4 flex flex-col justify-between gap-3', nodeCardClass(node.actor)]}>
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class:list={['text-[11px] font-mono', node.actor === 'ai' ? 'text-vermilion' : 'text-stone-muted']}>
-                  {node.step}
-                </span>
-                <span class:list={['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono shrink-0', actorBadgeClass(node.actor)]}>
-                  {node.actor === 'human' && <User class="w-2.5 h-2.5 shrink-0" />}
-                  {node.actor === 'ai' && <Cpu class="w-2.5 h-2.5 shrink-0" />}
-                  {node.actor === 'gate' && (
-                    <>
-                      <ShieldCheck class="w-2.5 h-2.5 shrink-0" />
-                      <User class="w-2.5 h-2.5 shrink-0" />
-                    </>
-                  )}
-                  {node.actor === 'tool' && <ShieldCheck class="w-2.5 h-2.5 shrink-0" />}
-                  <span>{node.actorLabel}</span>
-                </span>
-              </div>
-              <h3 class="text-sm font-medium text-alabaster">{node.title}</h3>
-              <p class="text-xs text-zinc-300 leading-relaxed">{node.action}</p>
-            </div>
-            <div class="pt-2.5 hairline-t text-[11px] font-mono text-stone-muted">
-              {node.note}
-            </div>
-          </article>
-
-          {idx < humanAiWorkflow.length - 1 && (
-            <>
-              <div
-                aria-hidden="true"
-                class="hidden lg:flex absolute -right-[17px] top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-surface border border-vermilion/35 items-center justify-center text-vermilion"
-              >
-                <ArrowRight class="w-3 h-3" />
-              </div>
-              <div aria-hidden="true" class="lg:hidden flex justify-center pt-2 text-vermilion/70">
-                <ArrowDown class="w-3.5 h-3.5" />
-              </div>
-            </>
-          )}
+        <div class="flex-1 px-2.5 sm:px-3 flex items-center min-w-0">
+          <span class="sm:hidden text-[10.5px] font-mono text-warm-serif">省 66.7% 工时 · 少 90% 审核</span>
+          <span class="hidden sm:inline text-[11px] font-mono text-warm-serif">节省 ~66.7% 工时 · 审核体量压缩 90%</span>
         </div>
-      ))}
-    </div>
-  </div>
-
-  <!-- Core Difference Summary -->
-  <div class="pt-6 hairline-t grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-    {workflowContrasts.map((item) => (
-      <div class="workflow-contrast-card rounded-xl bg-void/55 hairline-all p-4 space-y-2">
-        <div class="text-xs font-mono text-alabaster">{item.dimension}</div>
-        <p class="text-xs text-stone-muted leading-relaxed">
-          <span class="font-mono text-stone-muted/85">纯人：</span>{item.humanOnly}
-        </p>
-        <p class="text-xs text-zinc-200 leading-relaxed">
-          <span class="font-mono text-vermilion">人机：</span>{item.humanAi}
-        </p>
       </div>
-    ))}
+    </div>
   </div>
 </div>
