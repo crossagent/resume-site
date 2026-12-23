@@ -1,0 +1,29 @@
+---
+interface Props { mood: 'inspect'|'retry'|'learn'|'ready'; size?: number }
+const { mood, size = 48 } = Astro.props;
+const accent = {inspect:'#ff776d',retry:'#63d9a5',learn:'#a1b9ff',ready:'#e9c78c'}[mood];
+---
+<svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" class="shrink-0">
+  <rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="#151519" stroke={accent} stroke-opacity=".45"/>
+  <path d="M32 12V17" stroke={accent} stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="10.5" r="2.5" fill={accent}/>
+  <rect x="12" y="25" width="5" height="14" rx="2.5" fill={accent} fill-opacity=".32"/>
+  <rect x="47" y="25" width="5" height="14" rx="2.5" fill={accent} fill-opacity=".32"/>
+  <rect x="16" y="18" width="32" height="28" rx="9" fill="#202127" stroke={accent} stroke-width="1.7"/>
+  {mood==='inspect' ? <>
+    <path d="m22 27 6 2m14-2-6 2" stroke={accent} stroke-width="2" stroke-linecap="round"/>
+    <circle cx="25" cy="32" r="2.3" fill={accent}/><circle cx="39" cy="32" r="2.3" fill={accent}/>
+    <path d="M27 40q5-5 10 0" stroke={accent} stroke-width="2" stroke-linecap="round"/>
+    <circle cx="50" cy="48" r="8" fill="#251a1d" stroke={accent} stroke-width="1.5"/><path d="M50 44v4m0 3v.5" stroke={accent} stroke-width="2.2" stroke-linecap="round"/>
+  </> : mood==='retry' ? <>
+    <path d="M22 33q3-5 6 0m8 0q3-5 6 0M27 37q5 6 10 0" stroke={accent} stroke-width="2" stroke-linecap="round"/>
+    <circle cx="50" cy="48" r="8" fill="#142720" stroke={accent} stroke-width="1.5"/><path d="m46 48 2.5 3 5-6" stroke={accent} stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </> : mood==='learn' ? <>
+    <circle cx="25.5" cy="31.5" r="2.6" fill={accent}/><circle cx="38.5" cy="31.5" r="2.6" fill={accent}/>
+    <path d="M27 37q5 5 10 0" stroke={accent} stroke-width="2" stroke-linecap="round"/>
+    <rect x="43" y="42" width="14" height="14" rx="3" fill="#1b2233" stroke={accent} stroke-width="1.5"/><path d="M47 46h6m-6 4h6" stroke={accent} stroke-width="1.6" stroke-linecap="round"/>
+  </> : <>
+    <circle cx="25.5" cy="31.5" r="2.6" fill={accent}/><circle cx="38.5" cy="31.5" r="2.6" fill={accent}/>
+    <path d="M29 38h6" stroke={accent} stroke-width="2" stroke-linecap="round"/>
+  </>}
+</svg>

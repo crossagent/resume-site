@@ -1,6 +1,7 @@
 ---
-import { ArrowDown, ArrowUpRight, Repeat2 } from '@lucide/astro';
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import PracticeArchive from './PracticeArchive.astro';
+import AgentFace from './AgentFace.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
 const cp = [
@@ -16,56 +17,33 @@ const comparison = [
 ---
 
 <section id="practice" class="max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-14 sm:pb-20">
-  <div class="mb-8 sm:mb-12">
+  <div class="mb-6 sm:mb-9">
     <p class="text-[11px] font-mono tracking-[0.19em] text-vermilion mb-3">03 / PRACTICE · 2026.12.23</p>
-    <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">Agent 怎样在真实生产中<br class="hidden sm:block" />越做越好？</h1>
-    <p class="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">不是一次生成的结果，而是把某一段实际生产流程切出来，沿时间线查看：目标如何定义、第一次尝试错在哪里、Agent 如何检测与修正、哪些经验进入下一次生产，以及画面和工程结果如何变化。</p>
-    <div class="mt-6 grid sm:grid-cols-2 gap-3">
-      <a href="#film-loop" class="studio-card flex items-center justify-between gap-3 rounded-xl p-4 sm:p-5">
-        <span><span class="block font-mono text-[11px] text-vermilion">01 / FILM · 05:38 → 05:58</span><strong class="block text-alabaster mt-2 font-medium">一个错误动作如何在约 20 分钟内修正</strong></span><ArrowDown class="size-4 shrink-0 text-vermilion"/>
-      </a>
-      <a href="#game-loop" class="studio-card flex items-center justify-between gap-3 rounded-xl p-4 sm:p-5">
-        <span><span class="block font-mono text-[11px] text-vermilion">02 / GAME · 02:19 → 02:59</span><strong class="block text-alabaster mt-2 font-medium">单次品质目标驱动五轮实机迭代</strong></span><ArrowDown class="size-4 shrink-0 text-vermilion"/>
-      </a>
+    <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">Agent 如何在制作中<br class="hidden sm:block" />不断提高质量？</h1>
+    <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">以下是两个真实生产案例。从第一次尝试到改进，再把经验记下来，沿时间线看效果。Agent 表情与对话为过程示意。</p>
+    <div class="mt-5 flex flex-wrap gap-2.5 text-xs sm:text-sm">
+      <a href="#film-loop" class="jump-link">影视 · 镜头修正 <ArrowDown class="size-3.5 text-vermilion"/></a>
+      <a href="#game-loop" class="jump-link">游戏 · 场景迭代 <ArrowDown class="size-3.5 text-vermilion"/></a>
     </div>
-    <p class="text-xs text-stone-muted mt-3">时间为 2026-12-23 中国标准时间，取自实际文件、运行报告和任务记录。经验沉淀是生产 Skill 与验收机制的改进，不等同于模型参数训练。</p>
   </div>
 
   <article id="film-loop" class="studio-card rounded-2xl p-5 sm:p-8 mb-9 sm:mb-12">
     <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">01 / NANO STUDIO · VIDEO PIPELINE</p>
     <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">从「碰到了」到「停手」</h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3">镜头 S10-030 中，角色发现一个不明装置，抬手靠近但必须停在接触前。这是剧情规定的可观察动作，不是画面美观就能通过的要求。</p>
-    <div class="mt-5 rounded-xl bg-void/55 hairline-all p-4 sm:p-5">
-      <p class="text-xs font-mono text-stone-muted mb-3">真实 CHECKPOINT 流 · 截取镜头生产的一段</p>
-      <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
-        {cp.map((c,i)=><li class:list={['rounded-lg p-3 min-w-0',i===3?'border border-vermilion/70 bg-vermilion/10':'hairline-all bg-void/70']}>
-          <p class="text-[10px] font-mono text-vermilion">0{i+1}</p>
-          <p class="text-sm text-alabaster font-medium mt-1">{c.label}</p>
-          <p class="text-[10px] break-all font-mono text-stone-muted mt-1">{c.id}</p>
-          <p class="text-xs text-stone-muted mt-2">{c.sub}</p>
-        </li>)}
-      </ol>
-      <p class="mt-3 text-xs leading-relaxed text-stone-muted">重点：运动可信度 Checkpoint。对照上游预演的起幅、转折、落幅。偏差退回生成，机位或穿插错误退回预演；不以修图掩盖。</p>
-    </div>
-
-    <div class="timeline mt-7">
-      <div class="event">
-        <p class="event-time">05:38 <span>· 第一次尝试 / 检测</span></p>
-        <h3>规格正确，动作错误，退回生成</h3>
-        <p>首版原始候选 175 帧，选用 168 帧，时长 7 秒。技术检查并不能发现人物接触装置的剧情错误，抽查动作阶段发现手指在第 72–167 帧出现接触或贴近装置的表现。候选未被选用。</p>
-      </div>
-      <div class="event">
-        <p class="event-time">05:38–05:58 <span>· 经验进入第二次尝试</span></p>
-        <h3>将模糊目标改成可判断的动作条件</h3>
-        <p>保留同一白模、首帧与镜头规格；将描述由「不接触」细化为肘部保持弯曲、指尖与金属之间有明显间隙、犹豫后撤手。第二次生成也使用了不同随机种子。</p>
-      </div>
-      <div class="event good">
-        <p class="event-time">05:58 <span>· 第二次尝试 / 复核</span></p>
-        <h3>约 20 分钟后，问题有了可见改进</h3>
-        <p>修正版在第 48、72、95、119 帧均可辨认手与装置间隙，末段撤手。实际候选解码检查通过（608×256，168 帧 / 24 fps）；阶段画面改进不代表整镜或最终影片已经通过人工终审。</p>
-      </div>
-    </div>
-
+    <p class="text-sm text-stone-muted leading-relaxed mt-3">Checkpoint：镜头运动与视觉可信度。镜头 S10-030 中，角色必须抬手靠近装置，但停在接触前。</p>
+    <div class="timeline mt-6" aria-label="影视制作时间线">
+      <section class="event inspect">
+        <div class="event-icon"><AgentFace mood="inspect" size={48}/></div>
+        <p class="event-time">05:38 <span class="status inspect-status">01 · 自主审核发现错误</span></p>
+        <h3>「等等，手碰到装置了！」</h3>
+        <p>动作要求是接近、停手，不得接触。初版虽然能正常播放，但 Agent 对照镜头标准抽帧复核，发现人物碰到了装置，于是退回重做。</p>
+      </section>
+      <section class="event retry">
+        <div class="event-icon"><AgentFace mood="retry" size={48}/></div>
+        <p class="event-time">05:38 → 05:58 <span class="status retry-status">02 · 明确要求并再次制作</span></p>
+        <h3>「把手和装置之间的间隙做清楚。」</h3>
+        <p>Agent 重新提出要求：肘部弯曲、指尖保持可见间隙、犹豫后撤手。第二次候选中该动作得到可见修正，前后约 20 分钟。</p>
+        <div class="compare-inline">
     <div class="grid grid-cols-2 gap-2 sm:gap-4 mt-5">
       {comparison.map(c=><figure class="rounded-xl overflow-hidden hairline-all bg-void/65">
         <figcaption class="p-2.5 sm:p-4"><p class:list={['text-xs font-mono',c.color]}>{c.label}</p><p class="mt-1 text-sm sm:text-lg text-alabaster font-medium">{c.title}</p></figcaption>
@@ -83,43 +61,52 @@ const comparison = [
         </div>)}
       </div>
     </details>
-    <div class="mt-5 rounded-xl border border-emerald-400/25 bg-emerald-400/5 p-4 sm:p-5">
-      <p class="flex items-center gap-2 font-mono text-[11px] text-emerald-400"><Repeat2 class="size-4"/> SKILL UPDATE / 经验沉淀</p>
-      <h3 class="text-lg font-medium text-alabaster mt-2">以后遇到同类镜头，不再只检查「有没有变形」</h3>
-      <p class="text-sm text-stone-muted leading-relaxed mt-3">实际写回 Video Pipeline 的 shot_motion Skill（节录）：</p>
-      <blockquote class="mt-3 border-l-2 border-emerald-400/55 pl-3 text-sm text-alabaster leading-relaxed">对剧情明确要求的未接触、停手、未进入、未打开等负向动作，必须将其作为可观察的验收条件。对近接触动作抽查接近、最近距离、撤回阶段，保持镜头可辨的空气间隙；仅手指无变形或解码通过不算合格。</blockquote>
-      <p class="text-xs text-stone-muted leading-relaxed mt-3">真实增量：生产经验从单镜头提示词转化为可复用的阶段 Skill；后续任务可按该规则验收。尚无独立统计证明下一类镜头的一次通过率提高了多少。Task T-16cb051ddf72492b · 检测记录 05:58:10 · 阶段候选，未发布。</p>
+        </div>
+      </section>
+      <section class="event learn">
+        <div class="event-icon"><AgentFace mood="learn" size={48}/></div>
+        <p class="event-time">复核后 <span class="status learn-status">03 · 经验写入 Skill</span></p>
+        <h3>「下次，别只看画面好不好看；要看动作有没有达成。」</h3>
+        <p>Agent 将这次容易出错的动作约束补进了阶段 Skill：以后凡是要求停手、未接触的动作，都要检查接近、最近距离、撤回三个时刻，确认间隙清晰可辨。</p>
+        <details class="evidence mt-3">
+          <summary>查看实际更新的 shot_motion Skill 原文</summary>
+          <blockquote class="mt-3 border-l-2 border-emerald-400/55 pl-3 text-sm text-alabaster leading-relaxed">对剧情明确要求的未接触、停手、未进入、未打开等负向动作，必须将其作为可观察的验收条件。对近接触动作抽查接近、最近距离、撤回阶段，保持镜头可辨的空气间隙；仅手指无变形或解码通过不算合格。</blockquote>
+          <p class="text-xs text-stone-muted leading-relaxed mt-3">Task T-16cb051ddf72492b · 检测记录 05:58:10。Skill 更新为后续验收依据，尚无独立统计证明一次通过率变化。</p>
+        </details>
+      </section>
     </div>
+    <p class="mt-5 text-xs text-stone-muted leading-relaxed">修正版 48、72、95、119 帧均可辨认间隙，末段撤手。两次选段均为 168 帧 / 24 fps / 7 秒；相同白模与首帧，第二次调整描述并改变随机种子。此为阶段候选，未完成整镜人工终审。</p>
+    <details class="evidence mt-5"><summary>查看此段 Checkpoint 与技术规格</summary><div class="mt-4">
+      <p class="text-xs font-mono text-stone-muted mb-3">真实 CHECKPOINT 流 · 截取镜头生产的一段</p>
+      <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        {cp.map((c,i)=><li class:list={['rounded-lg p-3 min-w-0',i===3?'border border-vermilion/70 bg-vermilion/10':'hairline-all bg-void/70']}>
+          <p class="text-[10px] font-mono text-vermilion">0{i+1}</p>
+          <p class="text-sm text-alabaster font-medium mt-1">{c.label}</p>
+          <p class="text-[10px] break-all font-mono text-stone-muted mt-1">{c.id}</p>
+          <p class="text-xs text-stone-muted mt-2">{c.sub}</p>
+        </li>)}
+      </ol>
+      <p class="mt-3 text-xs leading-relaxed text-stone-muted">重点：运动可信度 Checkpoint。对照上游预演的起幅、转折、落幅。偏差退回生成，机位或穿插错误退回预演；不以修图掩盖。</p>
+    </div></details>
   </article>
 
   <article id="game-loop" class="studio-card rounded-2xl p-5 sm:p-8">
     <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · UE 5.9 GAME PROTOTYPE</p>
     <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">从可玩的灰盒到实时反馈的铸金库</h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3">因果舞台（CausalStage）是同一生产理念的独立应用研发。这里展示它自己的真实关卡制作与验收闭环，并不把它冒充为已经登记在 Nano Studio 中的正式 Task。</p>
-    <div class="mt-5 rounded-xl bg-void/55 hairline-all p-4 sm:p-5">
-      <p class="text-xs font-mono text-stone-muted mb-3">实际制作流程 · 截取场景品质迭代</p>
-      <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
-        {['规则与灰盒基线','原生关卡与材质','独立 Game 同帧检测','修正・完整复跑核账'].map((s,i)=><li class:list={['p-3 rounded-lg text-sm text-alabaster',i===3?'border border-vermilion/70 bg-vermilion/10':'hairline-all bg-void/70']}><span class="block text-[10px] text-vermilion font-mono mb-1">0{i+1}</span>{s}</li>)}
-      </ol>
-    </div>
-    <div class="timeline mt-7">
-      <div class="event">
-        <p class="event-time">01:20 <span>· 初版运行</span></p>
-        <h3>规则已经能跑，但场景仍像功能原型</h3>
-        <p>初版四库与资源流转可见，使用简易几何地面、基础 HUD 和站点。Agent 已经完成一次独立 Game 的固定输入核账。</p>
-      </div>
-      <div class="event">
-        <p class="event-time">02:19 <span>· 一次品质目标</span></p>
-        <h3>单次指令：持续迭代场景品质</h3>
-        <p>保留真实玩法和资源守恒，连续执行制作、实机运行、检查、修正。没有人为逐轮提供修改指令。早期实拍暴露字体、重叠提示、Nanite 与实例化材质标记问题。</p>
-      </div>
-      <div class="event good">
-        <p class="event-time">02:56–02:59 <span>· 第五轮 / 复验</span></p>
-        <h3>约 40 分钟，五轮独立 Game 固定输入验收</h3>
-        <p>最终场景新增 51 个原创 Nanite 网格、材质灯光与空间层次，四库识别和 UI 提示更清楚，库门刻度真实响应库存：中央矿区归零时刻度全暗。每轮都完成交接核账，最终报告 02:59:17 生成。</p>
-      </div>
-    </div>
-
+    <p class="text-sm text-stone-muted leading-relaxed mt-3">黄金搬运工原型：在玩法及资源守恒的基础上，持续提升真实场景品质与游戏反馈。</p>
+    <div class="timeline mt-6" aria-label="游戏场景制作时间线">
+      <section class="event inspect">
+        <div class="event-icon"><AgentFace mood="inspect" size={48}/></div>
+        <p class="event-time">01:20 · 初版 / 02:19 · 品质目标 <span class="status inspect-status">01 · 实机审核发现问题</span></p>
+        <h3>「规则能跑，场景与反馈还可以更好。」</h3>
+        <p>以可运行灰盒为基线，开始真实场景品质迭代。早期独立 Game 实拍暴露字体、提示重叠、网格与材质标记问题。</p>
+      </section>
+      <section class="event retry">
+        <div class="event-icon"><AgentFace mood="retry" size={48}/></div>
+        <p class="event-time">02:19 → 02:59 <span class="status retry-status">02 · 重新制作并复验</span></p>
+        <h3>「每一轮都跑起来看，再根据结果继续改。」</h3>
+        <p>五轮独立 Game，约 40 分钟。新增 51 个原创 Nanite 网格，并改进灯光、材质、四库标识与计分反馈。最终库门刻度与真实库存同步。</p>
+        <div class="compare-inline">
     <div class="mt-5 grid sm:grid-cols-2 gap-3 sm:gap-4">
       <figure class="proof"><p class="proof-label">01:20:35 · 初版 / 游戏第 6 秒</p><a href={media('game-gold-initial-06.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-initial-06.webp')} width="1600" height="900" loading="lazy" alt="初版灰盒，四库站点，简单计分HUD，比赛准备倒数3秒"/></a><figcaption>可运行功能灰盒：四座库位、基本计分和资源。</figcaption></figure>
       <figure class="proof"><p class="proof-label text-emerald-400">02:57:03 · 第五轮 / 游戏第 6 秒</p><a href={media('game-gold-final-06.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-final-06.webp')} width="1600" height="900" loading="lazy" alt="第五轮实际比赛准备倒数3秒，新增铸金库几何、环形库门、灯光与材质"/></a><figcaption>同帧位：原创场景、四库标识、计分和库门的实时反馈。</figcaption></figure>
@@ -132,18 +119,28 @@ const comparison = [
       </div>
       <figure class="proof mt-3"><p class="proof-label">第五轮 · 游戏第 12 秒</p><a href={media('game-gold-final-12.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-final-12.webp')} width="1600" height="900" loading="lazy" alt="第12秒两人从中央同时取件的实机画面"/></a><figcaption>两人同时取件，提示合并为 −2，库存显示 18。对应独立对账记录。</figcaption></figure>
     </details>
-    <div class="mt-5 rounded-xl border border-emerald-400/25 bg-emerald-400/5 p-4 sm:p-5">
-      <p class="flex items-center gap-2 font-mono text-[11px] text-emerald-400"><Repeat2 class="size-4"/> VALIDATION UPDATE / 可复用验收</p>
-      <h3 class="text-lg font-medium text-alabaster mt-2">不仅升级画面，还升级检验画面的能力</h3>
-      <ul class="list-disc pl-5 mt-3 text-sm text-stone-muted leading-relaxed space-y-2">
-        <li>固定输入复现同一帧位：检查四库标识、角色轮廓、交接数字与重叠提示。</li>
-        <li>库门刻度与真实库存对应；同站同时交接合并提示，正反交接不相抵消，终局不计在途积分。</li>
-        <li>核账脚本分别验证错刻度、错帧位、缺材质标记三类故障会被拒绝。完整复验 113 次交接、38 次跨库取出；库内 17 + 手持 3 + 矿区 0 = 20，资源守恒。</li>
-      </ul>
-      <p class="text-xs text-stone-muted leading-relaxed mt-3">依据实际 Git 验收文档 GOLD_HAUL 与实机报告（b7f6b20，回合 E4273AAA）。固定输入支持运行及视觉复验的可复现性，不代表真实模型长期策略、商业发行性能或 3A 品质已经通过终审。</p>
+        </div>
+      </section>
+      <section class="event learn">
+        <div class="event-icon"><AgentFace mood="learn" size={48}/></div>
+        <p class="event-time">02:59 <span class="status learn-status">03 · 沉淀验收经验</span></p>
+        <h3>「以后不能只看场景变漂亮，还要验证状态与反馈。」</h3>
+        <p>验收文档增加同帧对照、提示合并、库存刻度及终局计分检查；核账脚本验证三类故障会被拒绝。</p>
+        <details class="evidence mt-3">
+          <summary>查看实机验收与工程核账记录</summary>
+          <ul class="list-disc pl-5 mt-3 text-sm text-stone-muted leading-relaxed space-y-2">
+            <li>固定输入复现同一帧位：检查四库标识、角色轮廓、交接数字与重叠提示。</li>
+            <li>库门刻度与真实库存对应；同站同时交接合并提示，正反交接不相抵消，终局不计在途积分。</li>
+            <li>核账脚本分别验证错刻度、错帧位、缺材质标记三类故障会被拒绝。113 次交接、38 次跨库取出；库内 17 + 手持 3 + 矿区 0 = 20，资源守恒。</li>
+          </ul>
+          <p class="text-xs text-stone-muted leading-relaxed mt-3">依据实际 Git 验收文档 GOLD_HAUL 与实机报告（b7f6b20，回合 E4273AAA），报告生成 02:59:17。固定输入复验不代表真实模型长期策略、商业发行性能或 3A 品质已通过终审。</p>
+        </details>
+      </section>
     </div>
+    <p class="mt-5 text-xs text-stone-muted">因果舞台独立开发，经验记录于其自身验证规范，不是 Nano Studio 中已登记的正式 Task。</p>
   </article>
-  <details class="evidence mt-8">
+  <p class="mt-8 text-xs text-stone-muted leading-relaxed">时间取自 2026-12-23 的实际任务、文件与运行报告。Agent 表情与第一人称短句是为了帮助阅读的示意，不是逐字原始日志。这里的能力积累来自可复用的 Skill 和验证规则，并非重新训练模型。</p>
+  <details class="evidence mt-4">
     <summary>展开其他阶段成果、原始影片示例与工程统计</summary>
     <PracticeArchive />
   </details>
@@ -152,19 +149,28 @@ const comparison = [
 
 <style>
   #film-loop, #game-loop {scroll-margin-top: 7rem;}
-  .timeline {border-left: 1px solid rgba(244,244,240,.18); margin-left: .5rem; padding-left: 1.2rem; display: grid; gap: 1.35rem;}
-  .event {position: relative; min-width:0;}
-  .event::before {content:''; position:absolute; width:.6rem; height:.6rem; border-radius:50%; background:var(--color-vermilion); top:.28rem; left:calc(-1.2rem - .35rem);}
-  .event.good::before {background:#34d399;}
-  .event-time {font-family:var(--font-mono);font-size:.9rem;color:var(--color-alabaster);font-weight:500;}
-  .event-time span {font-family:var(--font-sans);font-size:.75rem;color:var(--color-stone-muted);}
-  .event h3 {color:var(--color-alabaster);font-size:1rem;font-weight:500;margin-top:.35rem;}
-  .event > p:last-child {font-size:.85rem;line-height:1.65;color:var(--color-stone-muted);margin-top:.35rem;}
+  .jump-link {display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .85rem;border:1px solid rgba(244,244,240,.18);color:var(--color-alabaster);border-radius:999px;}
+  .timeline {border-left:1px solid rgba(244,244,240,.18);margin-left:1.45rem;padding-left:2.15rem;display:grid;gap:1.9rem;}
+  .event {position:relative;min-width:0;}
+  .event-icon {position:absolute;left:calc(-2.15rem - 25px);top:-.15rem;background:#151519;border-radius:17px;}
+  .event-time {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem;font-family:var(--font-mono);font-size:.9rem;color:var(--color-alabaster);font-weight:500;}
+  .status {padding:.25rem .5rem;border-radius:999px;font-family:var(--font-sans);font-size:.68rem;font-weight:500;line-height:1.35;}
+  .inspect-status {background:#ff776d16;color:#ff9288;}
+  .retry-status {background:#63d9a516;color:#77e2b5;}
+  .learn-status {background:#a1b9ff16;color:#b6c8ff;}
+  .event h3 {color:var(--color-alabaster);font-size:1.05rem;line-height:1.45;font-weight:500;margin-top:.4rem;}
+  .event > p:not(.event-time) {font-size:.85rem;line-height:1.65;color:var(--color-stone-muted);margin-top:.4rem;}
+  .compare-inline {margin-top:.9rem;}
+  @media(max-width:479px) {
+    .timeline {margin-left:1.45rem;padding-left:1.6rem;}
+    .event-icon {left:calc(-1.6rem - 25px);}
+    .compare-inline {margin-left:-2.95rem;}
+  }
   .evidence {border:1px solid rgba(244,244,240,.12);border-radius:.75rem;padding:.9rem;background:rgba(9,9,11,.25);}
   .evidence summary {cursor:pointer;font-weight:500;font-size:.85rem;color:var(--color-alabaster);line-height:1.5;}
   .proof {border:1px solid rgba(244,244,240,.12);border-radius:.75rem;overflow:hidden;background:rgba(9,9,11,.55);}
   .proof-label {font-size:.75rem;font-weight:500;color:var(--color-alabaster);padding:.8rem;}
   .proof a,.proof img {display:block;width:100%;}
   .proof figcaption {font-size:.75rem;color:var(--color-stone-muted);padding:.8rem;line-height:1.5;}
-  @media(min-width:768px) {#film-loop,#game-loop{scroll-margin-top:4.5rem}.timeline{padding-left:1.5rem;}.event::before{left:calc(-1.5rem - .35rem);}}
+  @media(min-width:768px) {#film-loop,#game-loop{scroll-margin-top:4.5rem}.timeline{padding-left:2.45rem;}.event-icon{left:calc(-2.45rem - 25px);}}
 </style>
