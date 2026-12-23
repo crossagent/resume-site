@@ -25,10 +25,10 @@ const media = (name: string) => '/nano-studio/' + name;
     <div class="grid lg:grid-cols-[1fr_0.8fr] gap-5 lg:gap-12 items-end">
       <div>
         <p class="text-warm-serif font-serif italic text-2xl sm:text-3xl">Nano Studio</p>
-        <h2 id="nano-heading" class="text-3xl sm:text-5xl tracking-tight text-alabaster font-medium leading-[1.2] mt-2">从设计意图，<br class="hidden sm:block"/>到可运行的真实工程。</h2>
+        <h2 id="nano-heading" class="text-3xl sm:text-5xl tracking-tight text-alabaster font-medium leading-[1.2] mt-2">如何让 Agent<br class="hidden sm:block"/>真正参与生产工作？</h2>
       </div>
       <div>
-        <p class="text-sm sm:text-base leading-relaxed text-stone-muted">不再停留在生成一段代码或一张图。Nano Studio 不只调度模型。它以 Editable Source 为生产主体、以 Checkpoint 为工作目标，给每个检查点配套 Skill 与 Validation；Agent 因而能在明确边界下持续工作、验证和修正，最终交回可编辑工程与交付物。</p>
+        <p class="text-sm sm:text-base leading-relaxed text-stone-muted">不再停留在生成一段代码或一张图。Nano Studio 将实际工作中的方法、经验和质量标准沉淀为可执行流程。在原生 Editable Source 上，以 Checkpoint 明确目标、以 Skill 指导行动、以 Validation 独立验收，让 Agent 能持续完成真实任务并交付可编辑工程与成果。</p>
         <a href="https://github.com/crossagent/nano-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 min-h-[44px] text-sm text-alabaster hover:text-vermilion">查看 Nano Studio 开源代码 <ArrowUpRight class="w-4 h-4 text-vermilion"/></a>
       </div>
     </div>
@@ -36,10 +36,10 @@ const media = (name: string) => '/nano-studio/' + name;
 
   <div class="studio-card rounded-2xl p-5 sm:p-7 mb-9 sm:mb-14">
     <div class="flex flex-wrap gap-x-4 gap-y-1 items-center justify-between mb-5">
-      <h3 class="text-lg text-alabaster font-medium">质量标准不随工具而变，执行效率随技术持续进化。</h3>
+      <h3 class="text-lg text-alabaster font-medium">以检查点明确目标，以技能沉淀方法，以验收保证质量。</h3>
       <span class="text-[11px] font-mono text-stone-muted">EDITABLE SOURCE / CHECKPOINT / SKILL / VALIDATION / DELIVERABLE</span>
     </div>
-    <p class="text-sm text-stone-muted mb-4 leading-relaxed">Task 对质量负责，Service 对效率负责。把品质标准沉淀进检查点与验收，让更快、更强的执行能力随技术升级，而不牺牲交付质量。</p>
+    <p class="text-sm text-stone-muted mb-4 leading-relaxed">每次真实制作都积累可复用的专业经验。人定义阶段目标与质量边界，Agent 依靠阶段 Skill 执行、根据 Validation 的证据反复修正，不需要每一步都有人指挥。</p>
     <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
       {stages.map((stage) => (
         <li class="relative rounded-xl hairline-all bg-void/55 p-4">
@@ -55,6 +55,7 @@ const media = (name: string) => '/nano-studio/' + name;
         return <div><h4 class="flex items-center gap-2 text-sm text-alabaster font-medium"><Icon class="size-4 text-vermilion shrink-0" />{p.title}</h4><p class="mt-2 text-xs sm:text-[13px] text-stone-muted leading-relaxed">{p.text}</p></div>;
       })}
     </div>
+    <p class="mt-5 pt-4 hairline-t text-sm text-alabaster font-medium">质量标准不随工具而变，执行效率随技术持续进化。<span class="block mt-1 text-xs text-stone-muted font-normal">Task 对质量负责，Service 对效率负责；执行方式可替换，但任务验收不妥协。</span></p>
   </div>
 
   <div class="mb-7 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
