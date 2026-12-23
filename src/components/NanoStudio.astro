@@ -11,7 +11,7 @@ const stages = [
 const principles = [
   { icon: Workflow, title: '检查点驱动，而不是顺序填表', text: 'Pipeline 描述如何推进资产状态，Checkpoint 给出可核验目标。同一个母版可以在多个阶段逐步演进，也可以按不同交付要求导出成果。' },
   { icon: Layers3, title: 'Skill 和 Validation 形成自我迭代', text: 'Skill 规定完成当前目标的方法；Validation 独立检验结果。发现错误就反馈到当前阶段，并将真正有用的生产经验沉淀回流程，而非盲目追加提示词。' },
-  { icon: GitBranch, title: '原生工具服务与版本边界', text: 'Service / Endpoint 将 Blender、UE、生成模型等实际执行能力接入流程；任务绑定 Git 源与独立工作副本。预览、候选、验收与发布分开，关键终审仍由人负责。' },
+  { icon: GitBranch, title: '保留原生工程，交付可追溯', text: 'Agent 使用真实 Blender、UE 或生成工具完成工作，产出仍可继续编辑。预览、候选、验收与发布分开，关键终审由人负责，每个成果都能追溯到版本。' },
 ];
 const media = (name: string) => '/nano-studio/' + name;
 ---
