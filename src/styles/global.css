@@ -236,3 +236,11 @@
     transform: none !important;
   }
 }
+
+/* A direct three-tab mobile navigation stays visible rather than hiding the pages in a drawer. */
+section[id], #philosophy, #toolcraft { scroll-margin-top: 7rem; }
+@media (min-width: 768px) { section[id], #philosophy, #toolcraft { scroll-margin-top: 4.5rem; } }
+@media print {
+  .case-evidence:not([open]) > :not(summary) { display: block !important; }
+  .case-evidence summary { display: none !important; }
+}

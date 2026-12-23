@@ -1,71 +1,27 @@
 ---
-import { Menu, X, ArrowUpRight } from '@lucide/astro';
-import { navLinks, siteMeta } from '../data/portfolio';
+import { siteMeta } from '../data/portfolio';
+interface Props { active?: 'home' | 'nano' | 'practice' }
+const { active = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [
+  { id: 'home', label: '首页', href: base + '/' },
+  { id: 'nano', label: 'Nano Studio', href: base + '/nano-studio/' },
+  { id: 'practice', label: '实践成果', href: base + '/practice/' },
+];
 ---
-
-<header id="top-nav" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-void/75 backdrop-blur-md hairline-b pt-[env(safe-area-inset-top)]">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-    <a href="#hero" class="flex items-center gap-2.5 text-xs sm:text-sm tracking-[0.12em] text-alabaster hover:opacity-80 transition-opacity shrink-0">
+<header id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-void/95 backdrop-blur-md hairline-b pt-[env(safe-area-inset-top)]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-3">
+    <a href={base + '/'} class="flex items-center gap-2.5 text-xs sm:text-sm tracking-[0.12em] text-alabaster shrink-0">
       <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
-      <span class="font-medium">{siteMeta.name}</span>
-      <span class="hidden sm:inline text-[11px] font-mono text-stone-muted tracking-[0.18em]">{siteMeta.englishName}</span>
+      <span class="font-medium">{siteMeta.name}</span><span class="hidden sm:inline text-[11px] font-mono text-stone-muted tracking-[0.18em]">{siteMeta.englishName}</span>
     </a>
-
-    <nav aria-label="主导航" class="hidden md:flex items-center gap-7 text-xs tracking-wider text-stone-muted">
-      {navLinks.map((link) => (
-        <a href={link.href} class="hover:text-alabaster transition-colors py-1">
-          {link.label}
-        </a>
-      ))}
+    <nav aria-label="主导航" class="hidden md:flex items-center gap-7 text-sm tracking-wider">
+      {links.map((link) => <a href={link.href} aria-current={active === link.id ? 'page' : undefined} class:list={['py-2 hover:text-alabaster transition-colors', active === link.id ? 'text-alabaster border-b border-vermilion' : 'text-stone-muted']}>{link.label}</a>)}
     </nav>
-
-    <div class="flex items-center gap-2 shrink-0">
-      <a
-        href="#contact"
-        class="inline-flex items-center justify-center min-h-[38px] md:min-h-[34px] px-4 py-1.5 rounded-full text-xs font-medium bg-alabaster text-void hover:bg-white transition-colors"
-      >
-        联系我
-      </a>
-      <button
-        id="btn-mobile-menu"
-        type="button"
-        aria-label="切换导航菜单"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 text-stone-muted hover:text-alabaster transition-colors"
-      >
-        <Menu id="icon-menu-open" class="w-5 h-5" />
-        <X id="icon-menu-close" class="w-5 h-5 hidden" />
-      </button>
-    </div>
+    <a href="#contact" class="inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-full text-xs font-medium bg-alabaster text-void hover:bg-white transition-colors shrink-0">联系我</a>
   </div>
-
-  <!-- Mobile Navigation Drawer -->
-  <nav
-    id="mobile-menu"
-    aria-label="移动端导航"
-    class="hidden md:hidden bg-void/95 backdrop-blur-xl hairline-t px-5 py-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
-  >
-    {navLinks.map((link) => (
-      <a
-        href={link.href}
-        class="mobile-nav-link min-h-[44px] flex items-center justify-between py-2.5 text-sm text-stone-muted hover:text-alabaster hairline-b transition-colors"
-      >
-        <span>{link.mobileIndex} · {link.label}</span>
-        <span class="text-xs font-mono text-stone-muted/70">↗</span>
-      </a>
-    ))}
-    <a
-      href="#contact"
-      class="mobile-nav-link min-h-[44px] flex items-center justify-between py-2.5 text-sm text-alabaster font-medium"
-    >
-      <span>联系我</span>
-      <ArrowUpRight class="w-4 h-4 text-vermilion" />
-    </a>
+  <nav aria-label="移动端主导航" class="md:hidden grid grid-cols-3 text-center max-w-md mx-auto px-3">
+    {links.map((link) => <a href={link.href} aria-current={active === link.id ? 'page' : undefined} class:list={['flex items-center justify-center min-h-[44px] text-sm whitespace-nowrap border-b-2', active === link.id ? 'text-alabaster border-vermilion' : 'text-stone-muted border-transparent']}>{link.label}</a>)}
   </nav>
-
-  <!-- Ultra-thin Reading Progress Hairline -->
-  <div class="h-[1px] w-full bg-white/5">
-    <div id="scroll-progress" class="h-full w-0 bg-vermilion transition-[width] duration-75"></div>
-  </div>
+  <div class="h-px w-full bg-white/5"><div id="scroll-progress" class="h-full w-0 bg-vermilion transition-[width] duration-75"></div></div>
 </header>

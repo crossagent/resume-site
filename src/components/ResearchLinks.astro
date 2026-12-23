@@ -1,0 +1,20 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section id="nano-studio" class="max-w-6xl mx-auto px-5 sm:px-10 py-12 sm:py-16 hairline-t">
+  <div class="mb-5">
+    <p class="text-[11px] font-mono tracking-[0.2em] text-vermilion mb-2">02 / INDEPENDENT R&amp;D</p>
+    <h2 class="text-2xl sm:text-3xl text-alabaster font-medium tracking-tight">独立研发：从理念到真实实践</h2>
+    <p class="text-sm text-stone-muted mt-2">Nano Studio 是我正在探索的下一步。以下独立研发项目仍在开发中，与上方已验证的商业成果区分。</p>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-3">
+    <a href={base + '/nano-studio/'} class="studio-card rounded-xl p-5 flex gap-4 justify-between items-start hover:border-vermilion/50 group">
+      <div><p class="text-xs font-mono text-vermilion mb-2">DESIGN PHILOSOPHY</p><h3 class="text-xl text-alabaster font-medium">Nano Studio</h3><p class="text-sm text-stone-muted leading-relaxed mt-2">让 Agent 在可编辑母版上依 Checkpoint、Skill 与独立验收真正参与生产。</p></div><ArrowUpRight class="size-5 shrink-0 text-vermilion"/>
+    </a>
+    <a href={base + '/practice/'} class="studio-card rounded-xl p-5 flex gap-4 justify-between items-start hover:border-vermilion/50">
+      <div><p class="text-xs font-mono text-vermilion mb-2">WORK IN PROGRESS</p><h3 class="text-xl text-alabaster font-medium">实践成果</h3><p class="text-sm text-stone-muted leading-relaxed mt-2">影视制作与因果舞台的实机原型、夜间无人监督迭代与验证记录。</p></div><ArrowUpRight class="size-5 shrink-0 text-vermilion"/>
+    </a>
+  </div>
+  <span id="philosophy"></span><span id="toolcraft"></span>
+</section>

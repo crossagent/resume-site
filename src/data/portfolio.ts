@@ -146,10 +146,9 @@ export const siteMeta = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: 'Nano Studio', mobileIndex: '00', href: '#nano-studio' },
-  { label: '精选案例', mobileIndex: '01', href: '#works' },
-  { label: '落地理念', mobileIndex: '02', href: '#philosophy' },
-  { label: '工具本质', mobileIndex: '03', href: '#toolcraft' },
+  { label: '首页', mobileIndex: '01', href: '/' },
+  { label: 'Nano Studio', mobileIndex: '02', href: '/nano-studio/' },
+  { label: '实践成果', mobileIndex: '03', href: '/practice/' },
 ];
 
 export const heroStats: HeroStat[] = [

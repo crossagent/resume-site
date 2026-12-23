@@ -15,12 +15,13 @@ interface Props {
 }
 
 const { bgMedia } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section
   id="hero"
   aria-label="个人作品集首屏"
-  class="relative min-h-[88svh] lg:min-h-[min(100svh,860px)] flex flex-col justify-between overflow-hidden bg-void pt-24 sm:pt-28 pb-8 sm:pb-12"
+  class="relative min-h-[min(76svh,700px)] lg:min-h-[min(86svh,760px)] flex flex-col justify-between overflow-hidden bg-void pt-32 md:pt-28 pb-8 sm:pb-12"
 >
   <!-- Atmospheric Architectural Studio Backdrop -->
   <div class="hero-backdrop absolute inset-0 pointer-events-none select-none">
@@ -51,29 +52,29 @@ const { bgMedia } = Astro.props;
       </p>
 
       <h1 class="editorial-display">
-        用<span class="editorial-serif-accent font-normal mx-1.5">AI Agent</span>驱动<br />
-        工业级游戏生产管线
+        周笑宇<span class="editorial-serif-accent font-normal block text-[clamp(1.65rem,5.2vw,3.5rem)] leading-tight">Senior Technical Designer</span>
       </h1>
 
       <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed">
-        AI 难进游戏正式管线，症结不在模型不够强，而在概率输出不可控。我以技术策划的视角重构生产流程：<span class="text-alabaster font-normal">人定义检查点与验收标准，Agent 依据 Skill 在可编辑母版上持续执行与迭代，独立验证掌控工程事实。</span> 从商业研发效能到 Nano Studio 独立研发，探索持续产出可验证的真实工程。
+        资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统、研发工具链和生产级 AI Agent 落地。
       </p>
 
       <div class="no-print mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
         <a
-          href="#nano-studio"
+          href="#works"
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-void hover:bg-white transition-colors"
         >
-          <span>查看 Nano Studio 实证</span>
+          <span>查看已验证商业成果</span>
           <ArrowDown class="w-3.5 h-3.5" />
         </a>
         <a
-          href="#works"
+          href={base + '/nano-studio/'}
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono tracking-wider hairline-all bg-void/55 backdrop-blur-sm text-alabaster hover:border-white/35 transition-colors"
         >
-          <span>商业研发案例</span>
+          <span>探索 Nano Studio</span>
           <ArrowUpRight class="w-3.5 h-3.5 text-vermilion" />
         </a>
+        <a href="https://github.com/crossagent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-alabaster hover:text-vermilion py-2">GitHub <ArrowUpRight class="size-3.5"/></a>
       </div>
     </div>
   </div>
