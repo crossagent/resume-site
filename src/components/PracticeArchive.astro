@@ -1,0 +1,109 @@
+---
+import { CheckCircle2, ArrowUpRight } from '@lucide/astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const media = (name: string) => base + '/nano-studio/' + name;
+---
+<section class="nano-section max-w-6xl mx-auto px-5 sm:px-10 pt-5 pb-10">
+  <div class="mb-7 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <div>
+      <p class="text-[11px] font-mono tracking-[0.2em] text-vermilion mb-2">OVERNIGHT / 2026.12.23</p>
+      <h2 class="text-2xl sm:text-3xl text-alabaster font-medium tracking-tight leading-tight">其他阶段成果与工程记录</h2>
+    </div>
+    <p class="text-xs text-stone-muted max-w-sm leading-relaxed">Nano Studio 的生产方法在影视与游戏两个方向的真实实践。以下为工程与运行记录，不是概念图。</p>
+  </div>
+
+  <!-- One production loop, two materially different outcomes. -->
+  <article class="nano-proof studio-card rounded-2xl overflow-hidden mb-6 sm:mb-8">
+    <div class="p-5 sm:p-7">
+      <div class="flex flex-wrap gap-2 items-center justify-between">
+        <span class="text-[11px] text-vermilion font-mono tracking-[0.15em]">01 / FILM PRODUCTION</span>
+        <span class="text-xs text-stone-muted">阶段候选 · 未完成最终成片</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl text-alabaster font-medium mt-3">影视：从分镜白模到电影镜头</h2>
+      <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">围绕科幻同人短片第二幕，Agent 拆解剧本、设计场景与镜头，制作可复开的 Blender 白模，生成并检查分镜首帧，再提交运动参考视频进行渲染，最终核对剪点、时长及音轨。白模是可编辑的空间和动作约束，不只是生成提示词。</p>
+      <dl class="nano-metrics mt-5 grid grid-cols-3 hairline-all rounded-xl overflow-hidden">
+        <div><dt>完整白模预演</dt><dd>193<span> 秒</span></dd></div>
+        <div><dt>白模 / 首帧</dt><dd>30<span> / 30</span></dd></div>
+        <div><dt>真实视频候选</dt><dd>24<span> / 30</span></dd></div>
+      </dl>
+      <figure class="mt-6">
+        <a href={media('film-first-frame.webp')} target="_blank" rel="noopener noreferrer" aria-label="放大查看场景首帧"><img src={media('film-first-frame.webp')} width="1600" height="669" loading="lazy" decoding="async" alt="电影镜头 S10-020 首帧，科幻飞行器掠过麦田，背景工业聚落" class="w-full rounded-xl hairline-all"/></a>
+        <figcaption class="mt-2 text-xs text-stone-muted">同一镜头的视觉首帧 · 来自真实生产输入</figcaption>
+      </figure>
+      <div class="grid sm:grid-cols-2 gap-3 mt-4">
+        <figure class="rounded-xl hairline-all overflow-hidden bg-void">
+          <div class="px-3 py-2.5 text-xs text-alabaster flex items-center justify-between"><span>01 · Blender 原生白模</span><span class="text-stone-muted">运动参考</span></div>
+          <video controls playsinline muted preload="none" poster={media('film-previs-poster.webp')} class="w-full aspect-[2.39] bg-black" aria-label="播放 Blender 白模运动参考">
+            <source src={media('film-previs.mp4')} type="video/mp4" />浏览器不支持视频播放。
+          </video>
+          <figcaption class="p-3 text-stone-muted text-[11px] leading-relaxed">空间、构图和动作参考；含生成输入所需的短尾帧。</figcaption>
+        </figure>
+        <figure class="rounded-xl hairline-all overflow-hidden bg-void">
+          <div class="px-3 py-2.5 text-xs text-alabaster flex items-center justify-between"><span>02 · H3 实际镜头</span><span class="text-vermilion">5 秒候选</span></div>
+          <video controls playsinline muted preload="none" poster={media('film-candidate-poster.webp')} class="w-full aspect-[2.39] bg-black" aria-label="播放同镜头影视候选">
+            <source src={media('film-candidate.mp4')} type="video/mp4" />浏览器不支持视频播放。
+          </video>
+          <figcaption class="p-3 text-stone-muted text-[11px] leading-relaxed">实际生成的 120 帧 / 24 fps 候选，点击播放；非正式交付成片。</figcaption>
+        </figure>
+      </div>
+      <details class="mt-4 rounded-xl hairline-all p-4">
+        <summary class="cursor-pointer text-sm text-alabaster font-medium">查看逐帧核验与剪点实证 <span class="text-vermilion font-mono text-xs ml-2">QA EVIDENCE</span></summary>
+        <div class="grid sm:grid-cols-2 gap-4 mt-4">
+          <figure><a href={media('film-motion-review.webp')} target="_blank" rel="noopener noreferrer"><img src={media('film-motion-review.webp')} width="960" height="880" loading="lazy" decoding="async" alt="S10-020 候选间隔抽帧，从飞行器进入画面至落地" class="w-full rounded-lg hairline-all"/></a><figcaption class="text-xs text-stone-muted mt-2">实际候选运动抽帧；基础可解码检查，动作质量仍需完整播放核验。</figcaption></figure>
+          <figure><a href={media('film-cut-audit.webp')} target="_blank" rel="noopener noreferrer"><img src={media('film-cut-audit.webp')} width="1120" height="1120" loading="lazy" decoding="async" alt="编辑预演中各剪点前后帧的核验图，部分镜头为白模占位" class="w-full rounded-lg hairline-all"/></a><figcaption class="text-xs text-stone-muted mt-2">00:56 的中期编辑预演，含未渲染白模；全段 4,632 帧、29 个剪点检查。</figcaption></figure>
+        </div>
+      </details>
+      <p class="text-[12px] text-stone-muted mt-4 leading-relaxed"><span class="text-alabaster">夜间实跑：</span>00:13–08:18 产出 18 个真实镜头候选，11:44 累计 24 个。影片仍处于制作阶段。画面为个人非商业科幻同人生产实验。</p>
+    </div>
+  </article>
+
+  <article class="nano-proof studio-card rounded-2xl overflow-hidden">
+    <div class="p-5 sm:p-7">
+      <div class="flex flex-wrap gap-2 items-center justify-between">
+        <span class="text-[11px] text-vermilion font-mono tracking-[0.15em]">02 / GAME PROTOTYPING</span>
+        <span class="text-xs text-stone-muted">CausalStage · UE 实机原型 · 开发中</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl text-alabaster font-medium mt-3">游戏：快速孵化可玩的 UGC 舞台</h2>
+      <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">CausalStage（因果舞台）是 Nano Studio 设计与生产能力的应用研发案例，探索可快速扩展玩法的 UGC 框架。以 UE 权威物理世界为底座，把可更换的关卡规则、具身角色、独立感知与决策、主持与导播、可追溯的终局事实拆成模块；新玩法无需重造通用运行时。</p>
+      <dl class="nano-metrics mt-5 grid grid-cols-3 hairline-all rounded-xl overflow-hidden">
+        <div><dt>品质迭代</dt><dd>5<span> 轮</span></dd></div>
+        <div><dt>原创 Nanite 网格</dt><dd>51<span> 个</span></dd></div>
+        <div><dt>单局资源交接</dt><dd>113<span> 次</span></dd></div>
+      </dl>
+      <figure class="mt-6">
+        <a href={media('game-opening.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-opening.webp')} width="1600" height="900" loading="lazy" decoding="async" alt="UE 实机截图，黄金搬运工地下铸金库的开场镜头" class="w-full rounded-xl hairline-all"/></a>
+        <figcaption class="text-xs text-stone-muted mt-2">02:56:58 · 真实 UE 5.9 游戏开场画面，不是概念渲染。</figcaption>
+      </figure>
+      <div class="grid sm:grid-cols-2 gap-4 mt-5">
+        <figure>
+          <a href={media('game-runtime.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-runtime.webp')} width="1600" height="900" loading="lazy" decoding="async" alt="黄金搬运工四位数字人争夺资源的实际比赛画面，显示倒计时、库存、即时积分" class="w-full rounded-xl hairline-all"/></a>
+          <figcaption class="text-xs text-stone-muted mt-2">02:57:09 · 四人移动与真实资源交接，UI 绑定实际游戏状态。</figcaption>
+        </figure>
+        <figure>
+          <a href={media('game-replay.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-replay.webp')} width="1600" height="900" loading="lazy" decoding="async" alt="后来迭代的黄金大劫案赛后复盘场景，四人围桌和关键事件小地图回放" class="w-full rounded-xl hairline-all"/></a>
+          <figcaption class="text-xs text-stone-muted mt-2">17:40 · 后续版本的赛后关键时刻回放，来自运行事件而非预编固定剧情。</figcaption>
+        </figure>
+      </div>
+      <div class="grid md:grid-cols-[1fr_1fr] gap-4 mt-6 rounded-xl bg-void/55 hairline-all p-4">
+        <div><p class="text-sm text-alabaster flex items-center gap-2 font-medium"><CheckCircle2 class="size-4 text-vermilion"/> 夜间自主迭代</p><p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-2">00:56–01:23 跑通黄金搬运规则；02:19–03:00 接受单次品质迭代目标后，连续五轮重建场景、打光、交互反馈和计分，完成比赛实测。</p></div>
+        <div><p class="text-sm text-alabaster flex items-center gap-2 font-medium"><CheckCircle2 class="size-4 text-vermilion"/> 工程级可验证性</p><p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-2">次日上午三个场景回归：595 项 Python 测试通过、55 项 UE 自动化测试通过、1,325 个包 Cook 零错误。测试局使用确定性输入，真实在线模型的长期娱乐性与发布性能仍在验证中。</p></div>
+      </div>
+      <p class="text-[12px] text-stone-muted mt-4 leading-relaxed">游戏中资源属权、距离、碰撞、计分及结束状态由 UE 规则执行；模型不得直接编造胜负。CausalStage 的独立运行时与 Nano Studio 的生产机制相互区分。</p>
+    </div>
+  </article>
+  <p class="mt-5 text-xs text-stone-muted leading-relaxed">个人独立研发项目 · 截至 2026-12-23 · 数据来自 Git、原生工程、实机截图和测试记录。所述为开发中阶段的实证，不代表商业游戏发布或最终影片验收。</p>
+
+  <a href={base + '/nano-studio/'} class="inline-flex items-center gap-2 text-sm text-alabaster hover:text-vermilion mt-8 py-3">了解背后的 Nano Studio 理念 <ArrowUpRight class="size-4 text-vermilion"/></a>
+</section>
+<style>
+  .nano-section { scroll-margin-top: 4.5rem; }
+  .nano-metrics > div { padding: 0.8rem 0.65rem; min-width: 0; background: rgba(9,9,11,.55); }
+  .nano-metrics > div + div { border-left: 1px solid rgba(244,244,240,.1); }
+  .nano-metrics dt { color: var(--color-stone-muted); font-size: 10px; line-height: 1.4; }
+  .nano-metrics dd { color: var(--color-alabaster); font-weight: 500; font-size: clamp(1.45rem, 4vw, 2.5rem); font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 8px; letter-spacing: -.04em; }
+  .nano-metrics dd span { font-size: clamp(.65rem, 1.8vw, .95rem); color: var(--color-warm-serif); white-space: nowrap; letter-spacing: 0; }
+  .nano-proof figure a { display: block; }
+  .nano-proof details[open] summary { margin-bottom: .2rem; }
+  @media (min-width:640px) { .nano-metrics > div { padding: 1.1rem 1.35rem; } .nano-metrics dt { font-size: 12px; } }
+  @media print { .nano-section { break-before: page; } .nano-proof video { display: none; } }
+</style>
