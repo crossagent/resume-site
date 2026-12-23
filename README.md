@@ -26,3 +26,13 @@ npm run preview   # 本地预览生产构建产物
 - **Build command**：`npm run build`
 - **Build output directory**：`dist`
 - **Node.js version**：`22`（仓库根目录已附 `.nvmrc` 自动声明）
+
+## GitHub Pages 备用站部署
+
+正式站仍由 Cloudflare Pages 从 `main` 自动构建，默认执行 `npm run build`，根路径不变。GitHub Pages 备用站使用 `.github/workflows/deploy-github-pages.yml`，在 Actions 中设置 `DEPLOY_TARGET=github-pages`，由同一份 Astro 源码构建至 `dist/`，并将资源路径适配到 `/resume-site/`。
+
+- GitHub 仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。不再使用从 main 分支直接运行旧的 Jekyll 构建。
+- 备用地址：https://crossagent.github.io/resume-site/
+- 正式地址：https://xstudiolab.top/，此流程不修改 DNS 或 Cloudflare 设置。
+- 本地验证备用站构建：`DEPLOY_TARGET=github-pages npm run build`。PowerShell：`$env:DEPLOY_TARGET='github-pages'; npm run build; Remove-Item Env:DEPLOY_TARGET`。
+- 两个环境均使用仓库锁定的 Node 版本和 npm lockfile。正式站仍是搜索引擎 canonical。
