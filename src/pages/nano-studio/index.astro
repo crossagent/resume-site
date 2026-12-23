@@ -2,19 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import NanoStudio from '../../components/NanoStudio.astro';
-import Philosophy from '../../components/Philosophy.astro';
-import Toolcraft from '../../components/Toolcraft.astro';
 import Contact from '../../components/Contact.astro';
 ---
 <Layout title="Nano Studio · 设计理念 | 周笑宇" description="如何让 Agent 真正参与生产工作：可编辑母版、检查点、阶段技能、独立验收与正式交付。">
   <Navbar active="nano" />
   <main class="relative z-10 bg-void">
     <NanoStudio />
-    <details class="max-w-6xl mx-auto px-5 sm:px-10 mb-10">
-      <summary class="cursor-pointer studio-card rounded-xl p-5 text-alabaster font-medium">展开：从商业研发工具链到独立研发的设计思路</summary>
-      <Philosophy />
-      <Toolcraft />
-    </details>
     <Contact />
   </main>
 </Layout>
