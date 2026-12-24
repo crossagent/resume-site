@@ -2,6 +2,7 @@
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import PracticeArchive from './PracticeArchive.astro';
 import AgentFace from './AgentFace.astro';
+import HeadReviewStage from './HeadReviewStage.astro';
 import { localizePath, type Locale } from '../data/portfolio';
 
 interface Props {
@@ -14,52 +15,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
 const nanoHref = localizePath(base, lang, '/nano-studio/');
 
-const cp = isEn
+const acceptanceRows = isEn
   ? [
-      { label: 'Previs Motion', id: 'previs_motion_ready', sub: 'Editable Blender blockout' },
-      { label: 'Visual Keyframe', id: 'key_ready', sub: 'Framing & identity anchor' },
-      { label: 'Tech Spec', id: 'shot_ready', sub: '168 frames · 24 fps · 7s' },
-      { label: 'Motion Fidelity', id: 'shot_motion_ready', sub: 'Action, pacing, story beat' },
+      { region: 'Front 4 eyelid rims', baseErr: '4.48 px', fittedErr: '0.79 px' },
+      { region: 'Front upper & lower lip rims', baseErr: '2.89 px', fittedErr: '0.77 px' },
+      { region: 'Side forehead silhouette', baseErr: '28.44 px', fittedErr: '1.04 px' },
+      { region: 'Side nose bridge / tip / base', baseErr: '5.65 px', fittedErr: '0.49 px' },
+      { region: 'Side mouth profile', baseErr: '2.46 px', fittedErr: '0.91 px' },
+      { region: 'Side chin profile', baseErr: '5.42 px', fittedErr: '0.74 px' },
+      { region: 'Crown silhouette height', baseErr: '51.21 px', fittedErr: '0.68 px' },
+      { region: 'Side ear contour', baseErr: '63.27 px', fittedErr: '4.33 px' },
     ]
   : [
-      { label: '预演运动', id: 'previs_motion_ready', sub: '可编辑 Blender 白模' },
-      { label: '视觉首帧', id: 'key_ready', sub: '构图与身份输入' },
-      { label: '技术规格', id: 'shot_ready', sub: '168 帧 · 24 fps · 7 秒' },
-      { label: '运动可信度', id: 'shot_motion_ready', sub: '动作、节奏、剧情状态' },
-    ];
-
-const comparison = isEn
-  ? [
-      {
-        key: 'before',
-        label: '05:38 · Draft 1 / Rejected',
-        title: 'Fingers touched the sensor',
-        caption: 'Frame 95: the hand contacts the glowing device. Tech specs passed, but the story action failed.',
-        color: 'text-vermilion',
-      },
-      {
-        key: 'after',
-        label: '05:58 · Revised / Candidate',
-        title: 'Hand stops short of contact',
-        caption: 'Frame 95: clear air gap between fingertips and metal; later frames show the pull-back.',
-        color: 'text-emerald-400',
-      },
-    ]
-  : [
-      {
-        key: 'before',
-        label: '05:38 · 初版 / 退回',
-        title: '手指与传感器接触',
-        caption: '第 95 帧：角色手贴到发光装置。视频技术规格正确，剧情动作却错误。',
-        color: 'text-vermilion',
-      },
-      {
-        key: 'after',
-        label: '05:58 · 修正版 / 候选',
-        title: '手停在装置前方',
-        caption: '第 95 帧：指尖与金属之间可辨认空气间隙；后续抽帧可见撤手。',
-        color: 'text-emerald-400',
-      },
+      { region: '正面四条眼睑缘', baseErr: '4.48 px', fittedErr: '0.79 px' },
+      { region: '正面上下唇外缘', baseErr: '2.89 px', fittedErr: '0.77 px' },
+      { region: '侧面额头轮廓', baseErr: '28.44 px', fittedErr: '1.04 px' },
+      { region: '侧面鼻梁至鼻尖、鼻底', baseErr: '5.65 px', fittedErr: '0.49 px' },
+      { region: '侧面口周轮廓', baseErr: '2.46 px', fittedErr: '0.91 px' },
+      { region: '侧面下巴轮廓', baseErr: '5.42 px', fittedErr: '0.74 px' },
+      { region: '颅顶轮廓高度', baseErr: '51.21 px', fittedErr: '0.68 px' },
+      { region: '侧面耳廓外缘', baseErr: '63.27 px', fittedErr: '4.33 px' },
     ];
 ---
 
@@ -75,264 +50,138 @@ const comparison = isEn
     </h1>
     <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">
       {isEn
-        ? 'Three real production timelines across Nano Studio and CausalStage: film shot self-correction, a numbered 3D Head-Space Alignment interface for digital humans, and 5-round UE 5.9 playtest iterations for our AI reality-show UGC framework.'
-        : '以下是三个真实生产实践，涵盖 Nano Studio 与 CausalStage：影视镜头自检修正、数字人「头模空间对齐」人机协同界面，以及 AI 真人秀 UGC 框架在 UE 5 中的 5 轮实机迭代。'}
+        ? 'Two real production timelines matching my two independent research tracks: Nano Studio’s mature 3D digital human pipeline (spatial review checkpoints → fitted UE head result) and CausalStage’s 5-round UE 5.9 playtest iterations.'
+        : '两条与个人独立研究一一对应的真实生产实录：Nano Studio 最成熟的数字人 3D 头模生成管线（空间审核点交互 → UE 标准头模拟合成果），以及 CausalStage（AI 真人秀 UGC 框架）在 UE 5.9 中的 5 轮实机迭代。'}
     </p>
     <div class="mt-5 flex flex-wrap gap-2.5 text-xs sm:text-sm">
-      <a href="#film-loop" class="jump-link">
-        {isEn ? '01 · Film Shot Self-Correction' : '01 · 影视镜头修正'}
-        <ArrowDown class="size-3.5 text-vermilion" />
-      </a>
       <a href="#head-loop" class="jump-link">
-        {isEn ? '02 · Head-Space Alignment UI' : '02 · 数字人头模空间对齐'}
+        {isEn ? '01 · Digital Human Pipeline (Nano Studio)' : '01 · 数字人头模生成管线（Nano Studio）'}
         <ArrowDown class="size-3.5 text-vermilion" />
       </a>
       <a href="#game-loop" class="jump-link">
-        {isEn ? '03 · CausalStage AI Reality-Show' : '03 · CausalStage AI 真人秀'}
+        {isEn ? '02 · CausalStage AI Reality-Show (UE 5.9)' : '02 · CausalStage AI 真人秀（UE 5.9）'}
         <ArrowDown class="size-3.5 text-vermilion" />
       </a>
     </div>
   </div>
 
-  <!-- 01 Film Loop -->
-  <article id="film-loop" class="studio-card rounded-2xl p-5 sm:p-8 mb-9 sm:mb-12">
-    <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">01 / NANO STUDIO · VIDEO PIPELINE</p>
-    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
-      {isEn ? 'From "Touched It" to "Stopped Short"' : '从「碰到了」到「停手」'}
-    </h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3">
-      {isEn
-        ? 'Checkpoint: Shot Motion & Visual Credibility. In shot S10-030, the character must raise a hand toward the sensor and stop just before making contact.'
-        : 'Checkpoint：镜头运动与视觉可信度。镜头 S10-030 中，角色必须抬手靠近装置，但停在接触前。'}
-    </p>
-    <div class="timeline mt-6" aria-label={isEn ? 'Film production timeline' : '影视制作时间线'}>
-      <section class="event inspect">
-        <div class="event-icon"><AgentFace mood="inspect" size={48} /></div>
-        <p class="event-time">
-          05:38 <span class="status inspect-status">{isEn ? '01 · Self-review caught the defect' : '01 · 自主审核发现错误'}</span>
-        </p>
-        <h3>{isEn ? '“Wait—the hand actually touched the device!”' : '「等等，手碰到装置了！」'}</h3>
-        <p>
-          {isEn
-            ? 'The story beat requires approaching and stopping with no contact. Although the first candidate decoded and played cleanly, the Agent sampled frames against the shot contract, caught the contact, and rejected it.'
-            : '动作要求是接近、停手，不得接触。初版虽然能正常播放，但 Agent 对照镜头标准抽帧复核，发现人物碰到了装置，于是退回重做。'}
-        </p>
-      </section>
-
-      <section class="event retry">
-        <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
-        <p class="event-time">
-          05:38 → 05:58 <span class="status retry-status">{isEn ? '02 · Tightened direction & regenerated' : '02 · 明确要求并再次制作'}</span>
-        </p>
-        <h3>{isEn ? '“Make the air gap between hand and sensor unmistakable.”' : '「把手和装置之间的间隙做清楚。」'}</h3>
-        <p>
-          {isEn
-            ? 'The Agent tightened constraints—bent elbow, visible air gap at fingertips, hesitate and pull back. Within ~20 minutes the second candidate visibly corrected the beat.'
-            : 'Agent 重新提出要求：肘部弯曲、指尖保持可见间隙、犹豫后撤手。第二次候选中该动作得到可见修正，前后约 20 分钟。'}
-        </p>
-        <div class="compare-inline">
-          <div class="grid grid-cols-2 gap-2 sm:gap-4 mt-5">
-            {comparison.map((c) => (
-              <figure class="rounded-xl overflow-hidden hairline-all bg-void/65">
-                <figcaption class="p-2.5 sm:p-4">
-                  <p class:list={['text-xs font-mono', c.color]}>{c.label}</p>
-                  <p class="mt-1 text-sm sm:text-lg text-alabaster font-medium">{c.title}</p>
-                </figcaption>
-                <a href={media('film-contact-' + c.key + '-f95.webp')} target="_blank" rel="noopener noreferrer" aria-label={(isEn ? 'Zoom ' : '放大 ') + c.title}>
-                  <img
-                    src={media('film-contact-' + c.key + '-f95.webp')}
-                    width="474"
-                    height="200"
-                    class="block w-full"
-                    loading="lazy"
-                    alt={c.title + (isEn ? ', actual candidate frame 95' : '，候选实际第95帧')}
-                  />
-                </a>
-                <p class="text-[11px] sm:text-xs text-stone-muted p-2.5 sm:p-4 leading-relaxed">{c.caption}</p>
-              </figure>
-            ))}
-          </div>
-          <details class="evidence mt-4">
-            <summary>{isEn ? 'Play both real 7s candidates · Frame-by-frame QA sheets' : '播放两次真实候选 · 逐帧验收证据'}</summary>
-            <div class="grid sm:grid-cols-2 gap-4 mt-4">
-              {comparison.map((c) => (
-                <div>
-                  <video
-                    controls
-                    playsinline
-                    muted
-                    preload="none"
-                    poster={media('film-contact-' + c.key + '-f95.webp')}
-                    class="w-full aspect-[2.39] rounded-xl bg-black"
-                    aria-label={c.title + (isEn ? ' real 7-second candidate' : '实际7秒候选')}
-                  >
-                    <source src={media('film-contact-' + c.key + '.mp4')} type="video/mp4" />
-                  </video>
-                  <a href={media('film-contact-' + c.key + '-qa.jpg')} target="_blank" rel="noopener noreferrer">
-                    <img
-                      src={media('film-contact-' + c.key + '-qa.jpg')}
-                      width="960"
-                      height="880"
-                      loading="lazy"
-                      class="block w-full rounded-lg mt-3"
-                      alt={c.title + (isEn ? ' 8-timestamp QA contact sheet' : '实际8个时间点抽帧对照')}
-                    />
-                  </a>
-                  <p class="text-xs text-stone-muted mt-2">
-                    {c.label} · {isEn ? 'Archived clip & QA contact sheet' : '原始留存的选段与核验图'}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section class="event learn">
-        <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
-        <p class="event-time">
-          {isEn ? 'Post-review' : '复核后'} <span class="status learn-status">{isEn ? '03 · Lesson written back to Skill' : '03 · 经验写入 Skill'}</span>
-        </p>
-        <h3>{isEn ? '“Next time, don’t just judge visual polish—verify the negative action beat.”' : '「下次，别只看画面好不好看；要看动作有没有达成。」'}</h3>
-        <p>
-          {isEn
-            ? 'The Agent recorded this failure mode into the stage Skill: whenever a script specifies non-contact or stopping short, future reviews must sample approach, closest point, and withdrawal to confirm a visible air gap.'
-            : 'Agent 将这次容易出错的动作约束补进了阶段 Skill：以后凡是要求停手、未接触的动作，都要检查接近、最近距离、撤回三个时刻，确认间隙清晰可辨。'}
-        </p>
-        <details class="evidence mt-3">
-          <summary>{isEn ? 'Read the actual updated shot_motion Skill rule' : '查看实际更新的 shot_motion Skill 原文'}</summary>
-          <blockquote class="mt-3 border-l-2 border-emerald-400/55 pl-3 text-sm text-alabaster leading-relaxed">
-            {isEn
-              ? 'Negative story actions explicitly required by script (non-contact, stopping short, not entering, not opening) must be treated as observable pass/fail criteria. For near-contact beats, inspect approach, closest distance, and pull-back to verify a camera-readable air gap; clean fingers or valid decoding alone does not pass.'
-              : '对剧情明确要求的未接触、停手、未进入、未打开等负向动作，必须将其作为可观察的验收条件。对近接触动作抽查接近、最近距离、撤回阶段，保持镜头可辨的空气间隙；仅手指无变形或解码通过不算合格。'}
-          </blockquote>
-          <p class="text-xs text-stone-muted leading-relaxed mt-3">
-            {isEn
-              ? 'Task T-16cb051ddf72492b · Verified 05:58:10. Skill update guides future checks; no separate statistical claim yet on first-pass rate lift.'
-              : 'Task T-16cb051ddf72492b · 检测记录 05:58:10。Skill 更新为后续验收依据，尚无独立统计证明一次通过率变化。'}
-          </p>
-        </details>
-      </section>
-    </div>
-    <p class="mt-5 text-xs text-stone-muted leading-relaxed">
-      {isEn
-        ? 'In the revised take, frames 48, 72, 95, and 119 preserve a visible gap and end with withdrawal. Both clips are 168 frames / 24 fps / 7s using identical previs and first frame, varying direction and seed. Stage candidate pending full human final sign-off.'
-        : '修正版 48、72、95、119 帧均可辨认间隙，末段撤手。两次选段均为 168 帧 / 24 fps / 7 秒；相同白模与首帧，第二次调整描述并改变随机种子。此为阶段候选，未完成整镜人工终审。'}
-    </p>
-    <details class="evidence mt-5">
-      <summary>{isEn ? 'View Checkpoint flow & technical spec' : '查看此段 Checkpoint 与技术规格'}</summary>
-      <div class="mt-4">
-        <p class="text-xs font-mono text-stone-muted mb-3">
-          {isEn ? 'ACTUAL CHECKPOINT FLOW · EXCERPT FROM SHOT PIPELINE' : '真实 CHECKPOINT 流 · 截取镜头生产的一段'}
-        </p>
-        <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
-          {cp.map((c, i) => (
-            <li class:list={['rounded-lg p-3 min-w-0', i === 3 ? 'border border-vermilion/70 bg-vermilion/10' : 'hairline-all bg-void/70']}>
-              <p class="text-[10px] font-mono text-vermilion">0{i + 1}</p>
-              <p class="text-sm text-alabaster font-medium mt-1">{c.label}</p>
-              <p class="text-[10px] break-all font-mono text-stone-muted mt-1">{c.id}</p>
-              <p class="text-xs text-stone-muted mt-2">{c.sub}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-3 text-xs leading-relaxed text-stone-muted">
-          {isEn
-            ? 'Focus: Motion Fidelity Checkpoint. Checked against upstream previs beats—motion drift loops back to generation, while camera or clipping issues route back to previs instead of masking in post.'
-            : '重点：运动可信度 Checkpoint。对照上游预演的起幅、转折、落幅。偏差退回生成，机位或穿插错误退回预演；不以修图掩盖。'}
-        </p>
-      </div>
-    </details>
-  </article>
-
-  <!-- 02 Head-Space Alignment (Human-AI Interface Innovation) -->
+  <!-- 01 Nano Studio Flagship Output: Digital Human 3D Head Production Pipeline -->
   <article id="head-loop" class="studio-card rounded-2xl p-5 sm:p-8 mb-9 sm:mb-12">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / NANO STUDIO · HEAD-SPACE ALIGNMENT (DIGITAL HUMAN)</p>
+      <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">01 / NANO STUDIO · DIGITAL HUMAN 3D HEAD PIPELINE</p>
       <span class="text-xs font-mono text-stone-muted">
-        {isEn ? '2026.12.24 · Human-AI Spatial Protocol' : '2026.12.24 · 人机协同空间校准界面'}
+        {isEn ? '2026.12.24 · Review Checkpoints & Final Fit' : '2026.12.24 · 审核点界面与拟合成果'}
       </span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
       {isEn
-        ? 'Stop Describing Faces with Vague Prompts—Talk by Numbered 3D Anchors'
-        : '告别玄学 Prompt 捏脸：用「带编号的 3D 语义锚点」直接和 AI 对话'}
+        ? 'From Vague Prompting to a Pixel-Locked 3-in-1 Review Viewport & UE-Ready Head Result'
+        : '告别玄学 Prompt 捏脸：像素锁定三合一审核视口 + UE 标准头模拟合成果'}
     </h2>
     <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
       {isEn
-        ? 'Inspired by multi-view calibration / facial mocap anchors, this interface turns 3D head calibration into a shared visual language between humans and Agents. Front and side reference plates sit in one 3D origin, projecting 136 numbered, anatomically labeled 3D anchors (e.g. #13 nose tip, #16/#17 alae, #26 lip peak, #127/#128 pupils). Instead of vague feedback like “the mouth feels off,” a human calls out an ID—moving one 3D point updates both views simultaneously and exposes 2D concept conflicts before mesh fitting even begins.'
-        : '借鉴多视角标定与动捕锚点思路，为 3D 数字人建模设计了一套「头模空间对齐」人机交互界面：正、侧参考图放入同一 3D 原点，投射出 136 个带固定编号与解剖语义的三维锚点（如 13 号鼻尖、16/17 号鼻翼、26 号唇尖、127/128 号瞳孔）。人不再用“嘴唇怪怪的、鼻子再挺点”和 AI 鸡同鸭讲，而是看图直接点名编号——动一个 3D 点，正侧红线同步联动，在进入网格拟合前就把 2D 原画的透视冲突暴露并定案。'}
+        ? 'Instead of debating “does the face look close enough?” through vague prompts, this pipeline introduces numbered spatial review checkpoints across front and side plates—locking 234 human-confirmed anchors before fitting. Concept art, review checkpoints, and the final UE-compatible 3D head share one exact review viewport so every contour can be verified visually and quantitatively.'
+        : '不再靠“感觉嘴唇怪怪的、鼻子再挺点”和 AI 反复抽卡：这条管线先用带编号的空间审核点让人与 Agent 对齐五官与轮廓（共锁定 234 个人工确认审核点），再在同一正交审核视口下直接对照验收最终的 UE 兼容 3D 头模——视觉贴合与像素误差一目了然。'}
     </p>
 
-    <!-- Hero Dual-View Showcase -->
-    <div class="grid sm:grid-cols-2 gap-3 sm:gap-4 mt-6">
-      <figure class="proof">
-        <p class="proof-label flex items-center justify-between gap-2">
-          <span>{isEn ? 'Front Orthographic · 136 Shared 3D Anchors' : '正面正交视图 · 136 个共享 3D 编号锚点'}</span>
-          <span class="text-[10px] font-mono text-vermilion">X / Z AXIS</span>
-        </p>
-        <a href={media('head-align-front.webp')} target="_blank" rel="noopener noreferrer" aria-label={isEn ? 'Zoom front 136-point head-space map' : '放大查看正面 136 点编号图'}>
-          <img
-            src={media('head-align-front.webp')}
-            width="1200"
-            height="1200"
-            loading="lazy"
-            decoding="async"
-            alt={isEn ? 'Front portrait overlaid with 136 numbered red 3D anatomical anchors across brows, eyelids, nose, lips, and jawline' : '虚拟人正面参考图叠加 136 个带编号的三维解剖红线锚点'}
-          />
-        </a>
-        <figcaption>
+    <!-- 3-Column Outcome Metrics -->
+    <dl class="metrics-bar mt-6 mb-6 grid grid-cols-1 sm:grid-cols-3 hairline-all rounded-xl overflow-hidden">
+      <div class="p-4 bg-void/55">
+        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Spatial Review Checkpoints' : '锁定空间审核点'}</dt>
+        <dd class="text-2xl sm:text-3xl font-mono font-medium text-alabaster mt-1.5 tabular-nums">
+          234 <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'locked anchors' : '人工定案锚点'}</span>
+        </dd>
+        <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
           {isEn
-            ? 'Every contour—brows, double-eyelid creases, upper/lower lids, pupils, alae, lips, and jaw—has stable IDs so humans and Agents reference the exact same millimeter.'
-            : '眉线、双眼皮、上下睑缘、瞳孔、鼻翼、唇缘与下颌线均有固定编号，人与 Agent 指向同一个三维坐标。'}
-        </figcaption>
-      </figure>
-
-      <figure class="proof">
-        <p class="proof-label flex items-center justify-between gap-2">
-          <span>{isEn ? 'Side Orthographic · Linked to the Same 3D Points' : '侧面正交视图 · 与正面共用同一套 3D 点'}</span>
-          <span class="text-[10px] font-mono text-vermilion">Y / Z AXIS</span>
+            ? 'Unified front, side, and back checkpoints with anatomical labels and explicit conflict flags.'
+            : '正、侧、背三视图统一审核基准，按解剖部位分层标注并前置暴露原画冲突。'}
         </p>
-        <a href={media('head-align-side.webp')} target="_blank" rel="noopener noreferrer" aria-label={isEn ? 'Zoom side 136-point head-space map' : '放大查看侧面 136 点编号图'}>
-          <img
-            src={media('head-align-side.webp')}
-            width="1200"
-            height="1200"
-            loading="lazy"
-            decoding="async"
-            alt={isEn ? 'Side profile portrait overlaid with the exact same numbered 3D anchor IDs synced with the front view' : '虚拟人侧面参考图叠加同一套编号的三维空间红线锚点'}
-          />
-        </a>
-        <figcaption>
+      </div>
+      <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
+        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Core Feature Alignment' : '核心五官 / 轮廓均差'}</dt>
+        <dd class="text-2xl sm:text-3xl font-mono font-medium text-emerald-400 mt-1.5 tabular-nums">
+          0.49–1.04 <span class="text-xs font-sans text-warm-serif font-normal">px</span>
+        </dd>
+        <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
           {isEn
-            ? 'Front locks X/Z while side locks Y/Z. Moving a single 3D anchor updates both orthographic curves live, immediately flagging any front-vs-side concept mismatch.'
-            : '正面校准左右与高度，侧面校准前后与高度；拖动任意编号点正侧两条红线同步更新，原画前后打架一眼现形。'}
-        </figcaption>
-      </figure>
-    </div>
+            ? 'Nose 5.65→0.49, lips 2.89→0.77, eyelids 4.48→0.79, forehead 28.44→1.04 (724px plate).'
+            : '鼻梁 5.65→0.49、唇缘 2.89→0.77、眼睑 4.48→0.79、额头 28.44→1.04（724px 原画基准）。'}
+        </p>
+      </div>
+      <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
+        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'UE Asset Spec Integrity' : 'UE 标准资产规格护栏'}</dt>
+        <dd class="text-2xl sm:text-3xl font-mono font-medium text-alabaster mt-1.5 tabular-nums">
+          100% <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'topology & UV preserved' : '原拓扑与 UV 兼容'}</span>
+        </dd>
+        <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
+          {isEn
+            ? 'Zero flipped faces and zero new self-intersections relative to the UE standard base head.'
+            : '完整保留 UE 标准底模拓扑、UV 与原点规范，相对原模零翻面、零新增自交。'}
+        </p>
+      </div>
+    </dl>
 
-    <!-- Real 3-Step Human-AI Callout Dialogue Timeline -->
-    <div class="timeline mt-7" aria-label={isEn ? 'Head-space alignment human-AI dialogue timeline' : '头模空间对齐人机点名对话时间线'}>
+    <!-- HERO: Playable 3-in-1 Interactive Review Viewport -->
+    <HeadReviewStage lang={lang} />
+
+    <!-- Real 4-Step Review-Point & Final-Result Timeline -->
+    <div class="timeline mt-8" aria-label={isEn ? 'Digital human review and acceptance timeline' : '数字人审核与验收时间线'}>
+      <!-- Step 01: Numbered Anchor Callout UI -->
       <section class="event inspect">
         <div class="event-icon"><AgentFace mood="inspect" size={48} /></div>
         <p class="event-time">
-          11:51 <span class="status inspect-status">{isEn ? '01 · Human calls out point IDs directly' : '01 · 人类看图直接“点名编号”'}</span>
+          11:51 <span class="status inspect-status">{isEn ? '01 · Numbered anchor callout review' : '01 · 编号点名审核，零歧义沟通'}</span>
         </p>
         <h3>
           {isEn
-            ? '“#26 lip peak sits too low in profile; #16 & #17 need more points to trace the nose wings.”'
-            : '「26 号唇尖在侧脸偏低了；16、17 号鼻翼线点少了，勾不完整。」'}
+            ? '“#26 lip peak sits too low in profile; #16 & #17 need more checkpoints around the nose wings.”'
+            : '「26 号唇尖在侧脸偏低了；16、17 号鼻翼点少了，轮廓勾不完整。」'}
         </h3>
         <p>
           {isEn
-            ? 'Zero guesswork. The Agent zoomed into #26, measured a ~2 px vertical offset in profile, and noticed raising #26 alone flattened the front Cupid’s bow—so it produced a side-by-side comparison pairing #26 with #22, while adding 8 points around each nose wing (#16/#17) without breaking existing IDs.'
-            : '无需反复写抽象描述。Agent 直接定位 26 号测出侧面偏低约 2 像素，并在试调中发现单抬 26 号会把正面唇弓拉平，于是主动输出「只调 26 号 vs 联动微调 22 号」两版对照；同时在 16、17 号两侧各补 8 个点把鼻翼弧线勾全，且所有旧编号保持不变。'}
+            ? 'Every contour carries stable numbered IDs shared across front and side views (e.g., #13 nose tip, #16/#17 alae, #26 lip peak, #127/#128 pupils). Moving one spatial checkpoint updates both views together—so when raising #26 alone flattened the front Cupid’s bow, the Agent immediately produced a side-by-side “#26 alone vs. #26 + #22” review option for human sign-off.'
+            : '正侧参考图共用一套带固定编号的解剖审核点（如 13 号鼻尖、16/17 号鼻翼、26 号唇尖、127/128 号瞳孔）。人类看图直接“点名编号”，正侧两视图同步联动——当发现单抬 26 号会拉平正面唇弓时，Agent 主动给出「只调 26 号 vs 联动微调 22 号」两版对照供人工拍板。'}
         </p>
         <div class="compare-inline">
+          <div class="grid sm:grid-cols-2 gap-3 mt-4">
+            <figure class="proof">
+              <p class="proof-label flex items-center justify-between gap-2">
+                <span>{isEn ? 'Front Callout Map · Shared Anchor IDs' : '正面编号审核图 · 共用三维编号'}</span>
+                <span class="text-[10px] font-mono text-vermilion">CALLOUT UI</span>
+              </p>
+              <a href={media('head-align-front.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('head-align-front.webp')}
+                  width="1200"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  alt={isEn ? 'Front virtual portrait overlaid with numbered red 3D anatomical checkpoints' : '虚拟人正面参考图叠加带编号的三维解剖红线审核点'}
+                />
+              </a>
+            </figure>
+            <figure class="proof">
+              <p class="proof-label flex items-center justify-between gap-2">
+                <span>{isEn ? 'Side Callout Map · Synced Live' : '侧面编号审核图 · 正侧同步联动'}</span>
+                <span class="text-[10px] font-mono text-vermilion">SYNCED</span>
+              </p>
+              <a href={media('head-align-side.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('head-align-side.webp')}
+                  width="1200"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  alt={isEn ? 'Side profile portrait overlaid with the exact same numbered 3D checkpoint IDs synced with the front view' : '虚拟人侧面参考图叠加同一套编号的三维空间红线审核点'}
+                />
+              </a>
+            </figure>
+          </div>
           <details class="evidence mt-3">
             <summary>
               {isEn
-                ? 'Inspect real #26 alone vs. #26 + #22 front-side balance comparison'
-                : '展开查看真实对照：只抬 26 号 vs 联动微调 22 号恢复唇弓'}
+                ? 'Inspect real #26 alone vs. #26 + #22 front-side lip review comparison'
+                : '展开查看真实审核对照：只抬 26 号 vs 联动微调 22 号恢复唇弓'}
             </summary>
             <div class="grid sm:grid-cols-2 gap-3 mt-4">
               <figure class="proof">
@@ -343,7 +192,7 @@ const comparison = isEn
                     width="960"
                     height="651"
                     loading="lazy"
-                    alt={isEn ? 'Close-up of lips after raising point 26 alone, flattening the left Cupid bow' : '仅上移 26 号点后的唇部特写，可见正面左侧唇弓变平'}
+                    alt={isEn ? 'Close-up of lips after raising checkpoint 26 alone, flattening the left Cupid bow' : '仅上移 26 号点后的唇部特写，可见正面左侧唇弓变平'}
                   />
                 </a>
                 <figcaption>{isEn ? 'Profile lip peak aligns, but single-point edit distorts the front lip curve.' : '侧面唇尖对准了，但单点拉高影响了正面唇弓弧度。'}</figcaption>
@@ -356,7 +205,7 @@ const comparison = isEn
                     width="960"
                     height="651"
                     loading="lazy"
-                    alt={isEn ? 'Close-up of lips after co-tuning point 26 and point 22, restoring the Cupid bow' : '联动微调 26 号与 22 号后的唇部特写，恢复正面唇弓'}
+                    alt={isEn ? 'Close-up of lips after co-tuning checkpoint 26 and checkpoint 22, restoring the Cupid bow' : '联动微调 26 号与 22 号后的唇部特写，恢复正面唇弓'}
                   />
                 </a>
                 <figcaption>{isEn ? 'Restores the Cupid’s bow while keeping #23 and lip corners anchored.' : '恢复正面唇弓弧度，同时 23 号与双嘴角纹丝不动。'}</figcaption>
@@ -366,54 +215,55 @@ const comparison = isEn
         </div>
       </section>
 
+      <!-- Step 02: Layered Anatomical Checkpoints & Conflict Surfacing -->
       <section class="event retry">
         <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
         <p class="event-time">
-          11:57 <span class="status retry-status">{isEn ? '02 · Agent granted point-adding authority & semantic tags' : '02 · 赋予补点权与解剖语义表'}</span>
+          11:57 → 13:13 <span class="status retry-status">{isEn ? '02 · Layered semantic checkpoints locked (234 pts)' : '02 · 分层语义审核点补全并定案（234 点）'}</span>
         </p>
         <h3>
           {isEn
-            ? '“Upper eyelid and crease are missing—you have authority to add points and store each anchor’s semantics.”'
-            : '「上眼睑和双眼皮还没打点——你有权自己补点，并记下每个点的部位语义。」'}
+            ? '“Separate brows, eyelid creases, lid rims, pupils, jaw & ears—surface 2D concept conflicts before modeling.”'
+            : '「把眉形、双眼皮、上下睑缘、瞳孔、下颌与耳廓拆层标清——拟合前先抓出正侧原画冲突。」'}
         </h3>
         <p>
           {isEn
-            ? 'The Agent expanded the rig to 136 stable IDs—splitting upper lid opening, double-eyelid crease, lower lid, and pupil centers (#127/#128) with anatomical tags (region, left/right, source, fit eligibility) so gaze calibration never drags skin geometry.'
-            : 'Agent 沿用原有编号扩展至 136 个语义锚点，把上睑开合缘、双眼皮褶线、下睑缘与瞳孔中心（127/128 号）明确拆层并写入语义表（部位、左右、来源、是否参与形变），确保视线校准绝不误扯皮肤网格。'}
+            ? 'Expanding from initial facial anchors to 234 locked checkpoints gave every anatomical layer clear review rules: pupils (#127/#128) validate gaze without pulling skin, hair-occluded areas are marked as estimated rather than fake truth, and cross-view conflicts (such as a 22.5 px front-vs-side mismatch on #30) are resolved upfront before generating the 3D head.'
+            : '审图基准完善至 234 个锁定审核点，并对不同部位设立清晰边界：瞳孔中心（127/128 号）仅校眼位与视线、不参与皮肤形变；头发遮挡区显式标为推定而非强约束；正侧原画打架处（如 30 号点相差 22.5 px）在进入建模前即提前暴露并定案。'}
         </p>
         <div class="compare-inline">
           <div class="grid sm:grid-cols-[0.82fr_1fr] gap-3 sm:gap-4 mt-4 items-center">
             <figure class="proof">
-              <p class="proof-label">{isEn ? 'Close-Up · Eyelid, Crease & Pupil #128' : '眼部特写 · 眉线 / 双眼皮 / 上下睑 / 128 瞳孔'}</p>
+              <p class="proof-label">{isEn ? 'Eye Review Close-Up · Brow, Crease, Lids & Pupil #128' : '眼部审核特写 · 眉线 / 双眼皮 / 上下睑 / 128 瞳孔'}</p>
               <a href={media('head-align-eye.webp')} target="_blank" rel="noopener noreferrer">
                 <img
                   src={media('head-align-eye.webp')}
                   width="873"
                   height="896"
                   loading="lazy"
-                  alt={isEn ? 'Macro view of numbered anchors around eyebrow, double eyelid crease, upper and lower lids, and pupil 128' : '眼部高倍特写：清晰区分眉线 44-47、双眼皮 104-110、上睑 40-42/93-96、下睑 31-39 与瞳孔中心 128'}
+                  alt={isEn ? 'Macro view of numbered checkpoints around eyebrow, double eyelid crease, upper and lower lids, and pupil 128' : '眼部高倍特写：清晰区分眉线、双眼皮、上下睑缘与瞳孔中心 128'}
                 />
               </a>
             </figure>
             <div class="rounded-xl hairline-all bg-void/55 p-4 space-y-2.5 text-xs sm:text-sm text-stone-muted leading-relaxed">
               <p class="text-alabaster font-medium">
-                {isEn ? 'Why this beats prompt-only iteration:' : '为什么这套交互一眼就能看出效率差：'}
+                {isEn ? 'Why locking review checkpoints first makes the result reliable:' : '为什么先锁审核点，最终成品才能稳准收敛：'}
               </p>
               <ul class="list-disc pl-4 space-y-1.5">
                 <li>
                   {isEn
-                    ? 'Zero spatial ambiguity: “move #13 nose tip 2 px left in front view” maps directly to 3D coordinates.'
-                    : '零空间歧义：「13 号鼻尖正面左移 2 像素」直接映射到三维坐标，人机共用同一套语言。'}
+                    ? 'Zero spatial ambiguity: “shift #13 nose tip 2 px left in front view” gives an exact, verifiable target.'
+                    : '零语言歧义：「13 号鼻尖正面左移 2 像素」直接对应确定空间目标，人机零误解。'}
                 </li>
                 <li>
                   {isEn
-                    ? 'Verified live 3D coupling: moving #13 in side view (+2 px up, −3 px left) shifted the front projection +1.85 px up; two undos restored both curves cleanly.'
-                    : '实测真三维联动：在 Blender 拖动 13 号鼻尖，侧面左移 3 px、上移 2 px 时，正面投影同步上移约 1.85 px，两次撤销精准归位。'}
+                    ? 'Front-vs-side conflicts are surfaced visually during review rather than hidden by warping the 3D mesh.'
+                    : '原画正侧视角冲突在审图阶段直接显形，避免为了迁就一面而把 3D 脸型拉歪。'}
                 </li>
                 <li>
                   {isEn
-                    ? 'Human & Agent share one native Blender file—either side can drag pins or issue commands seamlessly.'
-                    : '人与 Agent 共享同一份原生 Blender 工程，人手拖点与 AI 调点无缝接力。'}
+                    ? 'Once humans approve the 234 spatial checkpoints, downstream acceptance becomes an objective pixel check.'
+                    : '人工拍板锁定 234 个空间审核点后，后续每轮迭代都有客观统一的验收标尺。'}
                 </li>
               </ul>
             </div>
@@ -421,34 +271,143 @@ const comparison = isEn
         </div>
       </section>
 
+      <!-- Step 03: Multi-View Visual Sign-Off & Clean 3D Result -->
       <section class="event learn">
         <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
         <p class="event-time">
-          12:03 <span class="status learn-status">{isEn ? '03 · Surface 2D conflicts & lock the ruler' : '03 · 前置暴露原画冲突，锁定拟合标尺'}</span>
+          13:30 <span class="status learn-status">{isEn ? '03 · 3-view sign-off & clean 3D head output' : '03 · 三视图同位核验与最终纯净 3D 成品'}</span>
         </p>
         <h3>
           {isEn
-            ? '“Catch front-vs-side concept contradictions first; once the 136 anchors lock, fitting becomes deterministic.”'
-            : '「先把正侧原画打架的地方抓出来；136 个锚点一旦锁定，后续拟合就有客观标尺。」'}
+            ? '“Check front, side, back, and 45° side-by-side—both with review guides and as clean clay.”'
+            : '「正面、左侧、背面与 45° 斜侧全角度验收——既能对照审核点，也能检视纯净灰模质感。」'}
         </h3>
         <p>
           {isEn
-            ? 'Cross-view projection automatically flagged a 22.5 px front-vs-side conflict on #30 (lower lip vs. corner) and logged it for review rather than warping the face to appease one view. Once humans sign off on the 136-point spatial cage, downstream non-destructive fitting has an objective, measurable target.'
-            : '正侧反投影自动抓出 30 号点在正面贴下唇缘、侧面旧标靠近嘴角（相差约 22.5 像素）等冲突并写入待复核清单，避免为了迁就一边把脸拉歪。人工确认锁定这套 136 点空间标尺后，后续无损网格拟合才真正做到有据可依。'}
+            ? 'Every view is inspected under the exact same framing as the approved concept plates, alongside clean guide-free renders and direct comparisons against the generic UE base head. Fourteen cheek contour guides are also surfaced for optional next-round refinement.'
+            : '最终成品按原画同机位输出正、侧、背三视图核验版与去辅助线的纯净灰模版，并与 UE 标准底模并列对照；同时标出苹果肌等局部待复核弧线，方便后续按需精修。'}
         </p>
+        <div class="compare-inline">
+          <div class="grid sm:grid-cols-[1.35fr_0.85fr] gap-3 mt-4">
+            <figure class="proof">
+              <p class="proof-label">{isEn ? '3-View Review Board · Front, Side & Back Alignment' : '三视图审验总板 · 正面 / 左侧 / 背面同位对照'}</p>
+              <a href={media('head-fit-all-views.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('head-fit-all-views.webp')}
+                  width="1600"
+                  height="1065"
+                  loading="lazy"
+                  decoding="async"
+                  alt={isEn ? 'Three-view orthographic comparison of front, side, and back concept plates above the fitted 3D clay head with shared red checkpoints' : '正面、左侧、背面三视图对照：上排原画叠加审核点，下排拟合灰模叠加同一套审核点'}
+                />
+              </a>
+            </figure>
+            <figure class="proof">
+              <p class="proof-label">{isEn ? 'Clean 45° Final Clay · Guides Hidden' : '纯净 45° 灰模成果 · 隐藏审核线'}</p>
+              <a href={media('head-fit-r1-45.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('head-fit-r1-45.webp')}
+                  width="1000"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                  alt={isEn ? 'Clean 45-degree clay render of the fitted UE-compatible digital human head without guide lines' : '去掉审核辅助线后的最终拟合头模 45° 纯净灰模渲染'}
+                />
+              </a>
+            </figure>
+          </div>
+          <figure class="proof mt-3">
+            <p class="proof-label flex items-center justify-between gap-2">
+              <span>{isEn ? 'Full Before / After · UE Standard Base (Top) vs. Fitted Result (Bottom)' : '全局对比：UE 标准底模（上排）vs 拟合成果（下排）'}</span>
+              <span class="text-[10px] font-mono text-emerald-400">FRONT · 45° · SIDE</span>
+            </p>
+            <a href={media('head-fit-ue-vs-r1.webp')} target="_blank" rel="noopener noreferrer">
+              <img
+                src={media('head-fit-ue-vs-r1.webp')}
+                width="1600"
+                height="1065"
+                loading="lazy"
+                decoding="async"
+                alt={isEn ? 'Top row shows generic UE standard base head across front, 45 degrees, and side; bottom row shows fitted digital human head across the same three angles' : '上排为 UE 标准头模正面、45°、侧面；下排为拟合后的数字人头模同角度对照'}
+              />
+            </a>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Step 04: Quantitative Acceptance Table -->
+      <section class="event learn">
+        <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
+        <p class="event-time">
+          13:33 <span class="status learn-status">{isEn ? '04 · Quantitative acceptance & asset safety gate' : '04 · 量化验收读数与资产兼容护栏'}</span>
+        </p>
+        <h3>
+          {isEn
+            ? '“Every facial region reports exact pixel convergence—and transparent next-round review notes.”'
+            : '「每个五官与轮廓区域都给出实测像素收敛数据，并透明标出下一轮精修重点。」'}
+        </h3>
+        <p>
+          {isEn
+            ? 'Measured on the 724 × 724 original concept plate scale: core eyelids, lips, nose, forehead, chin, and crown converged from 2.46–51.21 px down to 0.49–1.04 px while preserving 100% UE base topology and UV compatibility.'
+            : '以 724 × 724 原画基准独立回测：核心眼睑、唇缘、鼻梁、额头、下巴与颅顶均差由 2.46–51.21 px 收敛至 0.49–1.04 px，同时完整兼容 UE 标准拓扑与 UV 规范。'}
+        </p>
+
+        <div class="compare-inline">
+          <div class="mt-4 overflow-x-auto rounded-xl hairline-all bg-void/55">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="hairline-b text-stone-muted font-mono">
+                  <th class="py-2.5 px-3 font-medium">{isEn ? 'Anatomical Region' : '验收区域'}</th>
+                  <th class="py-2.5 px-3 font-medium text-right">{isEn ? 'UE Base Error' : 'UE 底模均差'}</th>
+                  <th class="py-2.5 px-3 font-medium text-right">{isEn ? 'Fitted Result' : '拟合成果均差'}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-alabaster/10">
+                {acceptanceRows.map((row) => (
+                  <tr>
+                    <td class="py-2 px-3 text-alabaster font-medium">{row.region}</td>
+                    <td class="py-2 px-3 text-right font-mono text-stone-muted tabular-nums">{row.baseErr}</td>
+                    <td class="py-2 px-3 text-right font-mono text-emerald-400 font-medium tabular-nums">{row.fittedErr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <details class="evidence mt-3">
+            <summary>{isEn ? 'Inspect acceptance guardrails & next-round review focus' : '查看资产安全护栏与下一轮复核重点'}</summary>
+            <ul class="list-disc pl-5 mt-3 text-xs sm:text-sm text-stone-muted leading-relaxed space-y-1.5">
+              <li>
+                {isEn
+                  ? 'Asset spec integrity: preserves 100% of the UE standard head topology, face ordering, UV layout, and world origin—ready for downstream engine integration without breaking pipeline compatibility.'
+                  : '资产规格完整保留：不破坏 UE 标准头模的拓扑、面序、UV 与世界原点，可直接无缝衔接后续引擎管线。'}
+              </li>
+              <li>
+                {isEn
+                  ? 'Mesh health checks passed: 0 flipped faces and 0 newly introduced self-intersections relative to the UE standard template.'
+                  : '网格健康检查通过：相对 UE 标准底模零翻面、零新增自交，曲面形变比例处于安全区间。'}
+              </li>
+              <li>
+                {isEn
+                  ? 'Transparent next-round focus: cheek volume guides, jaw-to-ear transition, alae fine shape, and earlobe contour are explicitly logged for human review before moving to rigging, expressions, and texture baking.'
+                  : '透明记录待复核区：苹果肌前凸、下颌至耳下过渡、鼻翼微调与耳垂细节已自动列入人工复核清单；确认定稿后再推进绑定、动态表情与贴图烘焙。'}
+              </li>
+            </ul>
+          </details>
+        </div>
       </section>
     </div>
 
     <p class="mt-5 text-xs text-stone-muted leading-relaxed">
       {isEn
-        ? 'Note on scope: the underlying geometry uses standard multi-view orthographic projection / calibration principles (similar to mocap marker triangulation); the design contribution is turning it into a numbered, semantic human-AI collaboration interface for 3D character production. All reference portraits shown are synthetic virtual characters. Final mesh fitting, rigging, and animation checks remain downstream steps.'
-        : '边界说明：底层几何沿用多视角正交投影与标定原理（与动捕标记点三角化同源）；本案的创新点在于将其转化为带编号与解剖语义的人机协同交互界面。图中人物均为 AI 生成虚拟形象；当前展示的是空间校准阶段成果，基于确认版目标线的最终拟合、绑定与动态表情仍为后续验收环节。'}
+        ? 'Note on scope: all reference portraits shown are synthetic virtual characters. The results above represent the static neutral head geometry checkpoint pending final human shape sign-off; facial rigging, dynamic expressions, and texture baking proceed in subsequent pipeline stages.'
+        : '边界说明：图中人物均为 AI 生成虚拟形象。当前展示的是静态中立头模的几何审核与首轮拟合成果（待人工确认局部精修），面部绑定、动态表情与材质烘焙按管线规划在后续检查点推进验收。'}
     </p>
   </article>
 
-  <!-- 03 CausalStage Game Loop -->
+  <!-- 02 CausalStage Game Loop -->
   <article id="game-loop" class="studio-card rounded-2xl p-5 sm:p-8">
-    <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">03 / CAUSALSTAGE · AI REALITY-SHOW UGC FRAMEWORK (UE 5.9)</p>
+    <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · AI REALITY-SHOW UGC FRAMEWORK (UE 5.9)</p>
     <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
       {isEn ? 'From Playable Greybox to a Reactive Mint Arena' : '从可玩的灰盒到实时反馈的铸金库'}
     </h2>
@@ -606,12 +565,12 @@ const comparison = isEn
 
   <p class="mt-8 text-xs text-stone-muted leading-relaxed">
     {isEn
-      ? 'Timestamps come from real tasks, files, and run reports on 2026-12-23 and 2026-12-24. Agent icons and first-person lines summarize steps for readability rather than verbatim raw logs. Capability grows through reusable Skills, interfaces, and validation rules—not model retraining.'
+      ? 'Timestamps come from real tasks, files, and run reports on 2026-12-23 and 2026-12-24. Agent icons and first-person lines summarize steps for readability rather than verbatim raw logs. Capability grows through reusable interfaces, Skills, and validation rules—not model retraining.'
       : '时间取自 2026-12-23 与 2026-12-24 的实际任务、文件与运行报告。Agent 表情与第一人称短句是为了帮助阅读的示意，不是逐字原始日志。这里的能力积累来自可复用的交互界面、Skill 和验证规则，并非重新训练模型。'}
   </p>
 
   <details class="evidence mt-4">
-    <summary>{isEn ? 'Expand additional run records, raw video samples & engineering stats' : '展开其他阶段成果、原始影片示例与工程统计'}</summary>
+    <summary>{isEn ? 'Expand additional run records & CausalStage engineering proofs' : '展开更多阶段成果与 CausalStage 实机工程记录'}</summary>
     <PracticeArchive lang={lang} />
   </details>
 
@@ -622,7 +581,6 @@ const comparison = isEn
 </section>
 
 <style>
-  #film-loop,
   #head-loop,
   #game-loop {
     scroll-margin-top: 7rem;
@@ -749,7 +707,6 @@ const comparison = isEn
     line-height: 1.5;
   }
   @media (min-width: 768px) {
-    #film-loop,
     #head-loop,
     #game-loop {
       scroll-margin-top: 4.5rem;
