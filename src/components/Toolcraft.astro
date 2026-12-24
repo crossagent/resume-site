@@ -1,32 +1,58 @@
 ---
 import { ArrowDown, ArrowRight, Blocks, Database, FileSpreadsheet, Scissors } from '@lucide/astro';
-import { studioPedigree, toolTrims } from '../data/portfolio';
+import { getPortfolio, type Locale } from '../data/portfolio';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const { studioPedigree, toolTrims } = getPortfolio(lang);
 ---
 
 <section id="toolcraft" class="defer-section max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-22 hairline-t">
   <div class="reveal mb-8 sm:mb-10">
     <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">03 / TECHNICAL DESIGN × TOOLCHAIN</div>
     <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster leading-tight">
-      技术策划的职能，是造出支持「从需求到交付」的稳定迭代工具
+      {isEn
+        ? 'A Technical Designer builds stable, iterative tools from Requirement to Delivery'
+        : '技术策划的职能，是造出支持「从需求到交付」的稳定迭代工具'}
     </h2>
     <p class="mt-2.5 text-sm sm:text-base text-stone-muted max-w-2xl leading-relaxed">
-      通用工具之所以难解项目问题，往往在于<span class="text-alabaster">灵活度过高</span>。技术策划保留原有通用工具的数据存储格式，重新定义操作方法与 Pipeline，让 AI 从需求切入，支撑稳定的局部迭代与交付。
+      {isEn ? (
+        <>
+          General-purpose tools struggle in live production because they carry{' '}
+          <span class="text-alabaster">excessive degrees of freedom</span>. Technical Designers keep the native data
+          storage intact, narrow edit boundaries, and redefine pipelines so AI can enter from requirements and support
+          safe local iteration.
+        </>
+      ) : (
+        <>
+          通用工具之所以难解项目问题，往往在于<span class="text-alabaster">灵活度过高</span>。技术策划保留原有通用工具的数据存储格式，重新定义操作方法与 Pipeline，让 AI 从需求切入，支撑稳定的局部迭代与交付。
+        </>
+      )}
     </p>
   </div>
 
   <div class="reveal workflow-panel rounded-2xl bg-surface hairline-all p-5 sm:p-7 space-y-4">
     <!-- Desktop Column Header -->
     <div class="hidden md:grid md:grid-cols-12 items-center pb-3 hairline-b text-[11px] font-mono text-stone-muted">
-      <div class="md:col-span-4">GENERAL TOOLS · 灵活度过高（保留原存储格式）</div>
-      <div class="md:col-span-2 text-center">✂ 收敛自由度 · 重构管线</div>
-      <div class="md:col-span-6">PROJECT TOOLCHAIN · 支持从需求到交付的稳定局部迭代</div>
+      <div class="md:col-span-4">
+        {isEn ? 'GENERAL TOOLS · Overly flexible (native storage kept)' : 'GENERAL TOOLS · 灵活度过高（保留原存储格式）'}
+      </div>
+      <div class="md:col-span-2 text-center">
+        {isEn ? '✂ Narrow Scope' : '✂ 收敛自由度 · 重构管线'}
+      </div>
+      <div class="md:col-span-6">
+        {isEn ? 'PROJECT TOOLCHAIN · Stable local iteration from requirement to delivery' : 'PROJECT TOOLCHAIN · 支持从需求到交付的稳定局部迭代'}
+      </div>
     </div>
 
     <!-- 3 Transformation Rows -->
     <div class="space-y-3.5 sm:space-y-3">
       {toolTrims.map((item) => (
         <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-2.5 md:gap-3">
-          <!-- Left: Heavy Tool -->
           <div class="md:col-span-4 rounded-xl bg-void/65 border border-white/8 px-4 py-3.5 flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-stone-muted shrink-0">
               {item.id === 'excel' && <FileSpreadsheet class="w-4 h-4" />}
@@ -39,7 +65,6 @@ import { studioPedigree, toolTrims } from '../data/portfolio';
             </div>
           </div>
 
-          <!-- Center: Scissor Trim Action -->
           <div class="md:col-span-2 flex items-center justify-center gap-1.5 py-0.5">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-vermilion/10 border border-vermilion/25 text-[11px] font-mono text-vermilion whitespace-nowrap">
               <Scissors class="w-3 h-3 shrink-0" />
@@ -49,7 +74,6 @@ import { studioPedigree, toolTrims } from '../data/portfolio';
             </span>
           </div>
 
-          <!-- Right: Tailored Narrow Tool -->
           <div class="md:col-span-6 rounded-xl bg-void/90 border border-white/18 px-4 py-3.5">
             <div class="text-sm sm:text-[15px] font-medium text-alabaster">{item.tailoredTool}</div>
             <p class="text-xs text-zinc-300 mt-1 leading-relaxed">{item.tailoredValue}</p>
@@ -62,7 +86,11 @@ import { studioPedigree, toolTrims } from '../data/portfolio';
     <div class="pt-4 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs font-mono">
       <div class="inline-flex items-center gap-2 text-stone-muted">
         <span class="w-1.5 h-1.5 rounded-full bg-vermilion shrink-0"></span>
-        <span>资深技术策划（TD）一线商业项目实战背书</span>
+        <span>
+          {isEn
+            ? 'Commercial Technical Design track record across flagship studios'
+            : '资深技术策划（TD）一线商业项目实战背书'}
+        </span>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-alabaster">
         {studioPedigree.map((company) => (

@@ -25,16 +25,15 @@ const heroBgMedia = {
 };
 ---
 
-<Layout heroPreload={heroBgMedia}>
-  <Navbar />
-  <Hero bgMedia={heroBgMedia} />
+<Layout lang="zh" heroPreload={heroBgMedia}>
+  <Navbar active="home" lang="zh" />
+  <Hero bgMedia={heroBgMedia} lang="zh" />
 
   <main class="relative z-10 bg-void">
-    <SelectedWorks />
-    <Philosophy />
-    <Toolcraft />
-    <ResearchLinks />
-    <Contact />
+    <SelectedWorks lang="zh" />
+    <Philosophy lang="zh" />
+    <Toolcraft lang="zh" />
+    <ResearchLinks lang="zh" />
+    <Contact lang="zh" />
   </main>
-
 </Layout>

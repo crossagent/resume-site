@@ -4,10 +4,15 @@ import Navbar from '../../components/Navbar.astro';
 import Practice from '../../components/Practice.astro';
 import Contact from '../../components/Contact.astro';
 ---
-<Layout title="实践成果 · 影视与因果舞台 | 周笑宇" description="按真实时间线展示 Agent 的制作、检查、修正与经验沉淀，以影视镜头与 CausalStage 游戏实机前后对照证明改进。">
-  <Navbar active="practice" />
+
+<Layout
+  lang="zh"
+  title="实践成果 · Nano Studio、头模空间对齐与 CausalStage | 周笑宇"
+  description="沿真实时间线呈现 Nano Studio 影视镜头自检修正、数字人「头模空间对齐」136 编号锚点人机协同界面，以及 CausalStage（AI 真人秀的 UGC 框架）在 UE 5 中的 5 轮实机迭代。"
+>
+  <Navbar active="practice" lang="zh" />
   <main class="relative z-10 bg-void">
-    <Practice />
-    <Contact />
+    <Practice lang="zh" />
+    <Contact lang="zh" />
   </main>
 </Layout>

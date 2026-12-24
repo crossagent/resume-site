@@ -1,44 +1,146 @@
 ---
 import { ArrowUpRight, GitBranch, Workflow, Layers3 } from '@lucide/astro';
+import { localizePath, type Locale } from '../data/portfolio';
 
-const stages = [
-  { number: '01', label: 'EDITABLE SOURCE', title: '可编辑母版', sub: '锁定原生工程与 Base，以同一资产的可编辑状态为生产主体。' },
-  { number: '02', label: 'CHECKPOINT', title: '检查点', sub: '描述资产必须达到的阶段状态、输入依赖和目标，成为 Agent 的工作合同。' },
-  { number: '03', label: 'SKILL', title: '阶段技能', sub: '把领域知识、工具用法、失败经验和最佳实践绑定到当前检查点。' },
-  { number: '04', label: 'VALIDATION', title: '独立验收', sub: '用实机、量化测试和可追溯证据检查目标；失败则返回修正。' },
-  { number: '05', label: 'DELIVERABLE', title: '正式交付', sub: '按导出规则选择通过必验检查点的资产，保留 Git 版本，独立发布。' },
-];
-const principles = [
-  { icon: Workflow, title: '检查点驱动，而不是顺序填表', text: 'Pipeline 描述如何推进资产状态，Checkpoint 给出可核验目标。同一个母版可以在多个阶段逐步演进，也可以按不同交付要求导出成果。' },
-  { icon: Layers3, title: 'Skill 和 Validation 形成自我迭代', text: 'Skill 规定完成当前目标的方法；Validation 独立检验结果。发现错误就反馈到当前阶段，并将真正有用的生产经验沉淀回流程，而非盲目追加提示词。' },
-  { icon: GitBranch, title: '保留原生工程，交付可追溯', text: 'Agent 使用真实 Blender、UE 或生成工具完成工作，产出仍可继续编辑。预览、候选、验收与发布分开，关键终审由人负责，每个成果都能追溯到版本。' },
-];
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const practiceHref = localizePath(base, lang, '/practice/');
+
+const stages = isEn
+  ? [
+      {
+        number: '01',
+        label: 'EDITABLE SOURCE',
+        title: 'Editable Source',
+        sub: 'Keep native project files as the source of truth—Agents iterate on real editable assets, not disposable exports.',
+      },
+      {
+        number: '02',
+        label: 'CHECKPOINT',
+        title: 'Checkpoint',
+        sub: 'Define required milestone states, dependencies, and edit boundaries as an explicit contract for each stage.',
+      },
+      {
+        number: '03',
+        label: 'SKILL',
+        title: 'Stage Skill',
+        sub: 'Capture domain craft, tool usage, failure lessons, and best practices directly inside the checkpoint.',
+      },
+      {
+        number: '04',
+        label: 'VALIDATION',
+        title: 'Independent Check',
+        sub: 'Verify targets with native engine previews, measurements, and traceable evidence; failures loop back to fix.',
+      },
+      {
+        number: '05',
+        label: 'DELIVERABLE',
+        title: 'Deliverable',
+        sub: 'Export only assets passing required checkpoints under Git versioning, with clear human final sign-off.',
+      },
+    ]
+  : [
+      { number: '01', label: 'EDITABLE SOURCE', title: '可编辑母版', sub: '锁定原生工程与 Base，以同一资产的可编辑状态为生产主体。' },
+      { number: '02', label: 'CHECKPOINT', title: '检查点', sub: '描述资产必须达到的阶段状态、输入依赖和目标，成为 Agent 的工作合同。' },
+      { number: '03', label: 'SKILL', title: '阶段技能', sub: '把领域知识、工具用法、失败经验和最佳实践绑定到当前检查点。' },
+      { number: '04', label: 'VALIDATION', title: '独立验收', sub: '用实机、量化测试和可追溯证据检查目标；失败则返回修正。' },
+      { number: '05', label: 'DELIVERABLE', title: '正式交付', sub: '按导出规则选择通过必验检查点的资产，保留 Git 版本，独立发布。' },
+    ];
+
+const principles = isEn
+  ? [
+      {
+        icon: Workflow,
+        title: 'Checkpoint-driven, not one-shot prompting',
+        text: 'Pipelines advance real asset states across verifiable milestones. One native master can evolve step by step and export cleanly for multiple delivery targets.',
+      },
+      {
+        icon: Layers3,
+        title: 'Skills + Validation create a self-improving loop',
+        text: 'Skills encode how to hit the milestone; Validation checks the real output independently. Errors route back locally and proven lessons fold back into the workflow.',
+      },
+      {
+        icon: GitBranch,
+        title: 'Native projects preserved, execution decoupled',
+        text: 'Orchestrate Blender, UE, editing suites, cloud generators, or external Agents on real native files—swapping models or tools never compromises your quality bar.',
+      },
+    ]
+  : [
+      {
+        icon: Workflow,
+        title: '检查点驱动，而不是反复抽卡',
+        text: 'Pipeline 描述如何推进资产状态，Checkpoint 给出可核验目标。同一个母版可以在多个阶段逐步演进，也可以按不同交付要求导出成果。',
+      },
+      {
+        icon: Layers3,
+        title: 'Skill 和 Validation 形成自我迭代',
+        text: 'Skill 规定完成当前目标的方法；Validation 独立检验结果。发现错误就反馈到当前阶段，并将真正有用的生产经验沉淀回流程，而非盲目追加提示词。',
+      },
+      {
+        icon: GitBranch,
+        title: '保留原生工程，解耦质量与工具',
+        text: '统一调度 Blender、UE、剪辑软件、云端生成服务或外部 Agent 在原生工程上协作，预览、候选、验收与发布分开，换模型或工具不影响交付标准。',
+      },
+    ];
 ---
 
 <section id="nano-studio" aria-labelledby="nano-heading" class="nano-section max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-10 sm:pb-14">
   <div class="mb-7 sm:mb-10">
     <div class="flex flex-wrap items-center gap-3 mb-4 text-[11px] font-mono tracking-[0.16em] uppercase">
-      <span class="text-vermilion">02 / NANO STUDIO · DESIGN PHILOSOPHY</span>
-      <span class="hairline-all text-stone-muted rounded-full px-2.5 py-1 tracking-normal">独立研发 · 开发中</span>
+      <span class="text-vermilion">02 / NANO STUDIO · GENERAL AGENT WORKFLOW FRAMEWORK</span>
+      <span class="hairline-all text-stone-muted rounded-full px-2.5 py-1 tracking-normal">
+        {isEn ? 'Independent R&D · Active Iteration' : '独立研发 · 迭代中'}
+      </span>
     </div>
-    <div class="grid lg:grid-cols-[1fr_0.8fr] gap-5 lg:gap-12 items-end">
+    <div class="grid lg:grid-cols-[1fr_0.85fr] gap-5 lg:gap-12 items-end">
       <div>
         <p class="text-warm-serif font-serif italic text-2xl sm:text-3xl">Nano Studio</p>
-        <h1 id="nano-heading" class="text-3xl sm:text-5xl tracking-tight text-alabaster font-medium leading-[1.2] mt-2">如何让 Agent<br class="hidden sm:block"/>真正参与生产工作？</h1>
+        <h1 id="nano-heading" class="text-3xl sm:text-5xl tracking-tight text-alabaster font-medium leading-[1.2] mt-2">
+          {isEn ? (
+            <>How do we operate Agents<br class="hidden sm:block" /> inside real production?</>
+          ) : (
+            <>如何让 Agent<br class="hidden sm:block" />真正参与生产工作？</>
+          )}
+        </h1>
       </div>
       <div>
-        <p class="text-sm sm:text-base leading-relaxed text-stone-muted">不再停留在生成一段代码或一张图。Nano Studio 将实际工作中的方法、经验和质量标准沉淀为可执行流程。在原生 Editable Source 上，以 Checkpoint 明确目标、以 Skill 指导行动、以 Validation 独立验收，让 Agent 能持续完成真实任务并交付可编辑工程与成果。</p>
-        <a href="https://github.com/crossagent/nano-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 min-h-[44px] text-sm text-alabaster hover:text-vermilion">查看 Nano Studio 开源代码 <ArrowUpRight class="w-4 h-4 text-vermilion"/></a>
+        <p class="text-sm sm:text-base leading-relaxed text-stone-muted">
+          {isEn
+            ? 'Nano Studio is a general workflow framework for operating Agents across film, digital human, and game asset production. Instead of one-off prompt gacha, it keeps native editable projects intact, codifies team methods and quality gates into explicit checkpoints, and lets Agents execute, verify, revise, and accumulate reusable craft under human final sign-off.'
+            : 'Nano Studio 是面向真实生产的通用 Agent 工作流框架，解决 AI 生成「只会反复抽卡、无法进入工程管线」的痛点。它在原生 Editable Source 上以 Checkpoint 明确目标与边界、以 Skill 沉淀制作方法、以 Validation 独立验收，跨影视、数字人与游戏资产调度专业工具和外部 Agent，交付可继续编辑、可追溯的正式成果。'}
+        </p>
+        <a
+          href="https://github.com/crossagent/nano-studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 mt-4 min-h-[44px] text-sm text-alabaster hover:text-vermilion"
+        >
+          {isEn ? 'View Nano Studio Open-Source Repo' : '查看 Nano Studio 开源代码'}
+          <ArrowUpRight class="w-4 h-4 text-vermilion" />
+        </a>
       </div>
     </div>
   </div>
 
   <div class="studio-card rounded-2xl p-5 sm:p-7 mb-9 sm:mb-14">
     <div class="flex flex-wrap gap-x-4 gap-y-1 items-center justify-between mb-5">
-      <h3 class="text-lg text-alabaster font-medium">以检查点明确目标，以技能沉淀方法，以验收保证质量。</h3>
+      <h2 class="text-lg text-alabaster font-medium">
+        {isEn
+          ? 'Define goals with Checkpoints, capture craft in Skills, guarantee quality with Validation.'
+          : '以检查点明确目标，以技能沉淀方法，以验收保证质量。'}
+      </h2>
       <span class="text-[11px] font-mono text-stone-muted">EDITABLE SOURCE / CHECKPOINT / SKILL / VALIDATION / DELIVERABLE</span>
     </div>
-    <p class="text-sm text-stone-muted mb-4 leading-relaxed">每次真实制作都积累可复用的专业经验。人定义阶段目标与质量边界，Agent 依靠阶段 Skill 执行、根据 Validation 的证据反复修正，不需要每一步都有人指挥。</p>
+    <p class="text-sm text-stone-muted mb-4 leading-relaxed">
+      {isEn
+        ? 'Every production run compounds reusable craft. Humans define milestone goals and quality boundaries; Agents execute via stage Skills and self-correct from Validation evidence without step-by-step micromanagement.'
+        : '每次真实制作都积累可复用的专业经验。人定义阶段目标与质量边界，Agent 依靠阶段 Skill 执行、根据 Validation 的证据反复修正，不需要每一步都有人指挥。'}
+    </p>
     <ol class="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-5 gap-2.5">
       {stages.map((stage) => (
         <li class="relative rounded-xl hairline-all bg-void/55 p-3 sm:p-4">
@@ -51,17 +153,53 @@ const principles = [
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5 pt-5 hairline-t">
       {principles.map((p) => {
         const Icon = p.icon;
-        return <div><h4 class="flex items-center gap-2 text-sm text-alabaster font-medium"><Icon class="size-4 text-vermilion shrink-0" />{p.title}</h4><p class="mt-2 text-xs sm:text-[13px] text-stone-muted leading-relaxed">{p.text}</p></div>;
+        return (
+          <div>
+            <h3 class="flex items-center gap-2 text-sm text-alabaster font-medium">
+              <Icon class="size-4 text-vermilion shrink-0" />
+              {p.title}
+            </h3>
+            <p class="mt-2 text-xs sm:text-[13px] text-stone-muted leading-relaxed">{p.text}</p>
+          </div>
+        );
       })}
     </div>
-    <p class="mt-5 pt-4 hairline-t text-sm text-alabaster font-medium">质量标准不随工具而变，执行效率随技术持续进化。<span class="block mt-1 text-xs text-stone-muted font-normal">Task 对质量负责，Service 对效率负责；执行方式可替换，但任务验收不妥协。</span></p>
+    <p class="mt-5 pt-4 hairline-t text-sm text-alabaster font-medium">
+      {isEn
+        ? 'Quality standards stay steady while execution tools keep evolving.'
+        : '质量标准不随工具而变，执行效率随技术持续进化。'}
+      <span class="block mt-1 text-xs text-stone-muted font-normal">
+        {isEn
+          ? 'Tasks own quality; Services own execution efficiency. Swap models or engines freely without compromising acceptance gates.'
+          : 'Task 对质量负责，Service 对效率负责；执行方式可替换，但任务验收不妥协。'}
+      </span>
+    </p>
   </div>
 
   <div class="studio-card rounded-2xl p-5 sm:p-7 flex flex-wrap gap-4 items-center justify-between">
-    <div><p class="text-[11px] font-mono text-vermilion mb-1">NEXT / PRACTICE</p><h3 class="text-xl text-alabaster font-medium">这套方法真正产出了什么？</h3><p class="text-sm text-stone-muted mt-2">看影视与游戏两种真实生产实践中的审核、修正与经验沉淀。</p></div>
-    <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/practice/'} class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-3 font-medium text-sm">查看实践成果 <ArrowUpRight class="size-4"/></a>
+    <div>
+      <p class="text-[11px] font-mono text-vermilion mb-1">NEXT / PRACTICE</p>
+      <h2 class="text-xl text-alabaster font-medium">
+        {isEn ? 'What has this actually produced?' : '这套方法与 CausalStage 真正产出了什么？'}
+      </h2>
+      <p class="text-sm text-stone-muted mt-2">
+        {isEn
+          ? 'Inspect real timelines across film shot self-correction, numbered 3D Head-Space Alignment UI for digital humans, and the CausalStage AI reality-show UGC prototype.'
+          : '看影视镜头自检修正、数字人「头模空间对齐」编号锚点交互界面，以及 CausalStage（AI 真人秀 UGC 框架）的 5 轮实机迭代。'}
+      </p>
+    </div>
+    <a
+      href={practiceHref}
+      class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-3 font-medium text-sm hover:bg-white transition-colors"
+    >
+      {isEn ? 'Explore Practice' : '查看实践成果'}
+      <ArrowUpRight class="size-4" />
+    </a>
   </div>
 </section>
+
 <style>
-  .nano-section { scroll-margin-top: 7rem; }
+  .nano-section {
+    scroll-margin-top: 7rem;
+  }
 </style>

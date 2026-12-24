@@ -4,10 +4,15 @@ import Navbar from '../../components/Navbar.astro';
 import NanoStudio from '../../components/NanoStudio.astro';
 import Contact from '../../components/Contact.astro';
 ---
-<Layout title="Nano Studio · 设计理念 | 周笑宇" description="如何让 Agent 真正参与生产工作：可编辑母版、检查点、阶段技能、独立验收与正式交付。">
-  <Navbar active="nano" />
+
+<Layout
+  lang="zh"
+  title="Nano Studio · 操作 Agent 的通用工作流框架 | 周笑宇"
+  description="如何让 Agent 真正参与生产工作：可编辑母版、检查点、阶段技能、独立验收与正式交付，解耦质量标准与执行工具。"
+>
+  <Navbar active="nano" lang="zh" />
   <main class="relative z-10 bg-void">
-    <NanoStudio />
-    <Contact />
+    <NanoStudio lang="zh" />
+    <Contact lang="zh" />
   </main>
 </Layout>

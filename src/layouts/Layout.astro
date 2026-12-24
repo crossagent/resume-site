@@ -1,7 +1,7 @@
 ---
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/global.css';
-import { siteMeta } from '../data/portfolio';
+import { getPortfolio, type Locale } from '../data/portfolio';
 
 interface HeroPreload {
   src: string;
@@ -10,28 +10,47 @@ interface HeroPreload {
 }
 
 interface Props {
+  lang?: Locale;
   title?: string;
   description?: string;
   heroPreload?: HeroPreload;
 }
 
-const {
-  title = siteMeta.title,
-  description = siteMeta.description,
-  heroPreload,
-} = Astro.props;
+const { lang = 'zh', heroPreload } = Astro.props;
+const { siteMeta } = getPortfolio(lang);
+const title = Astro.props.title ?? siteMeta.title;
+const description = Astro.props.description ?? siteMeta.description;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Cloudflare is the canonical public site; the GitHub Pages copy is a fallback.
-const path = base && Astro.url.pathname === base ? '/'
-  : base && Astro.url.pathname.startsWith(base + '/')
-    ? Astro.url.pathname.slice(base.length)
-    : Astro.url.pathname;
-const canonicalUrl = new URL(path, 'https://xstudiolab.top/').toString();
+const rawPath =
+  base && Astro.url.pathname === base
+    ? '/'
+    : base && Astro.url.pathname.startsWith(base + '/')
+      ? Astro.url.pathname.slice(base.length)
+      : Astro.url.pathname;
+
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const zhPath = normalizedPath.startsWith('/en/')
+  ? normalizedPath.slice(3) || '/'
+  : normalizedPath === '/en'
+    ? '/'
+    : normalizedPath;
+const enPath = zhPath === '/' ? '/en/' : `/en${zhPath}`;
+
+const canonicalUrl = new URL(normalizedPath, 'https://xstudiolab.top/').toString();
+const zhAlternateUrl = new URL(zhPath, 'https://xstudiolab.top/').toString();
+const enAlternateUrl = new URL(enPath, 'https://xstudiolab.top/').toString();
+
+const isEn = lang === 'en';
+const expandLabel = isEn ? 'Show architecture breakdown' : '展开架构拆解';
+const collapseLabel = isEn ? 'Hide breakdown' : '收起拆解';
+const copiedPrefix = isEn ? 'Copied email: ' : '已复制邮箱：';
+const emailFallbackPrefix = isEn ? 'Email: ' : '邮箱地址：';
 ---
 
 <!doctype html>
-<html lang="zh-CN" class="dark">
+<html lang={isEn ? 'en' : 'zh-CN'} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -39,7 +58,10 @@ const canonicalUrl = new URL(path, 'https://xstudiolab.top/').toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href={base + "/favicon.svg"} />
+    <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhAlternateUrl} />
+    <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
     {heroPreload && (
       <link
         rel="preload"
@@ -56,9 +78,16 @@ const canonicalUrl = new URL(path, 'https://xstudiolab.top/').toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale" content={isEn ? 'en_US' : 'zh_CN'} />
+    <meta property="og:locale:alternate" content={isEn ? 'zh_CN' : 'en_US'} />
   </head>
-  <body class="font-sans selection:bg-vermilion/30 selection:text-alabaster">
+  <body
+    class="font-sans selection:bg-vermilion/30 selection:text-alabaster"
+    data-expand-label={expandLabel}
+    data-collapse-label={collapseLabel}
+    data-copied-prefix={copiedPrefix}
+    data-email-fallback-prefix={emailFallbackPrefix}
+  >
     <div class="film-grain" aria-hidden="true"></div>
 
     <!-- Print-Only Header -->
@@ -69,166 +98,173 @@ const canonicalUrl = new URL(path, 'https://xstudiolab.top/').toString();
     </div>
 
     <slot />
-  <script>
-    (function () {
-      'use strict';
+    <script>
+      (function () {
+        'use strict';
 
-      // ===== 1. Scroll-Throttled Reading Progress Hairline =====
-      const scrollProgressBar = document.getElementById('scroll-progress');
-      let scrollRafPending = false;
+        const body = document.body;
+        const expandLabel = body.getAttribute('data-expand-label') || 'Expand';
+        const collapseLabel = body.getAttribute('data-collapse-label') || 'Collapse';
+        const copiedPrefix = body.getAttribute('data-copied-prefix') || 'Copied: ';
+        const emailFallbackPrefix = body.getAttribute('data-email-fallback-prefix') || 'Email: ';
 
-      function updateProgress() {
-        scrollRafPending = false;
-        if (!scrollProgressBar) return;
-        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
-        scrollProgressBar.style.width = pct.toFixed(1) + '%';
-      }
+        // ===== 1. Scroll-Throttled Reading Progress Hairline =====
+        const scrollProgressBar = document.getElementById('scroll-progress');
+        let scrollRafPending = false;
 
-      function onScrollOrResize() {
-        if (scrollRafPending) return;
-        scrollRafPending = true;
-        window.requestAnimationFrame(updateProgress);
-      }
-
-      window.addEventListener('scroll', onScrollOrResize, { passive: true });
-      window.addEventListener('resize', onScrollOrResize, { passive: true });
-      updateProgress();
-
-      // ===== 3. Case Study Expand/Collapse =====
-      document.querySelectorAll<HTMLButtonElement>('.btn-case-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const cid = btn.getAttribute('data-case');
-          if (!cid) return;
-          const detail = document.getElementById('detail-' + cid);
-          if (!detail) return;
-          const isHidden = detail.classList.toggle('hidden');
-          const expanded = !isHidden;
-          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-          const labelSpan = btn.querySelector('.case-toggle-label');
-          const plusIcon = btn.querySelector('.case-icon-plus');
-          const minusIcon = btn.querySelector('.case-icon-minus');
-          if (labelSpan) labelSpan.textContent = expanded ? '收起拆解' : '展开架构拆解';
-          if (plusIcon) plusIcon.classList.toggle('hidden', expanded);
-          if (minusIcon) minusIcon.classList.toggle('hidden', !expanded);
-        });
-      });
-
-      // ===== 4. Scroll Reveal =====
-      const revealEls = document.querySelectorAll('.reveal');
-      const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08 }
-        );
-        revealEls.forEach(function (el) {
-          io.observe(el);
-        });
-      } else {
-        revealEls.forEach(function (el) {
-          el.classList.add('visible');
-        });
-      }
-
-      // ===== 6. Toast, Copy Email & Print =====
-      const toastEl = document.getElementById('toast');
-      let toastTimer: number | null = null;
-
-      function showToast(msg: string) {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.remove('opacity-0', 'translate-y-3');
-        toastEl.classList.add('opacity-100', 'translate-y-0');
-        if (toastTimer) window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(function () {
-          toastEl.classList.add('opacity-0', 'translate-y-3');
-          toastEl.classList.remove('opacity-100', 'translate-y-0');
-        }, 2500);
-      }
-
-      function fallbackCopy(text: string) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('已复制邮箱：' + text);
-        } catch {
-          showToast('邮箱地址：' + text);
+        function updateProgress() {
+          scrollRafPending = false;
+          if (!scrollProgressBar) return;
+          const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+          scrollProgressBar.style.width = pct.toFixed(1) + '%';
         }
-        document.body.removeChild(ta);
-      }
 
-      const btnCopyEmail = document.getElementById('btn-copy-email');
-      if (btnCopyEmail) {
-        btnCopyEmail.addEventListener('click', function () {
-          const email = btnCopyEmail.getAttribute('data-email') || '150273112@qq.com';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard
-              .writeText(email)
-              .then(function () {
-                showToast('已复制邮箱：' + email);
-              })
-              .catch(function () {
-                fallbackCopy(email);
-              });
-          } else {
-            fallbackCopy(email);
-          }
-        });
-      }
+        function onScrollOrResize() {
+          if (scrollRafPending) return;
+          scrollRafPending = true;
+          window.requestAnimationFrame(updateProgress);
+        }
 
-      const printDetails: HTMLDetailsElement[] = [];
-      window.addEventListener('beforeprint', () => {
-        document.querySelectorAll<HTMLDetailsElement>('details.case-evidence:not([open])').forEach((details) => {
-          details.open = true;
-          printDetails.push(details);
-        });
-      });
-      window.addEventListener('afterprint', () => {
-        printDetails.splice(0).forEach((details) => { details.open = false; });
-      });
-      const btnPrintResume = document.getElementById('btn-print-resume');
-      if (btnPrintResume) {
-        btnPrintResume.addEventListener('click', function () {
-          window.print();
-        });
-      }
+        window.addEventListener('scroll', onScrollOrResize, { passive: true });
+        window.addEventListener('resize', onScrollOrResize, { passive: true });
+        updateProgress();
 
-      // ===== 7. Web-PPT Workflow Spotlight Switcher =====
-      const pptButtons = document.querySelectorAll<HTMLButtonElement>('[data-ppt-mode]');
-      const pptHumanLane = document.querySelector<HTMLElement>('[data-ppt-lane="human"]');
-      const pptAiLane = document.querySelector<HTMLElement>('[data-ppt-lane="ai"]');
-
-      if (pptButtons.length && pptHumanLane && pptAiLane) {
-        pptButtons.forEach(function (btn) {
+        // ===== 3. Case Study Expand/Collapse =====
+        document.querySelectorAll<HTMLButtonElement>('.btn-case-toggle').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            const mode = btn.getAttribute('data-ppt-mode') || 'both';
-            pptHumanLane.classList.toggle('opacity-30', mode === 'ai');
-            pptAiLane.classList.toggle('opacity-30', mode === 'human');
-
-            pptButtons.forEach(function (tab) {
-              const active = tab === btn;
-              tab.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
+            const cid = btn.getAttribute('data-case');
+            if (!cid) return;
+            const detail = document.getElementById('detail-' + cid);
+            if (!detail) return;
+            const isHidden = detail.classList.toggle('hidden');
+            const expanded = !isHidden;
+            btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            const labelSpan = btn.querySelector('.case-toggle-label');
+            const plusIcon = btn.querySelector('.case-icon-plus');
+            const minusIcon = btn.querySelector('.case-icon-minus');
+            if (labelSpan) labelSpan.textContent = expanded ? collapseLabel : expandLabel;
+            if (plusIcon) plusIcon.classList.toggle('hidden', expanded);
+            if (minusIcon) minusIcon.classList.toggle('hidden', !expanded);
           });
         });
-      }
-    })();
-  </script>
 
+        // ===== 4. Scroll Reveal =====
+        const revealEls = document.querySelectorAll('.reveal');
+        const prefersReducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08 }
+          );
+          revealEls.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          revealEls.forEach(function (el) {
+            el.classList.add('visible');
+          });
+        }
+
+        // ===== 6. Toast, Copy Email & Print =====
+        const toastEl = document.getElementById('toast');
+        let toastTimer: number | null = null;
+
+        function showToast(msg: string) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.remove('opacity-0', 'translate-y-3');
+          toastEl.classList.add('opacity-100', 'translate-y-0');
+          if (toastTimer) window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(function () {
+            toastEl.classList.add('opacity-0', 'translate-y-3');
+            toastEl.classList.remove('opacity-100', 'translate-y-0');
+          }, 2500);
+        }
+
+        function fallbackCopy(text: string) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(copiedPrefix + text);
+          } catch {
+            showToast(emailFallbackPrefix + text);
+          }
+          document.body.removeChild(ta);
+        }
+
+        const btnCopyEmail = document.getElementById('btn-copy-email');
+        if (btnCopyEmail) {
+          btnCopyEmail.addEventListener('click', function () {
+            const email = btnCopyEmail.getAttribute('data-email') || '150273112@qq.com';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard
+                .writeText(email)
+                .then(function () {
+                  showToast(copiedPrefix + email);
+                })
+                .catch(function () {
+                  fallbackCopy(email);
+                });
+            } else {
+              fallbackCopy(email);
+            }
+          });
+        }
+
+        const printDetails: HTMLDetailsElement[] = [];
+        window.addEventListener('beforeprint', () => {
+          document.querySelectorAll<HTMLDetailsElement>('details.case-evidence:not([open])').forEach((details) => {
+            details.open = true;
+            printDetails.push(details);
+          });
+        });
+        window.addEventListener('afterprint', () => {
+          printDetails.splice(0).forEach((details) => {
+            details.open = false;
+          });
+        });
+        const btnPrintResume = document.getElementById('btn-print-resume');
+        if (btnPrintResume) {
+          btnPrintResume.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        // ===== 7. Web-PPT Workflow Spotlight Switcher =====
+        const pptButtons = document.querySelectorAll<HTMLButtonElement>('[data-ppt-mode]');
+        const pptHumanLane = document.querySelector<HTMLElement>('[data-ppt-lane="human"]');
+        const pptAiLane = document.querySelector<HTMLElement>('[data-ppt-lane="ai"]');
+
+        if (pptButtons.length && pptHumanLane && pptAiLane) {
+          pptButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const mode = btn.getAttribute('data-ppt-mode') || 'both';
+              pptHumanLane.classList.toggle('opacity-30', mode === 'ai');
+              pptAiLane.classList.toggle('opacity-30', mode === 'human');
+
+              pptButtons.forEach(function (tab) {
+                const active = tab === btn;
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+            });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

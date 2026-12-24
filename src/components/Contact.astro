@@ -1,14 +1,25 @@
 ---
 import { Copy, Printer } from '@lucide/astro';
-import { collaborateTags, siteMeta } from '../data/portfolio';
+import { getPortfolio, type Locale } from '../data/portfolio';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const { collaborateTags, siteMeta } = getPortfolio(lang);
 ---
 
-<section id="contact" class="defer-section max-w-6xl mx-auto px-5 sm:px-10 pt-14 pb-20 sm:pt-16 sm:pb-24 hairline-t">
-  <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-end">
+<section
+  id="contact"
+  class="defer-section max-w-6xl mx-auto px-5 sm:px-10 pt-16 sm:pt-24 pb-[calc(3rem+env(safe-area-inset-bottom))] hairline-t"
+>
+  <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
     <div class="lg:col-span-7">
       <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-4">CONTACT</div>
       <h2 class="text-2xl sm:text-5xl font-medium tracking-tight text-alabaster leading-tight">
-        欢迎面试交流与机会沟通。<br />
+        {isEn ? 'Open to interviews & technical conversations.' : '欢迎面试交流与机会沟通。'}<br />
         <span class="editorial-serif-accent font-normal text-3xl sm:text-5xl">Let’s build it properly.</span>
       </h2>
       <div class="mt-6 flex flex-wrap gap-2 text-xs text-stone-muted">
@@ -23,9 +34,11 @@ import { collaborateTags, siteMeta } from '../data/portfolio';
         id="btn-copy-email"
         type="button"
         data-email={siteMeta.email}
-        class="group min-h-[44px] py-1 text-left lg:text-right max-w-full"
+        class="group min-h-[44px] py-1 text-left lg:text-right max-w-full cursor-pointer"
       >
-        <div class="text-[11px] font-mono tracking-widest uppercase text-stone-muted mb-1">点击一键复制邮箱</div>
+        <div class="text-[11px] font-mono tracking-widest uppercase text-stone-muted mb-1">
+          {isEn ? 'Click to copy email' : '点击一键复制邮箱'}
+        </div>
         <div class="text-xl sm:text-3xl font-mono text-alabaster group-hover:text-vermilion transition-colors inline-flex items-center gap-2.5 break-all sm:break-normal">
           <span>{siteMeta.email}</span>
           <Copy class="w-5 h-5 text-stone-muted group-hover:text-vermilion transition-colors shrink-0" />
@@ -36,10 +49,10 @@ import { collaborateTags, siteMeta } from '../data/portfolio';
         <button
           id="btn-print-resume"
           type="button"
-          class="no-print min-h-[44px] px-4 py-2 rounded-full text-xs font-mono hairline-all text-stone-muted hover:text-alabaster hover:border-white/30 transition-colors inline-flex items-center gap-1.5"
+          class="no-print min-h-[44px] px-4 py-2 rounded-full text-xs font-mono hairline-all text-stone-muted hover:text-alabaster hover:border-white/30 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
           <Printer class="w-3.5 h-3.5" />
-          <span>打印 / 存为 PDF</span>
+          <span>{isEn ? 'Print / Save PDF' : '打印 / 存为 PDF'}</span>
         </button>
         <span class="text-xs font-mono text-stone-muted">{siteMeta.location}</span>
       </div>
@@ -48,7 +61,11 @@ import { collaborateTags, siteMeta } from '../data/portfolio';
 
   <footer class="mt-14 sm:mt-16 pt-6 hairline-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-stone-muted text-center sm:text-left">
     <span>© 2026 {siteMeta.name} · {siteMeta.englishName}</span>
-    <span>ASTRO + TAILWIND CSS V4 · 公开版已隐藏个人手机号</span>
+    <span>
+      {isEn
+        ? 'ASTRO + TAILWIND CSS V4 · Phone number omitted on public site'
+        : 'ASTRO + TAILWIND CSS V4 · 公开版已隐藏个人手机号'}
+    </span>
   </footer>
 </section>
 
@@ -59,5 +76,5 @@ import { collaborateTags, siteMeta } from '../data/portfolio';
   aria-live="polite"
   class="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-full bg-alabaster text-void text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap"
 >
-  已复制到剪贴板
+  {isEn ? 'Copied to clipboard' : '已复制到剪贴板'}
 </div>

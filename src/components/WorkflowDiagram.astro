@@ -1,5 +1,114 @@
 ---
-// Pure Web-PPT graphical slide comparing traditional human-only vs 3-stage Human-AI end-to-end workflows
+import type { Locale } from '../data/portfolio';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+
+const t = isEn
+  ? {
+      legendHuman: 'Human',
+      legendAgent: 'AI Agent',
+      legendTool: 'Deterministic Tool',
+      switcherAria: 'Workflow comparison mode',
+      tabBoth: 'Compare Both',
+      tabHuman: '① Human-Only',
+      tabAi: '② Human-AI',
+      aAria:
+        'Traditional human-only workflow: after assigning a task, humans handle breakdown, full manual edits, and visual self-checks end-to-end before standard deliverables.',
+      aTitle: 'A · Traditional Human-Only Flow',
+      aBadge: 'Serial · Tightly Coupled',
+      aBadgeMob: 'Serial · Coupled',
+      aStart: 'Assign Task',
+      aS1Badge: '01 · Human',
+      aS1Title: 'Manual Breakdown',
+      aS1Sub: 'Cross-table lookup & sync',
+      aS2Badge: '02 · Human',
+      aS2Title: 'Full Manual Edits',
+      aS2Sub: 'Row-by-row edits · error-prone',
+      aS3Badge: '03 · Human',
+      aS3Title: 'Manual Full Review',
+      aS3Sub: 'Visual diffing · hard to catch all',
+      aEndTitle: 'Standard Deliverables',
+      aEndSub: 'Models · Prefabs · Configs',
+      aFooter: 'Everything falls on humans · lookup, editing, and checks tightly coupled',
+      aMobSpan: ['All', 'On', 'Human'],
+      bAria:
+        'Human-AI collaborative workflow: human sets goal, AI Agent decomposes and dispatches tools, deterministic tools perform incremental edits, human reviews diffs with local refinement loop.',
+      bTitle: 'B · Human-AI Collaborative Flow',
+      bBadge: '3 Stages · Clear Boundaries',
+      bBadgeMob: '3 Stages · Decoupled',
+      bStartTitle: 'Assign Task',
+      bStartSub: 'Human · Goal',
+      bStartMob: 'Assign Task · Set Goal',
+      bS1Badge: 'AI Agent',
+      bS1Title: 'Plan & Dispatch',
+      bS1Sub: 'Read sources · steps · MCP',
+      bS2Badge: 'Determ. Tool',
+      bS2Title: 'Incremental Edits',
+      bS2Sub: 'Scoped diff · rules · rollback',
+      bS3Badge: 'Human Review',
+      bS3Title: 'Review & Approve',
+      bS3Sub: 'Minimal diff · confidence check',
+      bEndTitle: 'Standard Deliverables',
+      bEndSub: 'Models · Prefabs · Configs',
+      bLoop: '↺ Scoped local tuning · no gacha retries',
+      bLoopMobTop: 'Local',
+      bLoopMobBot: 'Tune',
+    }
+  : {
+      legendHuman: '人类',
+      legendAgent: 'AI Agent',
+      legendTool: '确定性工具',
+      switcherAria: '流程对比视图切换',
+      tabBoth: '对比总览',
+      tabHuman: '① 纯人流程',
+      tabAi: '② 人机协作',
+      aAria:
+        '传统纯人端到端流程：布置任务后由人工承担拆解翻查、全量手工修改、肉眼整表自查，直到产出标准交付物（模型、Prefab 资产、配表等）',
+      aTitle: 'A · 传统纯人流程',
+      aBadge: '全链路串行 · 强耦合',
+      aBadgeMob: '串行 · 强耦合',
+      aStart: '布置任务',
+      aS1Badge: '01 · 人类',
+      aS1Title: '人工拆解 & 翻查',
+      aS1Sub: '跨表检索 · 口头对齐',
+      aS2Badge: '02 · 人类',
+      aS2Title: '全量手工修改',
+      aS2Sub: '逐行改表 · 易错改',
+      aS3Badge: '03 · 人类',
+      aS3Title: '肉眼整表自查',
+      aS3Sub: '全量核对 · 难兜底',
+      aEndTitle: '标准交付物',
+      aEndSub: '模型 · Prefab 资产 · 配表等',
+      aFooter: '全部压在人身上 · 查表、改表、自查强耦合',
+      aMobSpan: ['人', '全', '包'],
+      bAria:
+        '人机协作端到端流程：人类布置任务后，由 AI Agent 任务拆解与工具调度、确定性工具局部稳定渐进修改、人类审核拍板并支持局部微调回环，稳定产出标准交付物（模型、Prefab 资产、配表等）',
+      bTitle: 'B · 人机协作流程',
+      bBadge: '三大核心环节 · 边界解耦',
+      bBadgeMob: '三段 · 边界解耦',
+      bStartTitle: '布置任务',
+      bStartSub: '人 · 定目标',
+      bStartMob: '布置任务 · 人定目标',
+      bS1Badge: 'AI Agent',
+      bS1Title: '任务拆解 & 工具调度',
+      bS1Sub: '读源数据 · 拆步骤 · 调 MCP',
+      bS2Badge: '确定性工具',
+      bS2Title: '局部稳定渐进修改',
+      bS2Sub: '只改增量 · 规则校验 · 可回滚',
+      bS3Badge: '人类审核',
+      bS3Title: '人类审核 & 拍板',
+      bS3Sub: '只看最小 Diff · 置信度确认',
+      bEndTitle: '标准交付物',
+      bEndSub: '模型 · Prefab 资产 · 配表等',
+      bLoop: '↺ 局部渐进微调 · 不靠抽卡重来',
+      bLoopMobTop: '局部',
+      bLoopMobBot: '微调',
+    };
 ---
 
 <div class="reveal workflow-panel rounded-2xl bg-surface hairline-all p-4 sm:p-7 space-y-4 sm:space-y-5">
@@ -8,22 +117,22 @@
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-stone-muted">
       <span class="inline-flex items-center gap-1.5 text-warm-serif">
         <span class="w-2 h-2 rounded-full bg-warm-serif"></span>
-        <span>人类</span>
+        <span>{t.legendHuman}</span>
       </span>
       <span class="inline-flex items-center gap-1.5 text-vermilion">
         <span class="w-2 h-2 rounded-full bg-vermilion"></span>
-        <span>AI Agent</span>
+        <span>{t.legendAgent}</span>
       </span>
       <span class="inline-flex items-center gap-1.5 text-alabaster">
         <span class="w-2 h-2 rounded-full bg-alabaster"></span>
-        <span>确定性工具</span>
+        <span>{t.legendTool}</span>
       </span>
     </div>
 
     <div
       data-ppt-controls
       role="tablist"
-      aria-label="流程对比视图切换"
+      aria-label={t.switcherAria}
       class="no-print inline-flex items-center gap-1 p-1 rounded-full bg-void/80 hairline-all self-start sm:self-auto"
     >
       <button
@@ -31,27 +140,27 @@
         role="tab"
         aria-selected="true"
         data-ppt-mode="both"
-        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster"
+        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster cursor-pointer"
       >
-        对比总览
+        {t.tabBoth}
       </button>
       <button
         type="button"
         role="tab"
         aria-selected="false"
         data-ppt-mode="human"
-        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster"
+        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster cursor-pointer"
       >
-        ① 纯人流程
+        {t.tabHuman}
       </button>
       <button
         type="button"
         role="tab"
         aria-selected="false"
         data-ppt-mode="ai"
-        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster"
+        class="min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono transition-colors aria-[selected=true]:bg-alabaster aria-[selected=true]:text-void aria-[selected=true]:font-medium aria-[selected=false]:text-stone-muted aria-[selected=false]:hover:text-alabaster cursor-pointer"
       >
-        ② 人机协作
+        {t.tabAi}
       </button>
     </div>
   </div>
@@ -59,12 +168,7 @@
   <!-- Lane A: Traditional Human-Only Flow -->
   <div data-ppt-lane="human" class="transition-opacity duration-300">
     <!-- Desktop Horizontal Vector SVG -->
-    <svg
-      viewBox="0 0 1040 192"
-      class="hidden md:block w-full h-auto"
-      role="img"
-      aria-label="传统纯人端到端流程：布置任务后由人工承担拆解翻查、全量手工修改、肉眼整表自查，直到产出标准交付物（模型、Prefab 资产、配表等）"
-    >
+    <svg viewBox="0 0 1040 192" class="hidden md:block w-full h-auto" role="img" aria-label={t.aAria}>
       <defs>
         <marker id="desk-a-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 1 1 L 9 5 L 1 9 z" fill="#71717A" />
@@ -72,62 +176,45 @@
       </defs>
 
       <rect x="4" y="4" width="1032" height="184" rx="14" fill="#0D0D10" stroke="rgba(244,244,240,0.08)" />
+      <text x="24" y="31" fill="#D4D4D8" font-size="13" font-weight="500">{t.aTitle}</text>
+      <rect x="832" y="14" width="186" height="24" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(244,244,240,0.12)" />
+      <text x="925" y="30" text-anchor="middle" fill="#9A9A94" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aBadge}</text>
 
-      <!-- Header -->
-      <text x="24" y="31" fill="#D4D4D8" font-size="13" font-weight="500">A · 传统纯人流程</text>
-      <rect x="852" y="14" width="166" height="24" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(244,244,240,0.12)" />
-      <text x="935" y="30" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">全链路串行 · 强耦合</text>
-
-      <!-- Start Pill -->
       <rect x="22" y="73" width="94" height="44" rx="22" fill="#141418" stroke="rgba(244,244,240,0.18)" />
-      <text x="69" y="99" text-anchor="middle" fill="#E4E4E7" font-size="12.5" font-weight="500">布置任务</text>
-
+      <text x="69" y="99" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="500">{t.aStart}</text>
       <line x1="118" y1="95" x2="144" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
 
-      <!-- Stage 01 -->
       <rect x="150" y="54" width="206" height="82" rx="12" fill="#131317" stroke="rgba(244,244,240,0.10)" />
-      <rect x="164" y="64" width="60" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
-      <text x="194" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01 · 人类</text>
-      <text x="164" y="102" fill="#E4E4E7" font-size="14" font-weight="500">人工拆解 &amp; 翻查</text>
-      <text x="164" y="122" fill="#9A9A94" font-size="11.5">跨表检索 · 口头对齐</text>
-
+      <rect x="164" y="64" width="72" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
+      <text x="200" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aS1Badge}</text>
+      <text x="164" y="102" fill="#E4E4E7" font-size="13.5" font-weight="500">{t.aS1Title}</text>
+      <text x="164" y="122" fill="#9A9A94" font-size="11">{t.aS1Sub}</text>
       <line x1="358" y1="95" x2="390" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
 
-      <!-- Stage 02 -->
       <rect x="396" y="54" width="206" height="82" rx="12" fill="#131317" stroke="rgba(244,244,240,0.10)" />
-      <rect x="410" y="64" width="60" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
-      <text x="440" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">02 · 人类</text>
-      <text x="410" y="102" fill="#E4E4E7" font-size="14" font-weight="500">全量手工修改</text>
-      <text x="410" y="122" fill="#9A9A94" font-size="11.5">逐行改表 · 易错改</text>
-
+      <rect x="410" y="64" width="72" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
+      <text x="446" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aS2Badge}</text>
+      <text x="410" y="102" fill="#E4E4E7" font-size="13.5" font-weight="500">{t.aS2Title}</text>
+      <text x="410" y="122" fill="#9A9A94" font-size="11">{t.aS2Sub}</text>
       <line x1="604" y1="95" x2="636" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
 
-      <!-- Stage 03 -->
       <rect x="642" y="54" width="206" height="82" rx="12" fill="#131317" stroke="rgba(244,244,240,0.10)" />
-      <rect x="656" y="64" width="60" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
-      <text x="686" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">03 · 人类</text>
-      <text x="656" y="102" fill="#E4E4E7" font-size="14" font-weight="500">肉眼整表自查</text>
-      <text x="656" y="122" fill="#9A9A94" font-size="11.5">全量核对 · 难兜底</text>
-
+      <rect x="656" y="64" width="72" height="18" rx="9" fill="rgba(255,255,255,0.05)" />
+      <text x="692" y="76.5" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aS3Badge}</text>
+      <text x="656" y="102" fill="#E4E4E7" font-size="13.5" font-weight="500">{t.aS3Title}</text>
+      <text x="656" y="122" fill="#9A9A94" font-size="11">{t.aS3Sub}</text>
       <line x1="850" y1="95" x2="872" y2="95" stroke="#52525B" stroke-width="1.5" marker-end="url(#desk-a-arrow)" />
 
-      <!-- End Pill -->
       <rect x="878" y="69" width="140" height="52" rx="14" fill="#141418" stroke="rgba(244,244,240,0.16)" />
-      <text x="948" y="91" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="500">标准交付物</text>
-      <text x="948" y="109" text-anchor="middle" fill="#9A9A94" font-size="9.5">模型 · Prefab 资产 · 配表等</text>
+      <text x="948" y="91" text-anchor="middle" fill="#E4E4E7" font-size="12" font-weight="500">{t.aEndTitle}</text>
+      <text x="948" y="109" text-anchor="middle" fill="#9A9A94" font-size="9.5">{t.aEndSub}</text>
 
-      <!-- Bottom Span Bracket -->
       <path d="M 150 146 V 154 H 848 V 146" fill="none" stroke="rgba(244,244,240,0.18)" stroke-width="1.2" />
-      <text x="499" y="173" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">全部压在人身上 · 查表、改表、自查强耦合</text>
+      <text x="499" y="173" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aFooter}</text>
     </svg>
 
     <!-- Mobile Vertical Vector SVG -->
-    <svg
-      viewBox="0 0 340 376"
-      class="block md:hidden w-full h-auto"
-      role="img"
-      aria-label="传统纯人端到端流程：布置任务后由人工承担拆解翻查、全量手工修改、肉眼整表自查，直到产出标准交付物（模型、Prefab 资产、配表等）"
-    >
+    <svg viewBox="0 0 340 376" class="block md:hidden w-full h-auto" role="img" aria-label={t.aAria}>
       <defs>
         <marker id="mob-a-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 1 1 L 9 5 L 1 9 z" fill="#71717A" />
@@ -135,61 +222,44 @@
       </defs>
 
       <rect x="2" y="2" width="336" height="372" rx="14" fill="#0D0D10" stroke="rgba(244,244,240,0.08)" />
+      <text x="16" y="26" fill="#D4D4D8" font-size="11.5" font-weight="500">{t.aTitle}</text>
+      <rect x="218" y="11" width="106" height="21" rx="10.5" fill="rgba(255,255,255,0.04)" stroke="rgba(244,244,240,0.12)" />
+      <text x="271" y="25" text-anchor="middle" fill="#9A9A94" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aBadgeMob}</text>
 
-      <!-- Header -->
-      <text x="16" y="26" fill="#D4D4D8" font-size="12.5" font-weight="500">A · 传统纯人流程</text>
-      <rect x="224" y="11" width="100" height="21" rx="10.5" fill="rgba(255,255,255,0.04)" stroke="rgba(244,244,240,0.12)" />
-      <text x="274" y="25" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">串行 · 强耦合</text>
-
-      <!-- Start Pill -->
       <rect x="78" y="44" width="132" height="32" rx="16" fill="#141418" stroke="rgba(244,244,240,0.18)" />
-      <text x="144" y="64.5" text-anchor="middle" fill="#E4E4E7" font-size="12" font-weight="500">布置任务</text>
-
+      <text x="144" y="64.5" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="500">{t.aStart}</text>
       <line x1="144" y1="77" x2="144" y2="88" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
 
-      <!-- Stage 01 -->
       <rect x="16" y="92" width="256" height="60" rx="10" fill="#131317" stroke="rgba(244,244,240,0.10)" />
-      <text x="28" y="116" fill="#E4E4E7" font-size="13" font-weight="500">01 人工拆解 &amp; 翻查</text>
-      <text x="28" y="137" fill="#9A9A94" font-size="11">跨表检索 · 口头对齐</text>
-
+      <text x="28" y="116" fill="#E4E4E7" font-size="12.5" font-weight="500">01 {t.aS1Title}</text>
+      <text x="28" y="137" fill="#9A9A94" font-size="10.5">{t.aS1Sub}</text>
       <line x1="144" y1="153" x2="144" y2="164" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
 
-      <!-- Stage 02 -->
       <rect x="16" y="168" width="256" height="60" rx="10" fill="#131317" stroke="rgba(244,244,240,0.10)" />
-      <text x="28" y="192" fill="#E4E4E7" font-size="13" font-weight="500">02 全量手工修改</text>
-      <text x="28" y="213" fill="#9A9A94" font-size="11">逐行改表 · 易错改</text>
-
+      <text x="28" y="192" fill="#E4E4E7" font-size="12.5" font-weight="500">02 {t.aS2Title}</text>
+      <text x="28" y="213" fill="#9A9A94" font-size="10.5">{t.aS2Sub}</text>
       <line x1="144" y1="229" x2="144" y2="240" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
 
-      <!-- Stage 03 -->
       <rect x="16" y="244" width="256" height="60" rx="10" fill="#131317" stroke="rgba(244,244,240,0.10)" />
-      <text x="28" y="268" fill="#E4E4E7" font-size="13" font-weight="500">03 肉眼整表自查</text>
-      <text x="28" y="289" fill="#9A9A94" font-size="11">全量核对 · 难兜底</text>
-
+      <text x="28" y="268" fill="#E4E4E7" font-size="12.5" font-weight="500">03 {t.aS3Title}</text>
+      <text x="28" y="289" fill="#9A9A94" font-size="10.5">{t.aS3Sub}</text>
       <line x1="144" y1="305" x2="144" y2="316" stroke="#52525B" stroke-width="1.5" marker-end="url(#mob-a-arrow)" />
 
-      <!-- End Pill -->
       <rect x="30" y="318" width="228" height="46" rx="12" fill="#141418" stroke="rgba(244,244,240,0.16)" />
-      <text x="144" y="337" text-anchor="middle" fill="#E4E4E7" font-size="12" font-weight="500">标准交付物</text>
-      <text x="144" y="354" text-anchor="middle" fill="#9A9A94" font-size="10">模型 · Prefab 资产 · 配表等</text>
+      <text x="144" y="337" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="500">{t.aEndTitle}</text>
+      <text x="144" y="354" text-anchor="middle" fill="#9A9A94" font-size="9.5">{t.aEndSub}</text>
 
-      <!-- Right Side Human Span Bracket -->
       <path d="M 282 98 H 292 V 298 H 282" fill="none" stroke="rgba(244,244,240,0.20)" stroke-width="1.2" />
-      <text x="312" y="184" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人</text>
-      <text x="312" y="201" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">全</text>
-      <text x="312" y="218" text-anchor="middle" fill="#9A9A94" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">包</text>
+      <text x="313" y="184" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aMobSpan[0]}</text>
+      <text x="313" y="201" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aMobSpan[1]}</text>
+      <text x="313" y="218" text-anchor="middle" fill="#9A9A94" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.aMobSpan[2]}</text>
     </svg>
   </div>
 
   <!-- Lane B: Human-AI Collaborative 3-Stage Flow -->
   <div data-ppt-lane="ai" class="transition-opacity duration-300">
     <!-- Desktop Horizontal Vector SVG -->
-    <svg
-      viewBox="0 0 1040 236"
-      class="hidden md:block w-full h-auto"
-      role="img"
-      aria-label="人机协作端到端流程：人类布置任务后，由 AI Agent 任务拆解与工具调度、确定性工具局部稳定渐进修改、人类审核拍板并支持局部微调回环，稳定产出标准交付物（模型、Prefab 资产、配表等）"
-    >
+    <svg viewBox="0 0 1040 236" class="hidden md:block w-full h-auto" role="img" aria-label={t.bAria}>
       <defs>
         <marker id="desk-b-arrow-vermilion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 1 1 L 9 5 L 1 9 z" fill="#E85D2A" />
@@ -203,58 +273,46 @@
       </defs>
 
       <rect x="4" y="4" width="1032" height="228" rx="14" fill="#0D0D10" stroke="rgba(232,93,42,0.32)" />
+      <text x="24" y="32" fill="#F4F4F0" font-size="13" font-weight="500">{t.bTitle}</text>
+      <rect x="812" y="14" width="206" height="24" rx="12" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.35)" />
+      <text x="915" y="30" text-anchor="middle" fill="#F4F4F0" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bBadge}</text>
 
-      <!-- Header -->
-      <text x="24" y="32" fill="#F4F4F0" font-size="13" font-weight="500">B · 人机协作流程</text>
-      <rect x="822" y="14" width="196" height="24" rx="12" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.35)" />
-      <text x="920" y="30" text-anchor="middle" fill="#F4F4F0" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">三大核心环节 · 边界解耦</text>
-
-      <!-- Start Pill -->
       <rect x="22" y="75" width="94" height="54" rx="27" fill="rgba(232,213,196,0.06)" stroke="rgba(232,213,196,0.52)" />
-      <text x="69" y="99" text-anchor="middle" fill="#F4F4F0" font-size="12.5" font-weight="500">布置任务</text>
-      <text x="69" y="116" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人 · 定目标</text>
-
+      <text x="69" y="99" text-anchor="middle" fill="#F4F4F0" font-size="11.5" font-weight="500">{t.bStartTitle}</text>
+      <text x="69" y="116" text-anchor="middle" fill="#E8D5C4" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bStartSub}</text>
       <line x1="118" y1="102" x2="144" y2="102" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#desk-b-arrow-vermilion)" />
 
-      <!-- Stage 01: AI Agent -->
       <rect x="150" y="56" width="206" height="92" rx="12" fill="#131317" stroke="rgba(232,93,42,0.62)" />
       <rect x="164" y="56" width="178" height="2.5" rx="1" fill="#E85D2A" />
       <text x="164" y="80" fill="#E85D2A" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
-      <rect x="274" y="66" width="68" height="18" rx="9" fill="rgba(232,93,42,0.16)" stroke="rgba(232,93,42,0.35)" />
-      <text x="308" y="78.5" text-anchor="middle" fill="#E85D2A" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AI Agent</text>
-      <text x="164" y="106" fill="#F4F4F0" font-size="14.5" font-weight="500">任务拆解 &amp; 工具调度</text>
-      <text x="164" y="128" fill="#A1A1AA" font-size="11.5">读源数据 · 拆步骤 · 调 MCP</text>
-
+      <rect x="268" y="66" width="74" height="18" rx="9" fill="rgba(232,93,42,0.16)" stroke="rgba(232,93,42,0.35)" />
+      <text x="305" y="78.5" text-anchor="middle" fill="#E85D2A" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bS1Badge}</text>
+      <text x="164" y="106" fill="#F4F4F0" font-size="14" font-weight="500">{t.bS1Title}</text>
+      <text x="164" y="128" fill="#A1A1AA" font-size="11">{t.bS1Sub}</text>
       <line x1="358" y1="102" x2="390" y2="102" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#desk-b-arrow-vermilion)" />
 
-      <!-- Stage 02: Deterministic Tool -->
       <rect x="396" y="56" width="206" height="92" rx="12" fill="#131317" stroke="rgba(244,244,240,0.44)" />
       <rect x="410" y="56" width="178" height="2.5" rx="1" fill="#F4F4F0" />
       <text x="410" y="80" fill="#F4F4F0" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">02</text>
-      <rect x="510" y="66" width="78" height="18" rx="9" fill="rgba(244,244,240,0.12)" stroke="rgba(244,244,240,0.28)" />
-      <text x="549" y="78.5" text-anchor="middle" fill="#F4F4F0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">确定性工具</text>
-      <text x="410" y="106" fill="#F4F4F0" font-size="14.5" font-weight="500">局部稳定渐进修改</text>
-      <text x="410" y="128" fill="#A1A1AA" font-size="11.5">只改增量 · 规则校验 · 可回滚</text>
-
+      <rect x="502" y="66" width="86" height="18" rx="9" fill="rgba(244,244,240,0.12)" stroke="rgba(244,244,240,0.28)" />
+      <text x="545" y="78.5" text-anchor="middle" fill="#F4F4F0" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bS2Badge}</text>
+      <text x="410" y="106" fill="#F4F4F0" font-size="14" font-weight="500">{t.bS2Title}</text>
+      <text x="410" y="128" fill="#A1A1AA" font-size="11">{t.bS2Sub}</text>
       <line x1="604" y1="102" x2="636" y2="102" stroke="#F4F4F0" stroke-opacity="0.8" stroke-width="1.6" marker-end="url(#desk-b-arrow-alabaster)" />
 
-      <!-- Stage 03: Human Review -->
       <rect x="642" y="56" width="206" height="92" rx="12" fill="#131317" stroke="rgba(232,213,196,0.55)" />
       <rect x="656" y="56" width="178" height="2.5" rx="1" fill="#E8D5C4" />
       <text x="656" y="80" fill="#E8D5C4" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">03</text>
-      <rect x="764" y="66" width="70" height="18" rx="9" fill="rgba(232,213,196,0.14)" stroke="rgba(232,213,196,0.34)" />
-      <text x="799" y="78.5" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人类审核</text>
-      <text x="656" y="106" fill="#F4F4F0" font-size="14.5" font-weight="500">人类审核 &amp; 拍板</text>
-      <text x="656" y="128" fill="#A1A1AA" font-size="11.5">只看最小 Diff · 置信度确认</text>
-
+      <rect x="748" y="66" width="86" height="18" rx="9" fill="rgba(232,213,196,0.14)" stroke="rgba(232,213,196,0.34)" />
+      <text x="791" y="78.5" text-anchor="middle" fill="#E8D5C4" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bS3Badge}</text>
+      <text x="656" y="106" fill="#F4F4F0" font-size="14" font-weight="500">{t.bS3Title}</text>
+      <text x="656" y="128" fill="#A1A1AA" font-size="11">{t.bS3Sub}</text>
       <line x1="850" y1="102" x2="872" y2="102" stroke="#E8D5C4" stroke-opacity="0.85" stroke-width="1.6" marker-end="url(#desk-b-arrow-warm)" />
 
-      <!-- End Pill -->
       <rect x="878" y="74" width="140" height="56" rx="14" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.62)" />
-      <text x="948" y="98" text-anchor="middle" fill="#F4F4F0" font-size="13" font-weight="500">标准交付物</text>
-      <text x="948" y="116" text-anchor="middle" fill="#E8D5C4" font-size="9.5">模型 · Prefab 资产 · 配表等</text>
+      <text x="948" y="98" text-anchor="middle" fill="#F4F4F0" font-size="12" font-weight="500">{t.bEndTitle}</text>
+      <text x="948" y="116" text-anchor="middle" fill="#E8D5C4" font-size="9.5">{t.bEndSub}</text>
 
-      <!-- Curved Dashed Feedback Loop (Stage 03 -> Stage 02) -->
       <path
         d="M 745 148 C 745 196, 499 196, 499 154"
         fill="none"
@@ -264,17 +322,12 @@
         stroke-dasharray="5 4"
         marker-end="url(#desk-b-arrow-warm)"
       />
-      <rect x="512" y="180" width="220" height="24" rx="12" fill="#111114" stroke="rgba(232,213,196,0.38)" />
-      <text x="622" y="196" text-anchor="middle" fill="#E8D5C4" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">↺ 局部渐进微调 · 不靠抽卡重来</text>
+      <rect x="488" y="180" width="268" height="24" rx="12" fill="#111114" stroke="rgba(232,213,196,0.38)" />
+      <text x="622" y="196" text-anchor="middle" fill="#E8D5C4" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bLoop}</text>
     </svg>
 
     <!-- Mobile Vertical Vector SVG -->
-    <svg
-      viewBox="0 0 340 404"
-      class="block md:hidden w-full h-auto"
-      role="img"
-      aria-label="人机协作端到端流程：人类布置任务后，由 AI Agent 任务拆解与工具调度、确定性工具局部稳定渐进修改、人类审核拍板并支持局部微调回环，稳定产出标准交付物（模型、Prefab 资产、配表等）"
-    >
+    <svg viewBox="0 0 340 404" class="block md:hidden w-full h-auto" role="img" aria-label={t.bAria}>
       <defs>
         <marker id="mob-b-arrow-vermilion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 1 1 L 9 5 L 1 9 z" fill="#E85D2A" />
@@ -288,51 +341,39 @@
       </defs>
 
       <rect x="2" y="2" width="336" height="400" rx="14" fill="#0D0D10" stroke="rgba(232,93,42,0.32)" />
+      <text x="16" y="26" fill="#F4F4F0" font-size="11.5" font-weight="500">{t.bTitle}</text>
+      <rect x="210" y="11" width="114" height="21" rx="10.5" fill="rgba(232,93,42,0.14)" stroke="rgba(232,93,42,0.35)" />
+      <text x="267" y="25" text-anchor="middle" fill="#F4F4F0" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bBadgeMob}</text>
 
-      <!-- Header -->
-      <text x="16" y="26" fill="#F4F4F0" font-size="12.5" font-weight="500">B · 人机协作流程</text>
-      <rect x="216" y="11" width="108" height="21" rx="10.5" fill="rgba(232,93,42,0.14)" stroke="rgba(232,93,42,0.35)" />
-      <text x="270" y="25" text-anchor="middle" fill="#F4F4F0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">三段 · 边界解耦</text>
-
-      <!-- Start Pill -->
-      <rect x="66" y="44" width="152" height="34" rx="17" fill="rgba(232,213,196,0.06)" stroke="rgba(232,213,196,0.52)" />
-      <text x="142" y="65" text-anchor="middle" fill="#F4F4F0" font-size="11.5" font-weight="500">布置任务 · 人定目标</text>
-
+      <rect x="62" y="44" width="160" height="34" rx="17" fill="rgba(232,213,196,0.06)" stroke="rgba(232,213,196,0.52)" />
+      <text x="142" y="65" text-anchor="middle" fill="#F4F4F0" font-size="11" font-weight="500">{t.bStartMob}</text>
       <line x1="142" y1="79" x2="142" y2="90" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#mob-b-arrow-vermilion)" />
 
-      <!-- Stage 01 -->
       <rect x="16" y="94" width="252" height="64" rx="10" fill="#131317" stroke="rgba(232,93,42,0.62)" />
-      <text x="28" y="118" fill="#F4F4F0" font-size="13" font-weight="500">01 任务拆解 &amp; 工具调度</text>
-      <rect x="198" y="104" width="58" height="17" rx="8.5" fill="rgba(232,93,42,0.16)" stroke="rgba(232,93,42,0.35)" />
-      <text x="227" y="116" text-anchor="middle" fill="#E85D2A" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AI Agent</text>
-      <text x="28" y="141" fill="#A1A1AA" font-size="11">读源数据 · 拆步骤 · 调 MCP</text>
-
+      <text x="28" y="118" fill="#F4F4F0" font-size="12.5" font-weight="500">01 {t.bS1Title}</text>
+      <rect x="196" y="104" width="60" height="17" rx="8.5" fill="rgba(232,93,42,0.16)" stroke="rgba(232,93,42,0.35)" />
+      <text x="226" y="116" text-anchor="middle" fill="#E85D2A" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bS1Badge}</text>
+      <text x="28" y="141" fill="#A1A1AA" font-size="10.5">{t.bS1Sub}</text>
       <line x1="142" y1="159" x2="142" y2="170" stroke="#E85D2A" stroke-width="1.6" marker-end="url(#mob-b-arrow-vermilion)" />
 
-      <!-- Stage 02 -->
       <rect x="16" y="174" width="252" height="64" rx="10" fill="#131317" stroke="rgba(244,244,240,0.44)" />
-      <text x="28" y="198" fill="#F4F4F0" font-size="13" font-weight="500">02 局部稳定渐进修改</text>
-      <rect x="190" y="184" width="66" height="17" rx="8.5" fill="rgba(244,244,240,0.12)" stroke="rgba(244,244,240,0.28)" />
-      <text x="223" y="196" text-anchor="middle" fill="#F4F4F0" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">确定性工具</text>
-      <text x="28" y="221" fill="#A1A1AA" font-size="11">只改增量 · 规则校验 · 可回滚</text>
-
+      <text x="28" y="198" fill="#F4F4F0" font-size="12.5" font-weight="500">02 {t.bS2Title}</text>
+      <rect x="184" y="184" width="72" height="17" rx="8.5" fill="rgba(244,244,240,0.12)" stroke="rgba(244,244,240,0.28)" />
+      <text x="220" y="196" text-anchor="middle" fill="#F4F4F0" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bS2Badge}</text>
+      <text x="28" y="221" fill="#A1A1AA" font-size="10.5">{t.bS2Sub}</text>
       <line x1="142" y1="239" x2="142" y2="250" stroke="#F4F4F0" stroke-opacity="0.8" stroke-width="1.6" marker-end="url(#mob-b-arrow-alabaster)" />
 
-      <!-- Stage 03 -->
       <rect x="16" y="254" width="252" height="64" rx="10" fill="#131317" stroke="rgba(232,213,196,0.55)" />
-      <text x="28" y="278" fill="#F4F4F0" font-size="13" font-weight="500">03 人类审核 &amp; 拍板</text>
-      <rect x="198" y="264" width="58" height="17" rx="8.5" fill="rgba(232,213,196,0.14)" stroke="rgba(232,213,196,0.34)" />
-      <text x="227" y="276" text-anchor="middle" fill="#E8D5C4" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">人类审核</text>
-      <text x="28" y="301" fill="#A1A1AA" font-size="11">只看最小 Diff · 置信度确认</text>
-
+      <text x="28" y="278" fill="#F4F4F0" font-size="12.5" font-weight="500">03 {t.bS3Title}</text>
+      <rect x="184" y="264" width="72" height="17" rx="8.5" fill="rgba(232,213,196,0.14)" stroke="rgba(232,213,196,0.34)" />
+      <text x="220" y="276" text-anchor="middle" fill="#E8D5C4" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bS3Badge}</text>
+      <text x="28" y="301" fill="#A1A1AA" font-size="10.5">{t.bS3Sub}</text>
       <line x1="142" y1="319" x2="142" y2="332" stroke="#E8D5C4" stroke-opacity="0.85" stroke-width="1.6" marker-end="url(#mob-b-arrow-warm)" />
 
-      <!-- End Pill -->
       <rect x="28" y="334" width="228" height="48" rx="12" fill="rgba(232,93,42,0.12)" stroke="rgba(232,93,42,0.62)" />
-      <text x="142" y="354" text-anchor="middle" fill="#F4F4F0" font-size="12" font-weight="500">标准交付物</text>
-      <text x="142" y="371" text-anchor="middle" fill="#E8D5C4" font-size="10">模型 · Prefab 资产 · 配表等</text>
+      <text x="142" y="354" text-anchor="middle" fill="#F4F4F0" font-size="11.5" font-weight="500">{t.bEndTitle}</text>
+      <text x="142" y="371" text-anchor="middle" fill="#E8D5C4" font-size="9.5">{t.bEndSub}</text>
 
-      <!-- Right-Side Curved Feedback Loop (Stage 03 -> Stage 02) -->
       <path
         d="M 268 286 C 306 286, 306 206, 274 206"
         fill="none"
@@ -343,8 +384,8 @@
         marker-end="url(#mob-b-arrow-warm)"
       />
       <rect x="286" y="229" width="44" height="34" rx="8" fill="#111114" stroke="rgba(232,213,196,0.38)" />
-      <text x="308" y="243" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">局部</text>
-      <text x="308" y="257" text-anchor="middle" fill="#E8D5C4" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">微调</text>
+      <text x="308" y="243" text-anchor="middle" fill="#E8D5C4" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bLoopMobTop}</text>
+      <text x="308" y="257" text-anchor="middle" fill="#E8D5C4" font-size="9.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{t.bLoopMobBot}</text>
     </svg>
   </div>
 </div>

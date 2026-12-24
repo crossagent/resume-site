@@ -2,175 +2,763 @@
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import PracticeArchive from './PracticeArchive.astro';
 import AgentFace from './AgentFace.astro';
+import { localizePath, type Locale } from '../data/portfolio';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
-const cp = [
-  { label: '预演运动', id: 'previs_motion_ready', sub: '可编辑 Blender 白模' },
-  { label: '视觉首帧', id: 'key_ready', sub: '构图与身份输入' },
-  { label: '技术规格', id: 'shot_ready', sub: '168 帧 · 24 fps · 7 秒' },
-  { label: '运动可信度', id: 'shot_motion_ready', sub: '动作、节奏、剧情状态' },
-];
-const comparison = [
-  { key: 'before', label: '05:38 · 初版 / 退回', title: '手指与传感器接触', caption: '第 95 帧：角色手贴到发光装置。视频技术规格正确，剧情动作却错误。', color: 'text-vermilion' },
-  { key: 'after', label: '05:58 · 修正版 / 候选', title: '手停在装置前方', caption: '第 95 帧：指尖与金属之间可辨认空气间隙；后续抽帧可见撤手。', color: 'text-emerald-400' },
-];
+const nanoHref = localizePath(base, lang, '/nano-studio/');
+
+const cp = isEn
+  ? [
+      { label: 'Previs Motion', id: 'previs_motion_ready', sub: 'Editable Blender blockout' },
+      { label: 'Visual Keyframe', id: 'key_ready', sub: 'Framing & identity anchor' },
+      { label: 'Tech Spec', id: 'shot_ready', sub: '168 frames · 24 fps · 7s' },
+      { label: 'Motion Fidelity', id: 'shot_motion_ready', sub: 'Action, pacing, story beat' },
+    ]
+  : [
+      { label: '预演运动', id: 'previs_motion_ready', sub: '可编辑 Blender 白模' },
+      { label: '视觉首帧', id: 'key_ready', sub: '构图与身份输入' },
+      { label: '技术规格', id: 'shot_ready', sub: '168 帧 · 24 fps · 7 秒' },
+      { label: '运动可信度', id: 'shot_motion_ready', sub: '动作、节奏、剧情状态' },
+    ];
+
+const comparison = isEn
+  ? [
+      {
+        key: 'before',
+        label: '05:38 · Draft 1 / Rejected',
+        title: 'Fingers touched the sensor',
+        caption: 'Frame 95: the hand contacts the glowing device. Tech specs passed, but the story action failed.',
+        color: 'text-vermilion',
+      },
+      {
+        key: 'after',
+        label: '05:58 · Revised / Candidate',
+        title: 'Hand stops short of contact',
+        caption: 'Frame 95: clear air gap between fingertips and metal; later frames show the pull-back.',
+        color: 'text-emerald-400',
+      },
+    ]
+  : [
+      {
+        key: 'before',
+        label: '05:38 · 初版 / 退回',
+        title: '手指与传感器接触',
+        caption: '第 95 帧：角色手贴到发光装置。视频技术规格正确，剧情动作却错误。',
+        color: 'text-vermilion',
+      },
+      {
+        key: 'after',
+        label: '05:58 · 修正版 / 候选',
+        title: '手停在装置前方',
+        caption: '第 95 帧：指尖与金属之间可辨认空气间隙；后续抽帧可见撤手。',
+        color: 'text-emerald-400',
+      },
+    ];
 ---
 
 <section id="practice" class="max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-14 sm:pb-20">
   <div class="mb-6 sm:mb-9">
-    <p class="text-[11px] font-mono tracking-[0.19em] text-vermilion mb-3">03 / PRACTICE · 2026.12.23</p>
-    <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">Agent 如何在制作中<br class="hidden sm:block" />不断提高质量？</h1>
-    <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">以下是两个真实生产案例。从第一次尝试到改进，再把经验记下来，沿时间线看效果。Agent 表情与对话为过程示意。</p>
+    <p class="text-[11px] font-mono tracking-[0.19em] text-vermilion mb-3">03 / PRACTICE · 2026.12.23–24</p>
+    <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">
+      {isEn ? (
+        <>How Humans &amp; Agents Iterate<br class="hidden sm:block" /> Toward Real Production Quality</>
+      ) : (
+        <>人与 Agent 如何在制作中<br class="hidden sm:block" />持续把质量做准？</>
+      )}
+    </h1>
+    <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">
+      {isEn
+        ? 'Three real production timelines across Nano Studio and CausalStage: film shot self-correction, a numbered 3D Head-Space Alignment interface for digital humans, and 5-round UE 5.9 playtest iterations for our AI reality-show UGC framework.'
+        : '以下是三个真实生产实践，涵盖 Nano Studio 与 CausalStage：影视镜头自检修正、数字人「头模空间对齐」人机协同界面，以及 AI 真人秀 UGC 框架在 UE 5 中的 5 轮实机迭代。'}
+    </p>
     <div class="mt-5 flex flex-wrap gap-2.5 text-xs sm:text-sm">
-      <a href="#film-loop" class="jump-link">影视 · 镜头修正 <ArrowDown class="size-3.5 text-vermilion"/></a>
-      <a href="#game-loop" class="jump-link">游戏 · 场景迭代 <ArrowDown class="size-3.5 text-vermilion"/></a>
+      <a href="#film-loop" class="jump-link">
+        {isEn ? '01 · Film Shot Self-Correction' : '01 · 影视镜头修正'}
+        <ArrowDown class="size-3.5 text-vermilion" />
+      </a>
+      <a href="#head-loop" class="jump-link">
+        {isEn ? '02 · Head-Space Alignment UI' : '02 · 数字人头模空间对齐'}
+        <ArrowDown class="size-3.5 text-vermilion" />
+      </a>
+      <a href="#game-loop" class="jump-link">
+        {isEn ? '03 · CausalStage AI Reality-Show' : '03 · CausalStage AI 真人秀'}
+        <ArrowDown class="size-3.5 text-vermilion" />
+      </a>
     </div>
   </div>
 
+  <!-- 01 Film Loop -->
   <article id="film-loop" class="studio-card rounded-2xl p-5 sm:p-8 mb-9 sm:mb-12">
     <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">01 / NANO STUDIO · VIDEO PIPELINE</p>
-    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">从「碰到了」到「停手」</h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3">Checkpoint：镜头运动与视觉可信度。镜头 S10-030 中，角色必须抬手靠近装置，但停在接触前。</p>
-    <div class="timeline mt-6" aria-label="影视制作时间线">
+    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
+      {isEn ? 'From "Touched It" to "Stopped Short"' : '从「碰到了」到「停手」'}
+    </h2>
+    <p class="text-sm text-stone-muted leading-relaxed mt-3">
+      {isEn
+        ? 'Checkpoint: Shot Motion & Visual Credibility. In shot S10-030, the character must raise a hand toward the sensor and stop just before making contact.'
+        : 'Checkpoint：镜头运动与视觉可信度。镜头 S10-030 中，角色必须抬手靠近装置，但停在接触前。'}
+    </p>
+    <div class="timeline mt-6" aria-label={isEn ? 'Film production timeline' : '影视制作时间线'}>
       <section class="event inspect">
-        <div class="event-icon"><AgentFace mood="inspect" size={48}/></div>
-        <p class="event-time">05:38 <span class="status inspect-status">01 · 自主审核发现错误</span></p>
-        <h3>「等等，手碰到装置了！」</h3>
-        <p>动作要求是接近、停手，不得接触。初版虽然能正常播放，但 Agent 对照镜头标准抽帧复核，发现人物碰到了装置，于是退回重做。</p>
+        <div class="event-icon"><AgentFace mood="inspect" size={48} /></div>
+        <p class="event-time">
+          05:38 <span class="status inspect-status">{isEn ? '01 · Self-review caught the defect' : '01 · 自主审核发现错误'}</span>
+        </p>
+        <h3>{isEn ? '“Wait—the hand actually touched the device!”' : '「等等，手碰到装置了！」'}</h3>
+        <p>
+          {isEn
+            ? 'The story beat requires approaching and stopping with no contact. Although the first candidate decoded and played cleanly, the Agent sampled frames against the shot contract, caught the contact, and rejected it.'
+            : '动作要求是接近、停手，不得接触。初版虽然能正常播放，但 Agent 对照镜头标准抽帧复核，发现人物碰到了装置，于是退回重做。'}
+        </p>
       </section>
+
       <section class="event retry">
-        <div class="event-icon"><AgentFace mood="retry" size={48}/></div>
-        <p class="event-time">05:38 → 05:58 <span class="status retry-status">02 · 明确要求并再次制作</span></p>
-        <h3>「把手和装置之间的间隙做清楚。」</h3>
-        <p>Agent 重新提出要求：肘部弯曲、指尖保持可见间隙、犹豫后撤手。第二次候选中该动作得到可见修正，前后约 20 分钟。</p>
+        <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
+        <p class="event-time">
+          05:38 → 05:58 <span class="status retry-status">{isEn ? '02 · Tightened direction & regenerated' : '02 · 明确要求并再次制作'}</span>
+        </p>
+        <h3>{isEn ? '“Make the air gap between hand and sensor unmistakable.”' : '「把手和装置之间的间隙做清楚。」'}</h3>
+        <p>
+          {isEn
+            ? 'The Agent tightened constraints—bent elbow, visible air gap at fingertips, hesitate and pull back. Within ~20 minutes the second candidate visibly corrected the beat.'
+            : 'Agent 重新提出要求：肘部弯曲、指尖保持可见间隙、犹豫后撤手。第二次候选中该动作得到可见修正，前后约 20 分钟。'}
+        </p>
         <div class="compare-inline">
-    <div class="grid grid-cols-2 gap-2 sm:gap-4 mt-5">
-      {comparison.map(c=><figure class="rounded-xl overflow-hidden hairline-all bg-void/65">
-        <figcaption class="p-2.5 sm:p-4"><p class:list={['text-xs font-mono',c.color]}>{c.label}</p><p class="mt-1 text-sm sm:text-lg text-alabaster font-medium">{c.title}</p></figcaption>
-        <a href={media('film-contact-'+c.key+'-f95.webp')} target="_blank" rel="noopener noreferrer" aria-label={'放大 '+c.title}><img src={media('film-contact-'+c.key+'-f95.webp')} width="474" height="200" class="block w-full" loading="lazy" alt={c.title+'，候选实际第95帧'}/></a>
-        <p class="text-[11px] sm:text-xs text-stone-muted p-2.5 sm:p-4 leading-relaxed">{c.caption}</p>
-      </figure>)}
-    </div>
-    <details class="evidence mt-4">
-      <summary>播放两次真实候选 · 逐帧验收证据</summary>
-      <div class="grid sm:grid-cols-2 gap-4 mt-4">
-        {comparison.map(c=><div>
-          <video controls playsinline muted preload="none" poster={media('film-contact-'+c.key+'-f95.webp')} class="w-full aspect-[2.39] rounded-xl bg-black" aria-label={c.title+'实际7秒候选'}><source src={media('film-contact-'+c.key+'.mp4')} type="video/mp4"/></video>
-          <a href={media('film-contact-'+c.key+'-qa.jpg')} target="_blank" rel="noopener noreferrer"><img src={media('film-contact-'+c.key+'-qa.jpg')} width="960" height="880" loading="lazy" class="block w-full rounded-lg mt-3" alt={c.title+'实际8个时间点抽帧对照'}/></a>
-          <p class="text-xs text-stone-muted mt-2">{c.label} · 原始留存的选段与核验图</p>
-        </div>)}
-      </div>
-    </details>
+          <div class="grid grid-cols-2 gap-2 sm:gap-4 mt-5">
+            {comparison.map((c) => (
+              <figure class="rounded-xl overflow-hidden hairline-all bg-void/65">
+                <figcaption class="p-2.5 sm:p-4">
+                  <p class:list={['text-xs font-mono', c.color]}>{c.label}</p>
+                  <p class="mt-1 text-sm sm:text-lg text-alabaster font-medium">{c.title}</p>
+                </figcaption>
+                <a href={media('film-contact-' + c.key + '-f95.webp')} target="_blank" rel="noopener noreferrer" aria-label={(isEn ? 'Zoom ' : '放大 ') + c.title}>
+                  <img
+                    src={media('film-contact-' + c.key + '-f95.webp')}
+                    width="474"
+                    height="200"
+                    class="block w-full"
+                    loading="lazy"
+                    alt={c.title + (isEn ? ', actual candidate frame 95' : '，候选实际第95帧')}
+                  />
+                </a>
+                <p class="text-[11px] sm:text-xs text-stone-muted p-2.5 sm:p-4 leading-relaxed">{c.caption}</p>
+              </figure>
+            ))}
+          </div>
+          <details class="evidence mt-4">
+            <summary>{isEn ? 'Play both real 7s candidates · Frame-by-frame QA sheets' : '播放两次真实候选 · 逐帧验收证据'}</summary>
+            <div class="grid sm:grid-cols-2 gap-4 mt-4">
+              {comparison.map((c) => (
+                <div>
+                  <video
+                    controls
+                    playsinline
+                    muted
+                    preload="none"
+                    poster={media('film-contact-' + c.key + '-f95.webp')}
+                    class="w-full aspect-[2.39] rounded-xl bg-black"
+                    aria-label={c.title + (isEn ? ' real 7-second candidate' : '实际7秒候选')}
+                  >
+                    <source src={media('film-contact-' + c.key + '.mp4')} type="video/mp4" />
+                  </video>
+                  <a href={media('film-contact-' + c.key + '-qa.jpg')} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={media('film-contact-' + c.key + '-qa.jpg')}
+                      width="960"
+                      height="880"
+                      loading="lazy"
+                      class="block w-full rounded-lg mt-3"
+                      alt={c.title + (isEn ? ' 8-timestamp QA contact sheet' : '实际8个时间点抽帧对照')}
+                    />
+                  </a>
+                  <p class="text-xs text-stone-muted mt-2">
+                    {c.label} · {isEn ? 'Archived clip & QA contact sheet' : '原始留存的选段与核验图'}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
       </section>
+
       <section class="event learn">
-        <div class="event-icon"><AgentFace mood="learn" size={48}/></div>
-        <p class="event-time">复核后 <span class="status learn-status">03 · 经验写入 Skill</span></p>
-        <h3>「下次，别只看画面好不好看；要看动作有没有达成。」</h3>
-        <p>Agent 将这次容易出错的动作约束补进了阶段 Skill：以后凡是要求停手、未接触的动作，都要检查接近、最近距离、撤回三个时刻，确认间隙清晰可辨。</p>
+        <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
+        <p class="event-time">
+          {isEn ? 'Post-review' : '复核后'} <span class="status learn-status">{isEn ? '03 · Lesson written back to Skill' : '03 · 经验写入 Skill'}</span>
+        </p>
+        <h3>{isEn ? '“Next time, don’t just judge visual polish—verify the negative action beat.”' : '「下次，别只看画面好不好看；要看动作有没有达成。」'}</h3>
+        <p>
+          {isEn
+            ? 'The Agent recorded this failure mode into the stage Skill: whenever a script specifies non-contact or stopping short, future reviews must sample approach, closest point, and withdrawal to confirm a visible air gap.'
+            : 'Agent 将这次容易出错的动作约束补进了阶段 Skill：以后凡是要求停手、未接触的动作，都要检查接近、最近距离、撤回三个时刻，确认间隙清晰可辨。'}
+        </p>
         <details class="evidence mt-3">
-          <summary>查看实际更新的 shot_motion Skill 原文</summary>
-          <blockquote class="mt-3 border-l-2 border-emerald-400/55 pl-3 text-sm text-alabaster leading-relaxed">对剧情明确要求的未接触、停手、未进入、未打开等负向动作，必须将其作为可观察的验收条件。对近接触动作抽查接近、最近距离、撤回阶段，保持镜头可辨的空气间隙；仅手指无变形或解码通过不算合格。</blockquote>
-          <p class="text-xs text-stone-muted leading-relaxed mt-3">Task T-16cb051ddf72492b · 检测记录 05:58:10。Skill 更新为后续验收依据，尚无独立统计证明一次通过率变化。</p>
+          <summary>{isEn ? 'Read the actual updated shot_motion Skill rule' : '查看实际更新的 shot_motion Skill 原文'}</summary>
+          <blockquote class="mt-3 border-l-2 border-emerald-400/55 pl-3 text-sm text-alabaster leading-relaxed">
+            {isEn
+              ? 'Negative story actions explicitly required by script (non-contact, stopping short, not entering, not opening) must be treated as observable pass/fail criteria. For near-contact beats, inspect approach, closest distance, and pull-back to verify a camera-readable air gap; clean fingers or valid decoding alone does not pass.'
+              : '对剧情明确要求的未接触、停手、未进入、未打开等负向动作，必须将其作为可观察的验收条件。对近接触动作抽查接近、最近距离、撤回阶段，保持镜头可辨的空气间隙；仅手指无变形或解码通过不算合格。'}
+          </blockquote>
+          <p class="text-xs text-stone-muted leading-relaxed mt-3">
+            {isEn
+              ? 'Task T-16cb051ddf72492b · Verified 05:58:10. Skill update guides future checks; no separate statistical claim yet on first-pass rate lift.'
+              : 'Task T-16cb051ddf72492b · 检测记录 05:58:10。Skill 更新为后续验收依据，尚无独立统计证明一次通过率变化。'}
+          </p>
         </details>
       </section>
     </div>
-    <p class="mt-5 text-xs text-stone-muted leading-relaxed">修正版 48、72、95、119 帧均可辨认间隙，末段撤手。两次选段均为 168 帧 / 24 fps / 7 秒；相同白模与首帧，第二次调整描述并改变随机种子。此为阶段候选，未完成整镜人工终审。</p>
-    <details class="evidence mt-5"><summary>查看此段 Checkpoint 与技术规格</summary><div class="mt-4">
-      <p class="text-xs font-mono text-stone-muted mb-3">真实 CHECKPOINT 流 · 截取镜头生产的一段</p>
-      <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
-        {cp.map((c,i)=><li class:list={['rounded-lg p-3 min-w-0',i===3?'border border-vermilion/70 bg-vermilion/10':'hairline-all bg-void/70']}>
-          <p class="text-[10px] font-mono text-vermilion">0{i+1}</p>
-          <p class="text-sm text-alabaster font-medium mt-1">{c.label}</p>
-          <p class="text-[10px] break-all font-mono text-stone-muted mt-1">{c.id}</p>
-          <p class="text-xs text-stone-muted mt-2">{c.sub}</p>
-        </li>)}
-      </ol>
-      <p class="mt-3 text-xs leading-relaxed text-stone-muted">重点：运动可信度 Checkpoint。对照上游预演的起幅、转折、落幅。偏差退回生成，机位或穿插错误退回预演；不以修图掩盖。</p>
-    </div></details>
+    <p class="mt-5 text-xs text-stone-muted leading-relaxed">
+      {isEn
+        ? 'In the revised take, frames 48, 72, 95, and 119 preserve a visible gap and end with withdrawal. Both clips are 168 frames / 24 fps / 7s using identical previs and first frame, varying direction and seed. Stage candidate pending full human final sign-off.'
+        : '修正版 48、72、95、119 帧均可辨认间隙，末段撤手。两次选段均为 168 帧 / 24 fps / 7 秒；相同白模与首帧，第二次调整描述并改变随机种子。此为阶段候选，未完成整镜人工终审。'}
+    </p>
+    <details class="evidence mt-5">
+      <summary>{isEn ? 'View Checkpoint flow & technical spec' : '查看此段 Checkpoint 与技术规格'}</summary>
+      <div class="mt-4">
+        <p class="text-xs font-mono text-stone-muted mb-3">
+          {isEn ? 'ACTUAL CHECKPOINT FLOW · EXCERPT FROM SHOT PIPELINE' : '真实 CHECKPOINT 流 · 截取镜头生产的一段'}
+        </p>
+        <ol class="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {cp.map((c, i) => (
+            <li class:list={['rounded-lg p-3 min-w-0', i === 3 ? 'border border-vermilion/70 bg-vermilion/10' : 'hairline-all bg-void/70']}>
+              <p class="text-[10px] font-mono text-vermilion">0{i + 1}</p>
+              <p class="text-sm text-alabaster font-medium mt-1">{c.label}</p>
+              <p class="text-[10px] break-all font-mono text-stone-muted mt-1">{c.id}</p>
+              <p class="text-xs text-stone-muted mt-2">{c.sub}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-3 text-xs leading-relaxed text-stone-muted">
+          {isEn
+            ? 'Focus: Motion Fidelity Checkpoint. Checked against upstream previs beats—motion drift loops back to generation, while camera or clipping issues route back to previs instead of masking in post.'
+            : '重点：运动可信度 Checkpoint。对照上游预演的起幅、转折、落幅。偏差退回生成，机位或穿插错误退回预演；不以修图掩盖。'}
+        </p>
+      </div>
+    </details>
   </article>
 
-  <article id="game-loop" class="studio-card rounded-2xl p-5 sm:p-8">
-    <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · UE 5.9 GAME PROTOTYPE</p>
-    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">从可玩的灰盒到实时反馈的铸金库</h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3">黄金搬运工原型：在玩法及资源守恒的基础上，持续提升真实场景品质与游戏反馈。</p>
-    <div class="timeline mt-6" aria-label="游戏场景制作时间线">
-      <section class="event inspect">
-        <div class="event-icon"><AgentFace mood="inspect" size={48}/></div>
-        <p class="event-time">01:20 · 初版 / 02:19 · 品质目标 <span class="status inspect-status">01 · 实机审核发现问题</span></p>
-        <h3>「规则能跑，场景与反馈还可以更好。」</h3>
-        <p>以可运行灰盒为基线，开始真实场景品质迭代。早期独立 Game 实拍暴露字体、提示重叠、网格与材质标记问题。</p>
-      </section>
-      <section class="event retry">
-        <div class="event-icon"><AgentFace mood="retry" size={48}/></div>
-        <p class="event-time">02:19 → 02:59 <span class="status retry-status">02 · 重新制作并复验</span></p>
-        <h3>「每一轮都跑起来看，再根据结果继续改。」</h3>
-        <p>五轮独立 Game，约 40 分钟。新增 51 个原创 Nanite 网格，并改进灯光、材质、四库标识与计分反馈。最终库门刻度与真实库存同步。</p>
-        <div class="compare-inline">
-    <div class="mt-5 grid sm:grid-cols-2 gap-3 sm:gap-4">
-      <figure class="proof"><p class="proof-label">01:20:35 · 初版 / 游戏第 6 秒</p><a href={media('game-gold-initial-06.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-initial-06.webp')} width="1600" height="900" loading="lazy" alt="初版灰盒，四库站点，简单计分HUD，比赛准备倒数3秒"/></a><figcaption>可运行功能灰盒：四座库位、基本计分和资源。</figcaption></figure>
-      <figure class="proof"><p class="proof-label text-emerald-400">02:57:03 · 第五轮 / 游戏第 6 秒</p><a href={media('game-gold-final-06.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-final-06.webp')} width="1600" height="900" loading="lazy" alt="第五轮实际比赛准备倒数3秒，新增铸金库几何、环形库门、灯光与材质"/></a><figcaption>同帧位：原创场景、四库标识、计分和库门的实时反馈。</figcaption></figure>
+  <!-- 02 Head-Space Alignment (Human-AI Interface Innovation) -->
+  <article id="head-loop" class="studio-card rounded-2xl p-5 sm:p-8 mb-9 sm:mb-12">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / NANO STUDIO · HEAD-SPACE ALIGNMENT (DIGITAL HUMAN)</p>
+      <span class="text-xs font-mono text-stone-muted">
+        {isEn ? '2026.12.24 · Human-AI Spatial Protocol' : '2026.12.24 · 人机协同空间校准界面'}
+      </span>
     </div>
-    <details class="evidence mt-4">
-      <summary>查看后续同帧对照 · 库存与 UI 实时反馈</summary>
-      <div class="grid sm:grid-cols-2 gap-3 mt-4">
-        <figure class="proof"><p class="proof-label">初版 · 游戏第 87 秒</p><a href={media('game-gold-initial-87.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-initial-87.webp')} width="1600" height="900" loading="lazy" alt="初版第87秒，B C并列，中央矿区空"/></a><figcaption>中央矿区 0，B、C 并列；旧版提示与功能布局。</figcaption></figure>
-        <figure class="proof"><p class="proof-label text-emerald-400">第五轮 · 游戏第 87 秒</p><a href={media('game-gold-final-87.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-final-87.webp')} width="1600" height="900" loading="lazy" alt="第五轮第87秒，中央矿区空，库门刻度全暗，两库并列和入库提示"/></a><figcaption>灯环响应矿区耗尽，B、C 并列，C 库入账提示可见。</figcaption></figure>
-      </div>
-      <figure class="proof mt-3"><p class="proof-label">第五轮 · 游戏第 12 秒</p><a href={media('game-gold-final-12.webp')} target="_blank" rel="noopener noreferrer"><img src={media('game-gold-final-12.webp')} width="1600" height="900" loading="lazy" alt="第12秒两人从中央同时取件的实机画面"/></a><figcaption>两人同时取件，提示合并为 −2，库存显示 18。对应独立对账记录。</figcaption></figure>
-    </details>
+    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
+      {isEn
+        ? 'Stop Describing Faces with Vague Prompts—Talk by Numbered 3D Anchors'
+        : '告别玄学 Prompt 捏脸：用「带编号的 3D 语义锚点」直接和 AI 对话'}
+    </h2>
+    <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
+      {isEn
+        ? 'Inspired by multi-view calibration / facial mocap anchors, this interface turns 3D head calibration into a shared visual language between humans and Agents. Front and side reference plates sit in one 3D origin, projecting 136 numbered, anatomically labeled 3D anchors (e.g. #13 nose tip, #16/#17 alae, #26 lip peak, #127/#128 pupils). Instead of vague feedback like “the mouth feels off,” a human calls out an ID—moving one 3D point updates both views simultaneously and exposes 2D concept conflicts before mesh fitting even begins.'
+        : '借鉴多视角标定与动捕锚点思路，为 3D 数字人建模设计了一套「头模空间对齐」人机交互界面：正、侧参考图放入同一 3D 原点，投射出 136 个带固定编号与解剖语义的三维锚点（如 13 号鼻尖、16/17 号鼻翼、26 号唇尖、127/128 号瞳孔）。人不再用“嘴唇怪怪的、鼻子再挺点”和 AI 鸡同鸭讲，而是看图直接点名编号——动一个 3D 点，正侧红线同步联动，在进入网格拟合前就把 2D 原画的透视冲突暴露并定案。'}
+    </p>
+
+    <!-- Hero Dual-View Showcase -->
+    <div class="grid sm:grid-cols-2 gap-3 sm:gap-4 mt-6">
+      <figure class="proof">
+        <p class="proof-label flex items-center justify-between gap-2">
+          <span>{isEn ? 'Front Orthographic · 136 Shared 3D Anchors' : '正面正交视图 · 136 个共享 3D 编号锚点'}</span>
+          <span class="text-[10px] font-mono text-vermilion">X / Z AXIS</span>
+        </p>
+        <a href={media('head-align-front.webp')} target="_blank" rel="noopener noreferrer" aria-label={isEn ? 'Zoom front 136-point head-space map' : '放大查看正面 136 点编号图'}>
+          <img
+            src={media('head-align-front.webp')}
+            width="1200"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt={isEn ? 'Front portrait overlaid with 136 numbered red 3D anatomical anchors across brows, eyelids, nose, lips, and jawline' : '虚拟人正面参考图叠加 136 个带编号的三维解剖红线锚点'}
+          />
+        </a>
+        <figcaption>
+          {isEn
+            ? 'Every contour—brows, double-eyelid creases, upper/lower lids, pupils, alae, lips, and jaw—has stable IDs so humans and Agents reference the exact same millimeter.'
+            : '眉线、双眼皮、上下睑缘、瞳孔、鼻翼、唇缘与下颌线均有固定编号，人与 Agent 指向同一个三维坐标。'}
+        </figcaption>
+      </figure>
+
+      <figure class="proof">
+        <p class="proof-label flex items-center justify-between gap-2">
+          <span>{isEn ? 'Side Orthographic · Linked to the Same 3D Points' : '侧面正交视图 · 与正面共用同一套 3D 点'}</span>
+          <span class="text-[10px] font-mono text-vermilion">Y / Z AXIS</span>
+        </p>
+        <a href={media('head-align-side.webp')} target="_blank" rel="noopener noreferrer" aria-label={isEn ? 'Zoom side 136-point head-space map' : '放大查看侧面 136 点编号图'}>
+          <img
+            src={media('head-align-side.webp')}
+            width="1200"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt={isEn ? 'Side profile portrait overlaid with the exact same numbered 3D anchor IDs synced with the front view' : '虚拟人侧面参考图叠加同一套编号的三维空间红线锚点'}
+          />
+        </a>
+        <figcaption>
+          {isEn
+            ? 'Front locks X/Z while side locks Y/Z. Moving a single 3D anchor updates both orthographic curves live, immediately flagging any front-vs-side concept mismatch.'
+            : '正面校准左右与高度，侧面校准前后与高度；拖动任意编号点正侧两条红线同步更新，原画前后打架一眼现形。'}
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Real 3-Step Human-AI Callout Dialogue Timeline -->
+    <div class="timeline mt-7" aria-label={isEn ? 'Head-space alignment human-AI dialogue timeline' : '头模空间对齐人机点名对话时间线'}>
+      <section class="event inspect">
+        <div class="event-icon"><AgentFace mood="inspect" size={48} /></div>
+        <p class="event-time">
+          11:51 <span class="status inspect-status">{isEn ? '01 · Human calls out point IDs directly' : '01 · 人类看图直接“点名编号”'}</span>
+        </p>
+        <h3>
+          {isEn
+            ? '“#26 lip peak sits too low in profile; #16 & #17 need more points to trace the nose wings.”'
+            : '「26 号唇尖在侧脸偏低了；16、17 号鼻翼线点少了，勾不完整。」'}
+        </h3>
+        <p>
+          {isEn
+            ? 'Zero guesswork. The Agent zoomed into #26, measured a ~2 px vertical offset in profile, and noticed raising #26 alone flattened the front Cupid’s bow—so it produced a side-by-side comparison pairing #26 with #22, while adding 8 points around each nose wing (#16/#17) without breaking existing IDs.'
+            : '无需反复写抽象描述。Agent 直接定位 26 号测出侧面偏低约 2 像素，并在试调中发现单抬 26 号会把正面唇弓拉平，于是主动输出「只调 26 号 vs 联动微调 22 号」两版对照；同时在 16、17 号两侧各补 8 个点把鼻翼弧线勾全，且所有旧编号保持不变。'}
+        </p>
+        <div class="compare-inline">
+          <details class="evidence mt-3">
+            <summary>
+              {isEn
+                ? 'Inspect real #26 alone vs. #26 + #22 front-side balance comparison'
+                : '展开查看真实对照：只抬 26 号 vs 联动微调 22 号恢复唇弓'}
+            </summary>
+            <div class="grid sm:grid-cols-2 gap-3 mt-4">
+              <figure class="proof">
+                <p class="proof-label text-vermilion">{isEn ? 'Move #26 only (+1.65 px) · Front bow flattens' : '只上移 26 号（+1.65 px）· 正面唇弓变平'}</p>
+                <a href={media('head-align-lip-before.webp')} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={media('head-align-lip-before.webp')}
+                    width="960"
+                    height="651"
+                    loading="lazy"
+                    alt={isEn ? 'Close-up of lips after raising point 26 alone, flattening the left Cupid bow' : '仅上移 26 号点后的唇部特写，可见正面左侧唇弓变平'}
+                  />
+                </a>
+                <figcaption>{isEn ? 'Profile lip peak aligns, but single-point edit distorts the front lip curve.' : '侧面唇尖对准了，但单点拉高影响了正面唇弓弧度。'}</figcaption>
+              </figure>
+              <figure class="proof">
+                <p class="proof-label text-emerald-400">{isEn ? 'Co-tune #26 + #22 · Both views balanced' : '联动微调 26 + 22 号 · 正侧曲线同时贴合'}</p>
+                <a href={media('head-align-lip-after.webp')} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={media('head-align-lip-after.webp')}
+                    width="960"
+                    height="651"
+                    loading="lazy"
+                    alt={isEn ? 'Close-up of lips after co-tuning point 26 and point 22, restoring the Cupid bow' : '联动微调 26 号与 22 号后的唇部特写，恢复正面唇弓'}
+                  />
+                </a>
+                <figcaption>{isEn ? 'Restores the Cupid’s bow while keeping #23 and lip corners anchored.' : '恢复正面唇弓弧度，同时 23 号与双嘴角纹丝不动。'}</figcaption>
+              </figure>
+            </div>
+          </details>
         </div>
       </section>
+
+      <section class="event retry">
+        <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
+        <p class="event-time">
+          11:57 <span class="status retry-status">{isEn ? '02 · Agent granted point-adding authority & semantic tags' : '02 · 赋予补点权与解剖语义表'}</span>
+        </p>
+        <h3>
+          {isEn
+            ? '“Upper eyelid and crease are missing—you have authority to add points and store each anchor’s semantics.”'
+            : '「上眼睑和双眼皮还没打点——你有权自己补点，并记下每个点的部位语义。」'}
+        </h3>
+        <p>
+          {isEn
+            ? 'The Agent expanded the rig to 136 stable IDs—splitting upper lid opening, double-eyelid crease, lower lid, and pupil centers (#127/#128) with anatomical tags (region, left/right, source, fit eligibility) so gaze calibration never drags skin geometry.'
+            : 'Agent 沿用原有编号扩展至 136 个语义锚点，把上睑开合缘、双眼皮褶线、下睑缘与瞳孔中心（127/128 号）明确拆层并写入语义表（部位、左右、来源、是否参与形变），确保视线校准绝不误扯皮肤网格。'}
+        </p>
+        <div class="compare-inline">
+          <div class="grid sm:grid-cols-[0.82fr_1fr] gap-3 sm:gap-4 mt-4 items-center">
+            <figure class="proof">
+              <p class="proof-label">{isEn ? 'Close-Up · Eyelid, Crease & Pupil #128' : '眼部特写 · 眉线 / 双眼皮 / 上下睑 / 128 瞳孔'}</p>
+              <a href={media('head-align-eye.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('head-align-eye.webp')}
+                  width="873"
+                  height="896"
+                  loading="lazy"
+                  alt={isEn ? 'Macro view of numbered anchors around eyebrow, double eyelid crease, upper and lower lids, and pupil 128' : '眼部高倍特写：清晰区分眉线 44-47、双眼皮 104-110、上睑 40-42/93-96、下睑 31-39 与瞳孔中心 128'}
+                />
+              </a>
+            </figure>
+            <div class="rounded-xl hairline-all bg-void/55 p-4 space-y-2.5 text-xs sm:text-sm text-stone-muted leading-relaxed">
+              <p class="text-alabaster font-medium">
+                {isEn ? 'Why this beats prompt-only iteration:' : '为什么这套交互一眼就能看出效率差：'}
+              </p>
+              <ul class="list-disc pl-4 space-y-1.5">
+                <li>
+                  {isEn
+                    ? 'Zero spatial ambiguity: “move #13 nose tip 2 px left in front view” maps directly to 3D coordinates.'
+                    : '零空间歧义：「13 号鼻尖正面左移 2 像素」直接映射到三维坐标，人机共用同一套语言。'}
+                </li>
+                <li>
+                  {isEn
+                    ? 'Verified live 3D coupling: moving #13 in side view (+2 px up, −3 px left) shifted the front projection +1.85 px up; two undos restored both curves cleanly.'
+                    : '实测真三维联动：在 Blender 拖动 13 号鼻尖，侧面左移 3 px、上移 2 px 时，正面投影同步上移约 1.85 px，两次撤销精准归位。'}
+                </li>
+                <li>
+                  {isEn
+                    ? 'Human & Agent share one native Blender file—either side can drag pins or issue commands seamlessly.'
+                    : '人与 Agent 共享同一份原生 Blender 工程，人手拖点与 AI 调点无缝接力。'}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="event learn">
-        <div class="event-icon"><AgentFace mood="learn" size={48}/></div>
-        <p class="event-time">02:59 <span class="status learn-status">03 · 沉淀验收经验</span></p>
-        <h3>「以后不能只看场景变漂亮，还要验证状态与反馈。」</h3>
-        <p>验收文档增加同帧对照、提示合并、库存刻度及终局计分检查；核账脚本验证三类故障会被拒绝。</p>
+        <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
+        <p class="event-time">
+          12:03 <span class="status learn-status">{isEn ? '03 · Surface 2D conflicts & lock the ruler' : '03 · 前置暴露原画冲突，锁定拟合标尺'}</span>
+        </p>
+        <h3>
+          {isEn
+            ? '“Catch front-vs-side concept contradictions first; once the 136 anchors lock, fitting becomes deterministic.”'
+            : '「先把正侧原画打架的地方抓出来；136 个锚点一旦锁定，后续拟合就有客观标尺。」'}
+        </h3>
+        <p>
+          {isEn
+            ? 'Cross-view projection automatically flagged a 22.5 px front-vs-side conflict on #30 (lower lip vs. corner) and logged it for review rather than warping the face to appease one view. Once humans sign off on the 136-point spatial cage, downstream non-destructive fitting has an objective, measurable target.'
+            : '正侧反投影自动抓出 30 号点在正面贴下唇缘、侧面旧标靠近嘴角（相差约 22.5 像素）等冲突并写入待复核清单，避免为了迁就一边把脸拉歪。人工确认锁定这套 136 点空间标尺后，后续无损网格拟合才真正做到有据可依。'}
+        </p>
+      </section>
+    </div>
+
+    <p class="mt-5 text-xs text-stone-muted leading-relaxed">
+      {isEn
+        ? 'Note on scope: the underlying geometry uses standard multi-view orthographic projection / calibration principles (similar to mocap marker triangulation); the design contribution is turning it into a numbered, semantic human-AI collaboration interface for 3D character production. All reference portraits shown are synthetic virtual characters. Final mesh fitting, rigging, and animation checks remain downstream steps.'
+        : '边界说明：底层几何沿用多视角正交投影与标定原理（与动捕标记点三角化同源）；本案的创新点在于将其转化为带编号与解剖语义的人机协同交互界面。图中人物均为 AI 生成虚拟形象；当前展示的是空间校准阶段成果，基于确认版目标线的最终拟合、绑定与动态表情仍为后续验收环节。'}
+    </p>
+  </article>
+
+  <!-- 03 CausalStage Game Loop -->
+  <article id="game-loop" class="studio-card rounded-2xl p-5 sm:p-8">
+    <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">03 / CAUSALSTAGE · AI REALITY-SHOW UGC FRAMEWORK (UE 5.9)</p>
+    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
+      {isEn ? 'From Playable Greybox to a Reactive Mint Arena' : '从可玩的灰盒到实时反馈的铸金库'}
+    </h2>
+    <p class="text-sm text-stone-muted leading-relaxed mt-3">
+      {isEn
+        ? 'CausalStage lets multi-LLM digital humans compete, cooperate, and face real physical consequences in UE 5—creating unscripted AI reality-show drama while decoupling the shared stage base from individual show formats (Glass Bridge, Gold Haul, Livestream). Below is the Gold Haul show prototype iterating from greybox to reactive presentation.'
+        : 'CausalStage 是面向「AI 真人秀」的 UGC 框架：让多组不同大模型驱动的数字人在 UE 5 真实物理世界同台博弈，靠有限视野与真实后果自然长出戏剧张力；同时把舞台底座与具体节目解耦，已跑通玻璃桥、黄金搬运工、互动直播间三类节目。以下记录黄金搬运工从可玩灰盒到铸金库实机品质的 5 轮迭代。'}
+    </p>
+    <div class="timeline mt-6" aria-label={isEn ? 'CausalStage iteration timeline' : '游戏场景制作时间线'}>
+      <section class="event inspect">
+        <div class="event-icon"><AgentFace mood="inspect" size={48} /></div>
+        <p class="event-time">
+          {isEn ? '01:20 · Draft / 02:19 · Quality Target' : '01:20 · 初版 / 02:19 · 品质目标'}{' '}
+          <span class="status inspect-status">{isEn ? '01 · Standalone playtest surfaced issues' : '01 · 实机审核发现问题'}</span>
+        </p>
+        <h3>{isEn ? '“Rules run cleanly, but the arena and feedback need to read better.”' : '「规则能跑，场景与反馈还可以更好。」'}</h3>
+        <p>
+          {isEn
+            ? 'Starting from a working greybox with verified resource conservation, early standalone UE captures exposed typography overlap, vault readability gaps, and mesh/material tagging issues.'
+            : '以可运行灰盒为基线，开始真实场景品质迭代。早期独立 Game 实拍暴露字体、提示重叠、网格与材质标记问题。'}
+        </p>
+      </section>
+
+      <section class="event retry">
+        <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
+        <p class="event-time">
+          02:19 → 02:59 <span class="status retry-status">{isEn ? '02 · Five build-and-retest rounds' : '02 · 重新制作并复验'}</span>
+        </p>
+        <h3>{isEn ? '“Run every round live in UE, inspect the real frame, then refine.”' : '「每一轮都跑起来看，再根据结果继续改。」'}</h3>
+        <p>
+          {isEn
+            ? 'Five standalone UE builds in ~40 minutes: added 51 original Nanite meshes and upgraded lighting, materials, four-vault signage, and scoring telemetry—syncing vault door gauges directly to live inventory.'
+            : '五轮独立 Game，约 40 分钟。新增 51 个原创 Nanite 网格，并改进灯光、材质、四库标识与计分反馈。最终库门刻度与真实库存同步。'}
+        </p>
+        <div class="compare-inline">
+          <div class="mt-5 grid sm:grid-cols-2 gap-3 sm:gap-4">
+            <figure class="proof">
+              <p class="proof-label">{isEn ? '01:20:35 · Draft 1 / Match Second 6' : '01:20:35 · 初版 / 游戏第 6 秒'}</p>
+              <a href={media('game-gold-initial-06.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('game-gold-initial-06.webp')}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  alt={isEn ? 'Initial greybox with four vault bays, simple HUD, 3s countdown' : '初版灰盒，四库站点，简单计分HUD，比赛准备倒数3秒'}
+                />
+              </a>
+              <figcaption>{isEn ? 'Playable greybox baseline: four vaults, core scoring, and resources.' : '可运行功能灰盒：四座库位、基本计分和资源。'}</figcaption>
+            </figure>
+            <figure class="proof">
+              <p class="proof-label text-emerald-400">{isEn ? '02:57:03 · Round 5 / Match Second 6' : '02:57:03 · 第五轮 / 游戏第 6 秒'}</p>
+              <a href={media('game-gold-final-06.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('game-gold-final-06.webp')}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  alt={isEn ? 'Round 5 match start with custom mint geometry, circular vault doors, lighting and materials' : '第五轮实际比赛准备倒数3秒，新增铸金库几何、环形库门、灯光与材质'}
+                />
+              </a>
+              <figcaption>{isEn ? 'Same frame timestamp: custom arena, four-vault signage, and reactive vault gauges.' : '同帧位：原创场景、四库标识、计分和库门的实时反馈。'}</figcaption>
+            </figure>
+          </div>
+          <details class="evidence mt-4">
+            <summary>{isEn ? 'Compare matched mid-match frames · Inventory & UI feedback' : '查看后续同帧对照 · 库存与 UI 实时反馈'}</summary>
+            <div class="grid sm:grid-cols-2 gap-3 mt-4">
+              <figure class="proof">
+                <p class="proof-label">{isEn ? 'Draft 1 · Second 87' : '初版 · 游戏第 87 秒'}</p>
+                <a href={media('game-gold-initial-87.webp')} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={media('game-gold-initial-87.webp')}
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    alt={isEn ? 'Draft 1 at 87s: center mine empty, vaults B and C tied' : '初版第87秒，B C并列，中央矿区空'}
+                  />
+                </a>
+                <figcaption>{isEn ? 'Center mine at 0, B & C tied; early HUD and prompt layout.' : '中央矿区 0，B、C 并列；旧版提示与功能布局。'}</figcaption>
+              </figure>
+              <figure class="proof">
+                <p class="proof-label text-emerald-400">{isEn ? 'Round 5 · Second 87' : '第五轮 · 游戏第 87 秒'}</p>
+                <a href={media('game-gold-final-87.webp')} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={media('game-gold-final-87.webp')}
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    alt={isEn ? 'Round 5 at 87s: center mine depleted, vault gauge dark, B & C tied with C deposit callout' : '第五轮第87秒，中央矿区空，库门刻度全暗，两库并列和入库提示'}
+                  />
+                </a>
+                <figcaption>{isEn ? 'Ring lights reflect depleted mine; B & C tied with live deposit callout on Vault C.' : '灯环响应矿区耗尽，B、C 并列，C 库入账提示可见。'}</figcaption>
+              </figure>
+            </div>
+            <figure class="proof mt-3">
+              <p class="proof-label">{isEn ? 'Round 5 · Second 12' : '第五轮 · 游戏第 12 秒'}</p>
+              <a href={media('game-gold-final-12.webp')} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={media('game-gold-final-12.webp')}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  alt={isEn ? 'Second 12 live frame showing two agents picking up gold simultaneously with merged -2 callout' : '第12秒两人从中央同时取件的实机画面'}
+                />
+              </a>
+              <figcaption>{isEn ? 'Simultaneous dual pickup merges into −2 while inventory updates to 18, matching the audit log.' : '两人同时取件，提示合并为 −2，库存显示 18。对应独立对账记录。'}</figcaption>
+            </figure>
+          </details>
+        </div>
+      </section>
+
+      <section class="event learn">
+        <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
+        <p class="event-time">
+          02:59 <span class="status learn-status">{isEn ? '03 · Verification rules codified' : '03 · 沉淀验收经验'}</span>
+        </p>
+        <h3>{isEn ? '“Visual polish isn’t enough—always verify game state and telemetry sync.”' : '「以后不能只看场景变漂亮，还要验证状态与反馈。」'}</h3>
+        <p>
+          {isEn
+            ? 'Validation specs added matched-frame comparison, merged delta callouts, gauge-to-inventory sync, and end-state scoring checks; audit scripts verify three injected fault classes fail deterministically.'
+            : '验收文档增加同帧对照、提示合并、库存刻度及终局计分检查；核账脚本验证三类故障会被拒绝。'}
+        </p>
         <details class="evidence mt-3">
-          <summary>查看实机验收与工程核账记录</summary>
+          <summary>{isEn ? 'Inspect standalone verification & ledger audit record' : '查看实机验收与工程核账记录'}</summary>
           <ul class="list-disc pl-5 mt-3 text-sm text-stone-muted leading-relaxed space-y-2">
-            <li>固定输入复现同一帧位：检查四库标识、角色轮廓、交接数字与重叠提示。</li>
-            <li>库门刻度与真实库存对应；同站同时交接合并提示，正反交接不相抵消，终局不计在途积分。</li>
-            <li>核账脚本分别验证错刻度、错帧位、缺材质标记三类故障会被拒绝。113 次交接、38 次跨库取出；库内 17 + 手持 3 + 矿区 0 = 20，资源守恒。</li>
+            <li>
+              {isEn
+                ? 'Deterministic input replays exact timestamps to check vault signage, character silhouettes, transfer callouts, and zero overlapping HUD hints.'
+                : '固定输入复现同一帧位：检查四库标识、角色轮廓、交接数字与重叠提示。'}
+            </li>
+            <li>
+              {isEn
+                ? 'Vault door gauges track live inventory; simultaneous same-bay actions merge cleanly without cancelling opposite transfers, and in-transit items never inflate final scores.'
+                : '库门刻度与真实库存对应；同站同时交接合并提示，正反交接不相抵消，终局不计在途积分。'}
+            </li>
+            <li>
+              {isEn
+                ? 'Audit script verifies wrong gauge, wrong timestamp, and missing material tags are rejected. 113 transfers, 38 cross-vault raids; 17 vaulted + 3 carried + 0 mine = 20 conserved.'
+                : '核账脚本分别验证错刻度、错帧位、缺材质标记三类故障会被拒绝。113 次交接、38 次跨库取出；库内 17 + 手持 3 + 矿区 0 = 20，资源守恒。'}
+            </li>
           </ul>
-          <p class="text-xs text-stone-muted leading-relaxed mt-3">依据实际 Git 验收文档 GOLD_HAUL 与实机报告（b7f6b20，回合 E4273AAA），报告生成 02:59:17。固定输入复验不代表真实模型长期策略、商业发行性能或 3A 品质已通过终审。</p>
+          <p class="text-xs text-stone-muted leading-relaxed mt-3">
+            {isEn
+              ? 'Grounded in Git validation spec GOLD_HAUL and match report (commit b7f6b20, round E4273AAA, 02:59:17). Deterministic replay does not claim commercial shipping performance or final live-LLM entertainment tuning.'
+              : '依据实际 Git 验收文档 GOLD_HAUL 与实机报告（b7f6b20，回合 E4273AAA），报告生成 02:59:17。固定输入复验不代表真实模型长期策略、商业发行性能或 3A 品质已通过终审。'}
+          </p>
         </details>
       </section>
     </div>
-    <p class="mt-5 text-xs text-stone-muted">因果舞台独立开发，经验记录于其自身验证规范，不是 Nano Studio 中已登记的正式 Task。</p>
+    <p class="mt-5 text-xs text-stone-muted">
+      {isEn
+        ? 'CausalStage is developed independently with its own verification specs, separate from formal registered Nano Studio tasks.'
+        : '因果舞台独立开发，经验记录于其自身验证规范，不是 Nano Studio 中已登记的正式 Task。'}
+    </p>
   </article>
-  <p class="mt-8 text-xs text-stone-muted leading-relaxed">时间取自 2026-12-23 的实际任务、文件与运行报告。Agent 表情与第一人称短句是为了帮助阅读的示意，不是逐字原始日志。这里的能力积累来自可复用的 Skill 和验证规则，并非重新训练模型。</p>
+
+  <p class="mt-8 text-xs text-stone-muted leading-relaxed">
+    {isEn
+      ? 'Timestamps come from real tasks, files, and run reports on 2026-12-23 and 2026-12-24. Agent icons and first-person lines summarize steps for readability rather than verbatim raw logs. Capability grows through reusable Skills, interfaces, and validation rules—not model retraining.'
+      : '时间取自 2026-12-23 与 2026-12-24 的实际任务、文件与运行报告。Agent 表情与第一人称短句是为了帮助阅读的示意，不是逐字原始日志。这里的能力积累来自可复用的交互界面、Skill 和验证规则，并非重新训练模型。'}
+  </p>
+
   <details class="evidence mt-4">
-    <summary>展开其他阶段成果、原始影片示例与工程统计</summary>
-    <PracticeArchive />
+    <summary>{isEn ? 'Expand additional run records, raw video samples & engineering stats' : '展开其他阶段成果、原始影片示例与工程统计'}</summary>
+    <PracticeArchive lang={lang} />
   </details>
-  <a href={base+'/nano-studio/'} class="inline-flex items-center gap-2 mt-6 py-3 text-sm text-alabaster hover:text-vermilion">回到 Nano Studio 理念 <ArrowUpRight class="size-4 text-vermilion"/></a>
+
+  <a href={nanoHref} class="inline-flex items-center gap-2 mt-6 py-3 text-sm text-alabaster hover:text-vermilion">
+    {isEn ? 'Back to Nano Studio Design Philosophy' : '回到 Nano Studio 理念'}
+    <ArrowUpRight class="size-4 text-vermilion" />
+  </a>
 </section>
 
 <style>
-  #film-loop, #game-loop {scroll-margin-top: 7rem;}
-  .jump-link {display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .85rem;border:1px solid rgba(244,244,240,.18);color:var(--color-alabaster);border-radius:999px;}
-  .timeline {border-left:1px solid rgba(244,244,240,.18);margin-left:1.45rem;padding-left:2.15rem;display:grid;gap:1.9rem;}
-  .event {position:relative;min-width:0;}
-  .event-icon {position:absolute;left:calc(-2.15rem - 25px);top:-.15rem;background:#151519;border-radius:17px;}
-  .event-time {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem;font-family:var(--font-mono);font-size:.9rem;color:var(--color-alabaster);font-weight:500;}
-  .status {padding:.25rem .5rem;border-radius:999px;font-family:var(--font-sans);font-size:.68rem;font-weight:500;line-height:1.35;}
-  .inspect-status {background:#ff776d16;color:#ff9288;}
-  .retry-status {background:#63d9a516;color:#77e2b5;}
-  .learn-status {background:#a1b9ff16;color:#b6c8ff;}
-  .event h3 {color:var(--color-alabaster);font-size:1.05rem;line-height:1.45;font-weight:500;margin-top:.4rem;}
-  .event > p:not(.event-time) {font-size:.85rem;line-height:1.65;color:var(--color-stone-muted);margin-top:.4rem;}
-  .compare-inline {margin-top:.9rem;}
-  @media(max-width:479px) {
-    .timeline {margin-left:1.45rem;padding-left:1.6rem;}
-    .event-icon {left:calc(-1.6rem - 25px);}
-    .compare-inline {margin-left:-2.95rem;}
+  #film-loop,
+  #head-loop,
+  #game-loop {
+    scroll-margin-top: 7rem;
   }
-  .evidence {border:1px solid rgba(244,244,240,.12);border-radius:.75rem;padding:.9rem;background:rgba(9,9,11,.25);}
-  .evidence summary {cursor:pointer;font-weight:500;font-size:.85rem;color:var(--color-alabaster);line-height:1.5;}
-  .proof {border:1px solid rgba(244,244,240,.12);border-radius:.75rem;overflow:hidden;background:rgba(9,9,11,.55);}
-  .proof-label {font-size:.75rem;font-weight:500;color:var(--color-alabaster);padding:.8rem;}
-  .proof a,.proof img {display:block;width:100%;}
-  .proof figcaption {font-size:.75rem;color:var(--color-stone-muted);padding:.8rem;line-height:1.5;}
-  @media(min-width:768px) {#film-loop,#game-loop{scroll-margin-top:4.5rem}.timeline{padding-left:2.45rem;}.event-icon{left:calc(-2.45rem - 25px);}}
+  .jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid rgba(244, 244, 240, 0.18);
+    color: var(--color-alabaster);
+    border-radius: 999px;
+  }
+  .timeline {
+    border-left: 1px solid rgba(244, 244, 240, 0.18);
+    margin-left: 1.45rem;
+    padding-left: 2.15rem;
+    display: grid;
+    gap: 1.9rem;
+  }
+  .event {
+    position: relative;
+    min-width: 0;
+  }
+  .event-icon {
+    position: absolute;
+    left: calc(-2.15rem - 25px);
+    top: -0.15rem;
+    background: #151519;
+    border-radius: 17px;
+  }
+  .event-time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--color-alabaster);
+    font-weight: 500;
+  }
+  .status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .inspect-status {
+    background: #ff776d16;
+    color: #ff9288;
+  }
+  .retry-status {
+    background: #63d9a516;
+    color: #77e2b5;
+  }
+  .learn-status {
+    background: #a1b9ff16;
+    color: #b6c8ff;
+  }
+  .event h3 {
+    color: var(--color-alabaster);
+    font-size: 1.05rem;
+    line-height: 1.45;
+    font-weight: 500;
+    margin-top: 0.4rem;
+  }
+  .event > p:not(.event-time) {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--color-stone-muted);
+    margin-top: 0.4rem;
+  }
+  .compare-inline {
+    margin-top: 0.9rem;
+  }
+  @media (max-width: 479px) {
+    .timeline {
+      margin-left: 1.45rem;
+      padding-left: 1.6rem;
+    }
+    .event-icon {
+      left: calc(-1.6rem - 25px);
+    }
+    .compare-inline {
+      margin-left: -2.95rem;
+    }
+  }
+  .evidence {
+    border: 1px solid rgba(244, 244, 240, 0.12);
+    border-radius: 0.75rem;
+    padding: 0.9rem;
+    background: rgba(9, 9, 11, 0.25);
+  }
+  .evidence summary {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--color-alabaster);
+    line-height: 1.5;
+  }
+  .proof {
+    border: 1px solid rgba(244, 244, 240, 0.12);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: rgba(9, 9, 11, 0.55);
+  }
+  .proof-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-alabaster);
+    padding: 0.8rem;
+  }
+  .proof a,
+  .proof img {
+    display: block;
+    width: 100%;
+  }
+  .proof figcaption {
+    font-size: 0.75rem;
+    color: var(--color-stone-muted);
+    padding: 0.8rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 768px) {
+    #film-loop,
+    #head-loop,
+    #game-loop {
+      scroll-margin-top: 4.5rem;
+    }
+    .timeline {
+      padding-left: 2.45rem;
+    }
+    .event-icon {
+      left: calc(-2.45rem - 25px);
+    }
+  }
 </style>

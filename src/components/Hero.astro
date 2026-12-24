@@ -1,6 +1,6 @@
 ---
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
-import { heroStats, siteMeta } from '../data/portfolio';
+import { getPortfolio, localizePath, type Locale } from '../data/portfolio';
 
 interface HeroBgMedia {
   src: string;
@@ -12,15 +12,19 @@ interface HeroBgMedia {
 
 interface Props {
   bgMedia: HeroBgMedia;
+  lang?: Locale;
 }
 
-const { bgMedia } = Astro.props;
+const { bgMedia, lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const { heroStats, siteMeta } = getPortfolio(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nanoHref = localizePath(base, lang, '/nano-studio/');
 ---
 
 <section
   id="hero"
-  aria-label="个人作品集首屏"
+  aria-label={isEn ? 'Portfolio hero' : '个人作品集首屏'}
   class="relative min-h-[min(76svh,700px)] lg:min-h-[min(86svh,760px)] flex flex-col justify-between overflow-hidden bg-void pt-32 md:pt-28 pb-8 sm:pb-12"
 >
   <!-- Atmospheric Architectural Studio Backdrop -->
@@ -31,15 +35,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       sizes={bgMedia.sizes}
       width={bgMedia.width}
       height={bgMedia.height}
-      alt="暗调混凝土与暖光束建筑工作室空间"
+      alt={isEn ? 'Dark concrete architectural studio backdrop with warm light beam' : '暗调混凝土与暖光束建筑工作室空间'}
       loading="eager"
       decoding="async"
       fetchpriority="high"
       class="w-full h-full object-cover object-[66%_center] md:object-center opacity-75 sm:opacity-85"
     />
-    <!-- Vertical dark fade for mobile & bottom seamless transition -->
     <div class="absolute inset-0 bg-gradient-to-b from-void/80 via-void/35 to-void"></div>
-    <!-- Horizontal readability scrim on left for editorial display typography -->
     <div class="absolute inset-0 bg-gradient-to-r from-void/90 via-void/65 sm:via-void/50 to-void/25 sm:to-transparent"></div>
   </div>
 
@@ -52,11 +54,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </p>
 
       <h1 class="editorial-display">
-        周笑宇<span class="editorial-serif-accent font-normal block text-[clamp(1.65rem,5.2vw,3.5rem)] leading-tight">Senior Technical Designer</span>
+        {siteMeta.name}
+        <span class="editorial-serif-accent font-normal block text-[clamp(1.65rem,5.2vw,3.5rem)] leading-tight">
+          Senior Technical Designer
+        </span>
       </h1>
 
       <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed">
-        资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统、研发工具链和生产级 AI Agent 落地。
+        {isEn
+          ? 'Senior Technical Game Designer with a software engineering background and 16+ years in game development across Tencent, ByteDance, Moonton, and Wuduan—focused on gameplay systems, UGC frameworks, production toolchains, and real-world AI Agent workflows.'
+          : '资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统架构、UGC 玩法框架、研发工具链与生产级 AI Agent 落地。'}
       </p>
 
       <div class="no-print mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
@@ -64,17 +71,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           href="#works"
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-void hover:bg-white transition-colors"
         >
-          <span>查看已验证商业成果</span>
+          <span>{isEn ? 'Commercial Results' : '查看已验证商业成果'}</span>
           <ArrowDown class="w-3.5 h-3.5" />
         </a>
         <a
-          href={base + '/nano-studio/'}
+          href={nanoHref}
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono tracking-wider hairline-all bg-void/55 backdrop-blur-sm text-alabaster hover:border-white/35 transition-colors"
         >
-          <span>探索 Nano Studio</span>
+          <span>{isEn ? 'Explore Nano Studio' : '探索 Nano Studio'}</span>
           <ArrowUpRight class="w-3.5 h-3.5 text-vermilion" />
         </a>
-        <a href="https://github.com/crossagent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-alabaster hover:text-vermilion py-2">GitHub <ArrowUpRight class="size-3.5"/></a>
+        <a
+          href="https://github.com/crossagent"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-sm text-alabaster hover:text-vermilion py-2"
+        >
+          GitHub <ArrowUpRight class="size-3.5" />
+        </a>
       </div>
     </div>
   </div>
