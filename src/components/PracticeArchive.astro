@@ -87,9 +87,9 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
           : 'CausalStage（因果舞台）是面向「AI 真人秀」的 UGC 框架：让多组大模型数字人在 UE 5 权威物理世界中靠有限视野与真实后果自然博弈，而非脚本写死剧情；同时把通用舞台底座与具体节目规则、设备、导播解耦，让创作者像搭积木一样扩展玻璃桥、黄金搬运工、互动直播间等不同节目形态。'}
       </p>
       <dl class="nano-metrics mt-5 grid grid-cols-3 hairline-all rounded-xl overflow-hidden">
-        <div><dt>{isEn ? 'Quality Rounds' : '品质迭代'}</dt><dd>5<span>{isEn ? ' rounds' : ' 轮'}</span></dd></div>
-        <div><dt>{isEn ? 'Original Nanite Meshes' : '原创 Nanite 网格'}</dt><dd>51<span>{isEn ? ' assets' : ' 个'}</span></dd></div>
-        <div><dt>{isEn ? 'Resource Transfers / Match' : '单局资源交接'}</dt><dd>113<span>{isEn ? ' ops' : ' 次'}</span></dd></div>
+        <div><dt>{isEn ? 'Show Formats' : '已跑通节目'}</dt><dd>3<span>{isEn ? ' shows' : ' 档'}</span></dd></div>
+        <div><dt>{isEn ? 'Contestants / Match' : '同台数字人'}</dt><dd>4<span>{isEn ? ' agents' : ' 位'}</span></dd></div>
+        <div><dt>{isEn ? 'Automated Tests' : '工程回归测试'}</dt><dd>650<span>+</span></dd></div>
       </dl>
       <figure class="mt-6">
         <a href={media('game-opening.webp')} target="_blank" rel="noopener noreferrer">
@@ -144,12 +144,12 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
       <div class="grid md:grid-cols-[1fr_1fr] gap-4 mt-6 rounded-xl bg-void/55 hairline-all p-4">
         <div>
           <p class="text-sm text-alabaster flex items-center gap-2 font-medium">
-            <CheckCircle2 class="size-4 text-vermilion" /> {isEn ? 'Autonomous Iteration' : '自主迭代'}
+            <CheckCircle2 class="size-4 text-vermilion" /> {isEn ? 'Modular UGC Show Assembly' : 'UGC 积木化拼装新节目'}
           </p>
           <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-2">
             {isEn
-              ? '00:56–01:23 established Gold Haul rules; 02:19–03:00 completed five consecutive rebuilds of arena geometry, lighting, interactive feedback, and scoring through live match tests.'
-              : '00:56–01:23 跑通黄金搬运规则；02:19–03:00 接受品质迭代目标后，连续五轮重建场景、打光、交互反馈和计分，完成比赛实测。'}
+              ? 'Creators plug in stage props, scoring rules, contestant lineups, and roundtable / director switches without rebuilding the underlying UE runtime.'
+              : '将通用舞台底座与具体节目解耦：创作者只需组合场地机关、胜负规则、参赛阵容与圆桌/导播开关，即可快速扩展新节目形态。'}
           </p>
         </div>
         <div>

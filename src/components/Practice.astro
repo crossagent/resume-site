@@ -1,7 +1,6 @@
 ---
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import PracticeArchive from './PracticeArchive.astro';
-import AgentFace from './AgentFace.astro';
 import HeadReviewStage from './HeadReviewStage.astro';
 import { localizePath, type Locale } from '../data/portfolio';
 
@@ -28,8 +27,8 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
     </h1>
     <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">
       {isEn
-        ? 'Two real production showcases matching my independent research: Nano Studio’s UE digital human generation (AI-native spatial anchor collaboration & final textured results) and CausalStage’s 5-round UE 5.9 playtest iterations.'
-        : '两大与个人独立研究一一对应的真实实践成果：Nano Studio 的 UE 数字人生成（AI 原生空间标点协作方案与最终还原效果），以及 CausalStage（AI 真人秀 UGC 框架）在 UE 5.9 中的 5 轮实机迭代。'}
+        ? 'Two real production showcases from my independent research: UE digital human generation (AI-native spatial alignment & output) and CausalStage (AI reality-show arena & UGC framework).'
+        : '两大个人独立研究的实机成果：Nano Studio 的 UE 数字人生成，以及 CausalStage 的 AI 真人秀场与 UGC 舞台。'}
     </p>
     <div class="mt-5 flex flex-wrap gap-2.5 text-xs sm:text-sm">
       <a href="#head-loop" class="jump-link">
@@ -37,7 +36,7 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
         <ArrowDown class="size-3.5 text-vermilion" />
       </a>
       <a href="#game-loop" class="jump-link">
-        {isEn ? '02 · CausalStage AI Reality-Show (UE 5.9)' : '02 · CausalStage AI 真人秀（UE 5.9）'}
+        {isEn ? '02 · CausalStage AI Reality-Show' : '02 · CausalStage AI 真人秀场'}
         <ArrowDown class="size-3.5 text-vermilion" />
       </a>
     </div>
@@ -88,172 +87,132 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
     </p>
   </article>
 
-  <!-- 02 CausalStage Game Loop -->
+  <!-- 02 CausalStage AI Reality-Show Arena & UGC -->
   <article id="game-loop" class="studio-card rounded-xl p-5 sm:p-9">
-    <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · AI REALITY-SHOW UGC FRAMEWORK (UE 5.9)</p>
-    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
-      {isEn ? 'From Playable Greybox to a Reactive Mint Arena' : '从可玩的灰盒到实时反馈的铸金库'}
-    </h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3">
-      {isEn
-        ? 'CausalStage lets multi-LLM digital humans compete, cooperate, and face real physical consequences in UE 5—creating unscripted AI reality-show drama while decoupling the shared stage base from individual show formats (Glass Bridge, Gold Haul, Livestream). Below is the Gold Haul show prototype iterating from greybox to reactive presentation.'
-        : 'CausalStage 是面向「AI 真人秀」的 UGC 框架：让多组不同大模型驱动的数字人在 UE 5 真实物理世界同台博弈，靠有限视野与真实后果自然长出戏剧张力；同时把舞台底座与具体节目解耦，已跑通玻璃桥、黄金搬运工、互动直播间三类节目。以下记录黄金搬运工从可玩灰盒到铸金库实机品质的 5 轮迭代。'}
-    </p>
-    <div class="timeline mt-6" aria-label={isEn ? 'CausalStage iteration timeline' : '游戏场景制作时间线'}>
-      <section class="event inspect">
-        <div class="event-icon"><AgentFace mood="inspect" size={48} /></div>
-        <p class="event-time">
-          {isEn ? '01:20 · Draft / 02:19 · Quality Target' : '01:20 · 初版 / 02:19 · 品质目标'}{' '}
-          <span class="status inspect-status">{isEn ? '01 · Standalone playtest surfaced issues' : '01 · 实机审核发现问题'}</span>
-        </p>
-        <h3>{isEn ? '“Rules run cleanly, but the arena and feedback need to read better.”' : '「规则能跑，场景与反馈还可以更好。」'}</h3>
-        <p>
-          {isEn
-            ? 'Starting from a working greybox with verified resource conservation, early standalone UE captures exposed typography overlap, vault readability gaps, and mesh/material tagging issues.'
-            : '以可运行灰盒为基线，开始真实场景品质迭代。早期独立 Game 实拍暴露字体、提示重叠、网格与材质标记问题。'}
-        </p>
-      </section>
-
-      <section class="event retry">
-        <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
-        <p class="event-time">
-          02:19 → 02:59 <span class="status retry-status">{isEn ? '02 · Five build-and-retest rounds' : '02 · 重新制作并复验'}</span>
-        </p>
-        <h3>{isEn ? '“Run every round live in UE, inspect the real frame, then refine.”' : '「每一轮都跑起来看，再根据结果继续改。」'}</h3>
-        <p>
-          {isEn
-            ? 'Five standalone UE builds in ~40 minutes: added 51 original Nanite meshes and upgraded lighting, materials, four-vault signage, and scoring telemetry—syncing vault door gauges directly to live inventory.'
-            : '五轮独立 Game，约 40 分钟。新增 51 个原创 Nanite 网格，并改进灯光、材质、四库标识与计分反馈。最终库门刻度与真实库存同步。'}
-        </p>
-        <div class="compare-inline">
-          <div class="mt-5 grid sm:grid-cols-2 gap-3 sm:gap-4">
-            <figure class="proof">
-              <p class="proof-label">{isEn ? '01:20:35 · Draft 1 / Match Second 6' : '01:20:35 · 初版 / 游戏第 6 秒'}</p>
-              <a href={media('game-gold-initial-06.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('game-gold-initial-06.webp')}
-                  width="1600"
-                  height="900"
-                  loading="lazy"
-                  alt={isEn ? 'Initial greybox with four vault bays, simple HUD, 3s countdown' : '初版灰盒，四库站点，简单计分HUD，比赛准备倒数3秒'}
-                />
-              </a>
-              <figcaption>{isEn ? 'Playable greybox baseline: four vaults, core scoring, and resources.' : '可运行功能灰盒：四座库位、基本计分和资源。'}</figcaption>
-            </figure>
-            <figure class="proof">
-              <p class="proof-label text-emerald-400">{isEn ? '02:57:03 · Round 5 / Match Second 6' : '02:57:03 · 第五轮 / 游戏第 6 秒'}</p>
-              <a href={media('game-gold-final-06.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('game-gold-final-06.webp')}
-                  width="1600"
-                  height="900"
-                  loading="lazy"
-                  alt={isEn ? 'Round 5 match start with custom mint geometry, circular vault doors, lighting and materials' : '第五轮实际比赛准备倒数3秒，新增铸金库几何、环形库门、灯光与材质'}
-                />
-              </a>
-              <figcaption>{isEn ? 'Same frame timestamp: custom arena, four-vault signage, and reactive vault gauges.' : '同帧位：原创场景、四库标识、计分和库门的实时反馈。'}</figcaption>
-            </figure>
-          </div>
-          <details class="evidence mt-4">
-            <summary>{isEn ? 'Compare matched mid-match frames · Inventory & UI feedback' : '查看后续同帧对照 · 库存与 UI 实时反馈'}</summary>
-            <div class="grid sm:grid-cols-2 gap-3 mt-4">
-              <figure class="proof">
-                <p class="proof-label">{isEn ? 'Draft 1 · Second 87' : '初版 · 游戏第 87 秒'}</p>
-                <a href={media('game-gold-initial-87.webp')} target="_blank" rel="noopener noreferrer">
-                  <img
-                    src={media('game-gold-initial-87.webp')}
-                    width="1600"
-                    height="900"
-                    loading="lazy"
-                    alt={isEn ? 'Draft 1 at 87s: center mine empty, vaults B and C tied' : '初版第87秒，B C并列，中央矿区空'}
-                  />
-                </a>
-                <figcaption>{isEn ? 'Center mine at 0, B & C tied; early HUD and prompt layout.' : '中央矿区 0，B、C 并列；旧版提示与功能布局。'}</figcaption>
-              </figure>
-              <figure class="proof">
-                <p class="proof-label text-emerald-400">{isEn ? 'Round 5 · Second 87' : '第五轮 · 游戏第 87 秒'}</p>
-                <a href={media('game-gold-final-87.webp')} target="_blank" rel="noopener noreferrer">
-                  <img
-                    src={media('game-gold-final-87.webp')}
-                    width="1600"
-                    height="900"
-                    loading="lazy"
-                    alt={isEn ? 'Round 5 at 87s: center mine depleted, vault gauge dark, B & C tied with C deposit callout' : '第五轮第87秒，中央矿区空，库门刻度全暗，两库并列和入库提示'}
-                  />
-                </a>
-                <figcaption>{isEn ? 'Ring lights reflect depleted mine; B & C tied with live deposit callout on Vault C.' : '灯环响应矿区耗尽，B、C 并列，C 库入账提示可见。'}</figcaption>
-              </figure>
-            </div>
-            <figure class="proof mt-3">
-              <p class="proof-label">{isEn ? 'Round 5 · Second 12' : '第五轮 · 游戏第 12 秒'}</p>
-              <a href={media('game-gold-final-12.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('game-gold-final-12.webp')}
-                  width="1600"
-                  height="900"
-                  loading="lazy"
-                  alt={isEn ? 'Second 12 live frame showing two agents picking up gold simultaneously with merged -2 callout' : '第12秒两人从中央同时取件的实机画面'}
-                />
-              </a>
-              <figcaption>{isEn ? 'Simultaneous dual pickup merges into −2 while inventory updates to 18, matching the audit log.' : '两人同时取件，提示合并为 −2，库存显示 18。对应独立对账记录。'}</figcaption>
-            </figure>
-          </details>
-        </div>
-      </section>
-
-      <section class="event learn">
-        <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
-        <p class="event-time">
-          02:59 <span class="status learn-status">{isEn ? '03 · Verification rules codified' : '03 · 沉淀验收经验'}</span>
-        </p>
-        <h3>{isEn ? '“Visual polish isn’t enough—always verify game state and telemetry sync.”' : '「以后不能只看场景变漂亮，还要验证状态与反馈。」'}</h3>
-        <p>
-          {isEn
-            ? 'Validation specs added matched-frame comparison, merged delta callouts, gauge-to-inventory sync, and end-state scoring checks; audit scripts verify three injected fault classes fail deterministically.'
-            : '验收文档增加同帧对照、提示合并、库存刻度及终局计分检查；核账脚本验证三类故障会被拒绝。'}
-        </p>
-        <details class="evidence mt-3">
-          <summary>{isEn ? 'Inspect standalone verification & ledger audit record' : '查看实机验收与工程核账记录'}</summary>
-          <ul class="list-disc pl-5 mt-3 text-sm text-stone-muted leading-relaxed space-y-2">
-            <li>
-              {isEn
-                ? 'Deterministic input replays exact timestamps to check vault signage, character silhouettes, transfer callouts, and zero overlapping HUD hints.'
-                : '固定输入复现同一帧位：检查四库标识、角色轮廓、交接数字与重叠提示。'}
-            </li>
-            <li>
-              {isEn
-                ? 'Vault door gauges track live inventory; simultaneous same-bay actions merge cleanly without cancelling opposite transfers, and in-transit items never inflate final scores.'
-                : '库门刻度与真实库存对应；同站同时交接合并提示，正反交接不相抵消，终局不计在途积分。'}
-            </li>
-            <li>
-              {isEn
-                ? 'Audit script verifies wrong gauge, wrong timestamp, and missing material tags are rejected. 113 transfers, 38 cross-vault raids; 17 vaulted + 3 carried + 0 mine = 20 conserved.'
-                : '核账脚本分别验证错刻度、错帧位、缺材质标记三类故障会被拒绝。113 次交接、38 次跨库取出；库内 17 + 手持 3 + 矿区 0 = 20，资源守恒。'}
-            </li>
-          </ul>
-          <p class="text-xs text-stone-muted leading-relaxed mt-3">
-            {isEn
-              ? 'Grounded in Git validation spec GOLD_HAUL and match report (commit b7f6b20, round E4273AAA, 02:59:17). Deterministic replay does not claim commercial shipping performance or final live-LLM entertainment tuning.'
-              : '依据实际 Git 验收文档 GOLD_HAUL 与实机报告（b7f6b20，回合 E4273AAA），报告生成 02:59:17。固定输入复验不代表真实模型长期策略、商业发行性能或 3A 品质已通过终审。'}
-          </p>
-        </details>
-      </section>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · AI REALITY-SHOW UGC (UE 5.9)</p>
+      <span class="text-xs font-mono text-stone-muted">
+        {isEn ? 'Live UE 5.9 Captures' : 'UE 5.9 实机录制'}
+      </span>
     </div>
+    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
+      {isEn ? 'CausalStage: AI Reality-Show Arena & UGC Stage' : 'CausalStage：AI 真人秀场与 UGC 舞台'}
+    </h2>
+    <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
+      {isEn
+        ? 'Not scripted NPC theatre and not text-only chatroom roleplay—CausalStage puts multi-LLM digital humans inside an authoritative UE 5 physics arena where limited vision, scarce resources, and real physical consequences naturally spark strategy talks, alliances, betrayal, and live execution. Because the shared stage base is decoupled from show rules, creators can assemble new show formats (Gold Heist, Glass Bridge, Twin Room) like building blocks.'
+        : '不是写死台词的 NPC 表演，也不是纯文字聊天室游戏——CausalStage 把不同大模型驱动的数字人放进 UE 5 权威物理舞台，靠局部视野、稀缺资源与真实后果自然长出策略试探、结盟、背叛与临场执行。同时将通用舞台底座与具体节目解耦，创作者可以像搭积木一样组合黄金大劫案、玻璃桥、双人密室等新关卡。'}
+    </p>
+
+    <!-- 4-Step Live Show Flow -->
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+      <li class="rounded-xl hairline-all bg-void/55 p-3.5">
+        <p class="text-[10px] font-mono text-vermilion">01 · {isEn ? 'OPENING STRATEGY' : '开盘策略讨论'}</p>
+        <p class="text-sm text-alabaster font-medium mt-1">{isEn ? 'Speak, probe & align' : '带记忆开场与试探'}</p>
+        <p class="text-xs text-stone-muted leading-relaxed mt-1">
+          {isEn
+            ? 'Contestants bring past-match memories into pre-game talks, signaling intent and testing alliances.'
+            : '选手带着过往参赛记忆开场发言，公开试探立场、抛出稳健或激进策略。'}
+        </p>
+      </li>
+      <li class="rounded-xl hairline-all bg-void/55 p-3.5">
+        <p class="text-[10px] font-mono text-vermilion">02 · {isEn ? 'LIVE EXECUTION' : '自主执行与对抗'}</p>
+        <p class="text-sm text-alabaster font-medium mt-1">{isEn ? 'Real physics & rules' : '真实物理规则硬裁决'}</p>
+        <p class="text-xs text-stone-muted leading-relaxed mt-1">
+          {isEn
+            ? 'Every move—raiding vaults, grabbing gold, pushing rivals—resolves authoritatively in UE with zero fake outcomes.'
+            : '取金、回仓、盗取与推人全部由 UE 引擎权威结算，模型只能靠行动改写局势。'}
+        </p>
+      </li>
+      <li class="rounded-xl hairline-all bg-void/55 p-3.5">
+        <p class="text-[10px] font-mono text-vermilion">03 · {isEn ? 'MID-GAME BETRAYAL' : '中盘圆桌与背叛'}</p>
+        <p class="text-sm text-alabaster font-medium mt-1">{isEn ? 'Promises vs. actions' : '口头结盟与临场反水'}</p>
+        <p class="text-xs text-stone-muted leading-relaxed mt-1">
+          {isEn
+            ? 'At halftime the clock pauses for roundtable statements and rebuttals—verbal promises never bind actions once play resumes.'
+            : '中场停表进入圆桌公开陈述与自由回应，口头承诺不约束行动，随时上演反水偷家。'}
+        </p>
+      </li>
+      <li class="rounded-xl hairline-all bg-void/55 p-3.5">
+        <p class="text-[10px] font-mono text-vermilion">04 · {isEn ? 'RECAP & MEMORY' : '终场复盘与记仇'}</p>
+        <p class="text-sm text-alabaster font-medium mt-1">{isEn ? 'Minimap replay & grudges' : '小地图回放与跨局记忆'}</p>
+        <p class="text-xs text-stone-muted leading-relaxed mt-1">
+          {isEn
+            ? 'Post-match roundtable replays key moments on the minimap and interviews contestants—writing grudges into long-term memory.'
+            : '终场围桌回放关键事件并逐人访谈，真实恩怨写入长期记忆带进下一局。'}
+        </p>
+      </li>
+    </ol>
+
+    <!-- Live Video 01: Lobby & Show Selector -->
+    <section class="mt-7 pt-6 hairline-t space-y-3">
+      <div>
+        <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
+          {isEn ? '01 · STUDIO LOBBY & UGC SHOW SELECTOR' : '01 · 节目大厅与 UGC 选关导播台'}
+        </p>
+        <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
+          {isEn ? 'Switch Shows & Lineups in One Broadcast Studio' : '一站切换关卡、阵容与 30 人候场宿舍'}
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
+          {isEn
+            ? 'Real UE 5.9 camera reel: main theatre stage → 2nd-floor director console with live 3D holographic models for Gold Heist, Glass Bridge & Twin Room → casting desk overlooking the 30-contestant dormitory.'
+            : 'UE 5.9 实机运镜：主舞台总览 → 二楼导播台 3D 全息投影切换「黄金大劫案 / 玻璃桥 / 双人密室」→ 选人身份卡台与 30 人集体宿舍观察窗。'}
+        </p>
+      </div>
+      <figure class="proof">
+        <video
+          controls
+          playsinline
+          muted
+          preload="metadata"
+          poster={media('stage-lobby-poster.webp')}
+          class="w-full aspect-video bg-black block"
+          aria-label={isEn ? 'CausalStage UE 5.9 studio lobby camera reel' : 'CausalStage UE 5.9 节目大厅实机运镜视频'}
+        >
+          <source src={media('stage-lobby.mp4')} type="video/mp4" />
+        </video>
+      </figure>
+    </section>
+
+    <!-- Live Video 02: Gold Heist Roundtable & Live Execution -->
+    <section class="mt-8 pt-6 hairline-t space-y-3">
+      <div>
+        <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
+          {isEn ? '02 · GOLD HEIST LIVE MATCH & ROUNDTABLE' : '02 · 黄金大劫案实机：圆桌讨论、自主执行与复盘'}
+        </p>
+        <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
+          {isEn ? 'Live LLM Strategy Talks, Autonomous Raids & Post-Match Recap' : '接入真实在线大模型的完整局内实况'}
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
+          {isEn
+            ? 'Highlights from a single live UE 5.9 match: pre-game speech recalling past matches → autonomous vault & mine contest → halftime roundtable debate with live lip-sync → 4-player minimap replay & post-match interview.'
+            : '单局真大模型实机精华：赛前带跨局记忆开场发言 → 开赛自主抢夺中央金矿 → 中场圆桌公开陈述与自由回应 → 终场四人围桌小地图回放与选手访谈。'}
+        </p>
+      </div>
+      <figure class="proof">
+        <video
+          controls
+          playsinline
+          muted
+          preload="metadata"
+          poster={media('stage-goldheist-poster.webp')}
+          class="w-full aspect-video bg-black block"
+          aria-label={isEn ? 'Gold Heist live match and roundtable discussion video in UE 5.9' : '黄金大劫案 UE 5.9 实机与圆桌讨论视频'}
+        >
+          <source src={media('stage-goldheist.mp4')} type="video/mp4" />
+        </video>
+      </figure>
+    </section>
+
     <p class="mt-5 text-xs text-stone-muted">
       {isEn
-        ? 'CausalStage is developed independently with its own verification specs, separate from formal registered Nano Studio tasks.'
-        : '因果舞台独立开发，经验记录于其自身验证规范，不是 Nano Studio 中已登记的正式 Task。'}
+        ? 'CausalStage is developed independently in UE 5.9; all footage above is captured directly from standalone runs.'
+        : 'CausalStage 为独立研发的 UE 5.9 框架，以上视频均由独立实机运行直接录制。'}
     </p>
   </article>
 
-  <p class="mt-8 text-xs text-stone-muted leading-relaxed">
-    {isEn
-      ? 'Timestamps come from real tasks, files, and run reports on 2026-12-23 and 2026-12-24. Agent icons and first-person lines summarize steps for readability rather than verbatim raw logs. Capability grows through reusable interfaces, Skills, and validation rules—not model retraining.'
-      : '时间取自 2026-12-23 与 2026-12-24 的实际任务、文件与运行报告。Agent 表情与第一人称短句是为了帮助阅读的示意，不是逐字原始日志。这里的能力积累来自可复用的交互界面、Skill 和验证规则，并非重新训练模型。'}
-  </p>
-
-  <details class="evidence mt-4">
-    <summary>{isEn ? 'Expand additional run records & CausalStage engineering proofs' : '展开更多阶段成果与 CausalStage 实机工程记录'}</summary>
+  <details class="evidence mt-6">
+    <summary>{isEn ? 'Expand additional stage captures & engineering notes' : '展开更多实机画面与工程记录'}</summary>
     <PracticeArchive lang={lang} />
   </details>
 
