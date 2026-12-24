@@ -1,0 +1,306 @@
+---
+import { ArrowLeft, ArrowDown, ArrowUpRight, Layers, Radio, Sparkles } from '@lucide/astro';
+import { localizePath, type Locale } from '../data/portfolio';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const media = (name: string) => base + '/nano-studio/' + name;
+const homeHref = localizePath(base, lang, '/');
+const nanoHref = localizePath(base, lang, '/nano-studio/');
+
+const showModules = isEn
+  ? [
+      {
+        tag: 'MODULE 01',
+        title: 'Gold Heist',
+        desc: 'Competitive vault & central-mine raid where halftime roundtable talks spark verbal alliances and immediate second-half betrayals.',
+      },
+      {
+        tag: 'MODULE 02',
+        title: 'Glass Bridge',
+        desc: 'High-stakes elimination walk forcing risk delegation, order negotiation, and survival math under imperfect information.',
+      },
+      {
+        tag: 'MODULE 03',
+        title: 'Twin Room',
+        desc: 'Asymmetric co-op & trust trial isolating communication bandwidth and incentive conflicts between paired AI contestants.',
+      },
+      {
+        tag: 'MODULE 04 · BROADCAST',
+        title: 'Interactive Live Studio',
+        desc: 'Audience-facing broadcast stage built on the same base—ready to plug in live streaming feeds and highlight clips.',
+      },
+    ]
+  : [
+      {
+        tag: '模块 01',
+        title: '黄金大劫案（Gold Heist）',
+        desc: '围绕中央金矿与个人金库的实时资源博弈，中盘圆桌讨论催生口头结盟与下半场临场反水。',
+      },
+      {
+        tag: '模块 02',
+        title: '玻璃桥（Glass Bridge）',
+        desc: '多人高风险淘汰挑战，在不完全信息下倒逼数字人协商顺序、转嫁风险与临场博弈。',
+      },
+      {
+        tag: '模块 03',
+        title: '双人密室（Twin Room）',
+        desc: '非对称协作与信任试炼，聚焦有限信息沟通下的合作收益与背叛诱惑。',
+      },
+      {
+        tag: '模块 04 · 直播演播',
+        title: '互动直播间（Live Broadcast）',
+        desc: '基于同一舞台底座扩展的实时演播形态，支持弹幕互动、实况直播接入与精彩切片沉淀。',
+      },
+    ];
+---
+
+<section class="max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-16 sm:pb-24">
+  <!-- Breadcrumb & Hero -->
+  <div class="mb-12 sm:mb-16">
+    <a
+      href={homeHref + '#game-loop'}
+      class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-muted hover:text-alabaster transition-colors mb-6"
+    >
+      <ArrowLeft class="size-3.5 text-vermilion" />
+      <span>{isEn ? 'Back to Portfolio Overview' : '返回作品集主页'}</span>
+    </a>
+
+    <div class="flex flex-wrap items-center gap-2.5 mb-4 text-[11px] font-mono tracking-[0.16em] uppercase">
+      <span class="text-vermilion">CAUSALSTAGE · UE 5.9</span>
+      <span class="hairline-all text-stone-muted rounded-full px-2.5 py-0.5 tracking-normal">
+        {isEn ? 'Gameplay Concept Demo' : '玩法概念 Demo'}
+      </span>
+      <span class="hairline-all text-stone-muted rounded-full px-2.5 py-0.5 tracking-normal">
+        {isEn ? 'AI Reality-Show UGC Framework' : 'AI 真人秀 UGC 框架'}
+      </span>
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-[1.2] max-w-4xl">
+      {isEn ? (
+        <>An Authoritative UE 5 Stage Where<br class="hidden sm:block" /> Multi-LLM Agents Play Reality TV</>
+      ) : (
+        <>让多组大模型在真实物理舞台里<br class="hidden sm:block" />自然演出一档 AI 真人秀</>
+      )}
+    </h1>
+
+    <p class="mt-5 max-w-3xl text-sm sm:text-base text-stone-muted leading-[1.85]">
+      {isEn
+        ? 'Built hands-on in UE 5.9 from an ambiguous concept into an iterative playable prototype. CausalStage puts multi-LLM digital humans into a shared authoritative physics world where limited vision, scarce resources, and hard physical consequences naturally drive strategy talks, alliances, betrayal, and post-match grudges—while decoupling the broadcast stage base from modular show rules so creators can assemble new formats like building blocks.'
+        : '从模糊概念出发、在 UE 5.9 中亲手搭建并持续迭代的可玩原型（Playable Prototype）。CausalStage 不是写死台词的 NPC 剧场，也不是纯文字聊天室——它把多组大模型数字人放进权威物理世界，靠有限视野、稀缺资源与真实后果自然长出策略试探、结盟、反水与跨局恩怨；同时将通用舞台底座与具体节目规则解耦，像搭积木一样扩展新玩法与互动直播形态。'}
+    </p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href="#clips"
+        class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-2.5 text-sm font-medium hover:bg-white transition-colors"
+      >
+        <span>{isEn ? 'Watch Live UE 5.9 Captures' : '观看 UE 5.9 实机与切片'}</span>
+        <ArrowDown class="size-4" />
+      </a>
+      <a
+        href="#ugc-modules"
+        class="inline-flex items-center gap-2 rounded-full hairline-all px-4 py-2.5 text-sm text-alabaster hover:border-vermilion/50 transition-colors"
+      >
+        <span>{isEn ? 'Modular UGC Architecture' : '查看模块化 UGC 底座'}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 01 4-Step Emergent Gameplay Loop -->
+  <section class="studio-card rounded-2xl p-5 sm:p-9 mb-14 sm:mb-18">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <div>
+        <p class="text-[11px] font-mono tracking-[0.17em] uppercase text-vermilion">01 / EMERGENT GAMEPLAY LOOP</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-2">
+          {isEn ? 'Strategy, Physics Execution, Betrayal & Cross-Match Memory' : '从开盘试探到中盘反水、终场记仇的完整局内闭环'}
+        </h2>
+      </div>
+      <Sparkles class="size-5 text-vermilion shrink-0" />
+    </div>
+
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <li class="rounded-xl hairline-all bg-void/55 p-4">
+        <p class="text-[10px] font-mono text-vermilion">01 · {isEn ? 'OPENING STRATEGY' : '开盘策略讨论'}</p>
+        <p class="text-base text-alabaster font-medium mt-1.5">{isEn ? 'Speak, probe & align' : '带记忆开场与试探'}</p>
+        <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">
+          {isEn
+            ? 'Contestants enter with past-match memories, signaling intent and testing potential alliances.'
+            : '选手带着过往参赛记忆开场发言，公开试探立场、抛出稳健或激进策略。'}
+        </p>
+      </li>
+      <li class="rounded-xl hairline-all bg-void/55 p-4">
+        <p class="text-[10px] font-mono text-vermilion">02 · {isEn ? 'LIVE EXECUTION' : '自主执行与对抗'}</p>
+        <p class="text-base text-alabaster font-medium mt-1.5">{isEn ? 'Real physics & rules' : '真实物理规则硬裁决'}</p>
+        <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">
+          {isEn
+            ? 'Every raid, grab, vault return, and shove resolves authoritatively in UE—actions decide outcomes.'
+            : '取金、回仓、盗取与推人全部由 UE 引擎权威结算，模型只能靠行动改写局势。'}
+        </p>
+      </li>
+      <li class="rounded-xl hairline-all bg-void/55 p-4">
+        <p class="text-[10px] font-mono text-vermilion">03 · {isEn ? 'MID-GAME BETRAYAL' : '中盘圆桌与背叛'}</p>
+        <p class="text-base text-alabaster font-medium mt-1.5">{isEn ? 'Promises vs. actions' : '口头结盟与临场反水'}</p>
+        <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">
+          {isEn
+            ? 'Halftime pauses for live roundtable statements and rebuttals—verbal promises never bind actions once play resumes.'
+            : '中场停表进入圆桌公开陈述与自由回应，口头承诺不约束行动，随时上演反水偷家。'}
+        </p>
+      </li>
+      <li class="rounded-xl hairline-all bg-void/55 p-4">
+        <p class="text-[10px] font-mono text-vermilion">04 · {isEn ? 'RECAP & MEMORY' : '终场复盘与记仇'}</p>
+        <p class="text-base text-alabaster font-medium mt-1.5">{isEn ? 'Minimap replay & grudges' : '小地图回放与跨局记忆'}</p>
+        <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">
+          {isEn
+            ? 'Post-match roundtable replays key events on the minimap and writes real grudges into long-term memory.'
+            : '终场围桌回放关键事件并逐人访谈，真实恩怨写入长期记忆带进下一局。'}
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 02 Modular UGC Stage Base -->
+  <section id="ugc-modules" class="studio-card rounded-2xl p-5 sm:p-9 mb-14 sm:mb-18">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <div>
+        <p class="text-[11px] font-mono tracking-[0.17em] uppercase text-vermilion">02 / MODULAR UGC STAGE ARCHITECTURE</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-2">
+          {isEn ? 'One Shared Stage Base × Pluggable Show Modules' : '一套通用舞台底座 × 可插拔节目模块'}
+        </h2>
+      </div>
+      <Layers class="size-5 text-vermilion shrink-0" />
+    </div>
+
+    <div class="rounded-xl bg-void/65 border border-vermilion/25 p-4 sm:p-5 mb-5">
+      <p class="text-[11px] font-mono uppercase tracking-[0.14em] text-vermilion mb-1.5">
+        {isEn ? 'SHARED AUTHORITATIVE STAGE BASE (UE 5.9)' : '通用权威舞台底座（UE 5.9）'}
+      </p>
+      <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+        {isEn
+          ? 'Broadcast Studio Lobby & 30-Contestant Dormitory · Authoritative Physics & Vision System · Live LLM Action & Roundtable Runtime · Lip-Sync & Director Cameras · Minimap Event Replay & Long-Term Memory'
+          : '节目演播大厅与 30 人候场宿舍 · UE 权威物理与局部视野系统 · 真在线大模型决策与圆桌运行时 · 语音口型与多机位导播 · 小地图事件回放与跨局长期记忆'}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {showModules.map((mod) => (
+        <div class="rounded-xl bg-void/55 hairline-all p-4">
+          <p class="text-[10px] font-mono text-vermilion">{mod.tag}</p>
+          <h3 class="text-base font-medium text-alabaster mt-1">{mod.title}</h3>
+          <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">{mod.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 Live UE 5.9 Captures & Broadcast Clips Feed -->
+  <section id="clips" class="studio-card rounded-2xl p-5 sm:p-9 mb-12">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <div>
+        <p class="text-[11px] font-mono tracking-[0.17em] uppercase text-vermilion">03 / LIVE CAPTURES &amp; SHOW CLIPS</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-2">
+          {isEn ? 'Real UE 5.9 Studio Captures & Match Highlights' : 'UE 5.9 实机录屏与节目切片'}
+        </h2>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-muted">
+        <Radio class="size-3.5 text-vermilion" />
+        <span>{isEn ? 'Live Stream & Clips Ready' : '持续更新实机与直播切片'}</span>
+      </span>
+    </div>
+
+    <div class="space-y-8">
+      <!-- Clip 01 -->
+      <div class="pt-6 hairline-t space-y-3">
+        <div>
+          <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
+            {isEn ? 'CLIP 01 · STUDIO LOBBY & UGC SHOW SELECTOR' : '实机 01 · 节目大厅与 UGC 选关导播台'}
+          </p>
+          <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
+            {isEn ? 'Switch Shows & Lineups in One Broadcast Studio' : '一站切换关卡、阵容与 30 人候场宿舍'}
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
+            {isEn
+              ? 'Real UE 5.9 camera reel: main theatre stage → 2nd-floor director console with live 3D holographic models for Gold Heist, Glass Bridge & Twin Room → casting desk overlooking the 30-contestant dormitory.'
+              : 'UE 5.9 实机运镜：主舞台总览 → 二楼导播台 3D 全息投影切换「黄金大劫案 / 玻璃桥 / 双人密室」→ 选人身份卡台与 30 人集体宿舍观察窗。'}
+          </p>
+        </div>
+        <figure class="rounded-xl overflow-hidden hairline-all bg-black">
+          <video
+            controls
+            playsinline
+            muted
+            preload="metadata"
+            poster={media('stage-lobby-poster.webp')}
+            class="w-full aspect-video bg-black block"
+            aria-label={isEn ? 'CausalStage UE 5.9 studio lobby camera reel' : 'CausalStage UE 5.9 节目大厅实机运镜视频'}
+          >
+            <source src={media('stage-lobby.mp4')} type="video/mp4" />
+          </video>
+        </figure>
+      </div>
+
+      <!-- Clip 02 -->
+      <div class="pt-6 hairline-t space-y-3">
+        <div>
+          <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
+            {isEn ? 'CLIP 02 · GOLD HEIST LIVE MATCH & ROUNDTABLE' : '实机 02 · 黄金大劫案：圆桌讨论、自主执行与复盘'}
+          </p>
+          <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
+            {isEn ? 'Live LLM Strategy Talks, Autonomous Raids & Post-Match Recap' : '接入真实在线大模型的完整局内实况'}
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
+            {isEn
+              ? 'Highlights from a single live UE 5.9 match: pre-game speech recalling past matches → autonomous vault & mine contest → halftime roundtable debate with live lip-sync → 4-player minimap replay & post-match interview.'
+              : '单局真大模型实机精华：赛前带跨局记忆开场发言 → 开赛自主抢夺中央金矿 → 中场圆桌公开陈述与自由回应 → 终场四人围桌小地图回放与选手访谈。'}
+          </p>
+        </div>
+        <figure class="rounded-xl overflow-hidden hairline-all bg-black">
+          <video
+            controls
+            playsinline
+            muted
+            preload="metadata"
+            poster={media('stage-goldheist-poster.webp')}
+            class="w-full aspect-video bg-black block"
+            aria-label={isEn ? 'Gold Heist live match and roundtable discussion video in UE 5.9' : '黄金大劫案 UE 5.9 实机与圆桌讨论视频'}
+          >
+            <source src={media('stage-goldheist.mp4')} type="video/mp4" />
+          </video>
+        </figure>
+      </div>
+    </div>
+
+    <p class="mt-6 text-xs text-stone-muted">
+      {isEn
+        ? 'Gameplay concept demo in UE 5.9: focused on validating AI autonomous play, roundtable dynamics, and modular UGC stage assembly; visuals remain at prototype stage.'
+        : '当前为 UE 5.9 玩法概念 Demo，重点验证 AI 自主博弈、圆桌机制与 UGC 关卡扩展，画面与美术仍处于原型阶段。'}
+    </p>
+  </section>
+
+  <!-- Next Project Card -->
+  <div class="studio-card rounded-2xl p-5 sm:p-7 flex flex-wrap gap-4 items-center justify-between">
+    <div>
+      <p class="text-[11px] font-mono text-vermilion mb-1">NEXT PROJECT · OPEN SOURCE</p>
+      <h2 class="text-xl text-alabaster font-medium">
+        {isEn ? 'Nano Studio: Checkpoint-Driven AI Orchestration' : 'Nano Studio：以 Checkpoint 为核心的人机协作调度框架'}
+      </h2>
+      <p class="text-sm text-stone-muted mt-1.5 max-w-2xl leading-relaxed">
+        {isEn
+          ? 'See how human experience workflows, automated validation gates, and auto progress reporting drive real production outputs.'
+          : '了解如何用人类经验工作流实现「AI 干、人类审、进度自动汇报」，并体验 UE 数字人实机对照。'}
+      </p>
+    </div>
+    <a
+      href={nanoHref}
+      class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-2.5 text-sm font-medium hover:bg-white transition-colors"
+    >
+      <span>{isEn ? 'Explore Nano Studio' : '查看 Nano Studio 介绍页'}</span>
+      <ArrowUpRight class="size-4" />
+    </a>
+  </div>
+</section>

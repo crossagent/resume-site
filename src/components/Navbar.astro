@@ -2,7 +2,7 @@
 import { getPortfolio, localizePath, type Locale, type PageRoute } from '../data/portfolio';
 
 interface Props {
-  active?: 'home' | 'nano' | 'practice';
+  active?: 'home' | 'nano' | 'causal' | 'practice';
   lang?: Locale;
 }
 
@@ -11,9 +11,10 @@ const isEn = lang === 'en';
 const { siteMeta } = getPortfolio(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const routeByActive: Record<'home' | 'nano' | 'practice', PageRoute> = {
+const routeByActive: Record<'home' | 'nano' | 'causal' | 'practice', PageRoute> = {
   home: '/',
   nano: '/nano-studio/',
+  causal: '/causal-stage/',
   practice: '/practice/',
 };
 
@@ -35,7 +36,8 @@ const sectionTabs = isEn
       { id: 'practice', label: '调度成果', sub: '', hash: '#practice' },
     ];
 
-const initialActiveId = active === 'nano' ? 'nano-studio' : active === 'practice' ? 'practice' : 'works';
+const initialActiveId =
+  active === 'nano' ? 'nano-studio' : active === 'practice' || active === 'causal' ? 'practice' : 'works';
 const tabHref = (hash: string) => (isHome ? hash : `${homeHref}${hash}`);
 ---
 

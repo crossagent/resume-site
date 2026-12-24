@@ -11,6 +11,7 @@ const { lang = 'zh', embedded = false } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const practiceHref = localizePath(base, lang, '/practice/');
+const nanoPageHref = localizePath(base, lang, '/nano-studio/');
 
 const stages = isEn
   ? [
@@ -139,15 +140,26 @@ const principles = isEn
             ? 'Nano Studio is a dedicated human-AI collaboration AI orchestration framework for real production. Instead of one-off prompt gacha, it codifies team best practices, milestone goals, and quality standards into reusable workflows and automated validation gates—keeping native editable projects intact while decoupling quality standards from underlying models or tools.'
             : 'Nano Studio 是专门负责人机协作的 AI 调度框架，解决 AI 生成「只会反复抽卡、难以融入真实生产流程」的痛点。它在原生 Editable Source 上将团队最佳实践、阶段目标与质量标准沉淀为可复用流程与自动化验证门禁，让人与 AI 在清晰边界内协同迭代，且更换模型或工具不影响整套交付标准。'}
         </p>
-        <a
-          href="https://github.com/crossagent/nano-studio"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 mt-4 min-h-[44px] text-sm text-alabaster hover:text-vermilion"
-        >
-          {isEn ? 'View Nano Studio Open-Source Repo' : '查看 Nano Studio 开源代码'}
-          <ArrowUpRight class="w-4 h-4 text-vermilion" />
-        </a>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 mt-4">
+          {embedded && (
+            <a
+              href={nanoPageHref}
+              class="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-alabaster hover:text-vermilion transition-colors"
+            >
+              {isEn ? 'Full Nano Studio Overview' : '查看 Nano Studio 完整介绍页'}
+              <ArrowUpRight class="w-4 h-4 text-vermilion" />
+            </a>
+          )}
+          <a
+            href="https://github.com/crossagent/nano-studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-stone-muted hover:text-vermilion transition-colors"
+          >
+            {isEn ? 'View Open-Source Repo' : '查看开源代码'}
+            <ArrowUpRight class="w-4 h-4 text-vermilion" />
+          </a>
+        </div>
       </div>
     </div>
   </div>

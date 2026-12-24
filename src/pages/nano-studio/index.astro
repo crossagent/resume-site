@@ -1,18 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
-import NanoStudio from '../../components/NanoStudio.astro';
+import NanoStudioShowcase from '../../components/NanoStudioShowcase.astro';
 import Contact from '../../components/Contact.astro';
 ---
 
 <Layout
   lang="zh"
-  title="Nano Studio · 操作 Agent 的通用工作流框架 | 周笑宇"
-  description="如何让 Agent 真正参与生产工作：可编辑母版、检查点、阶段技能、独立验收与正式交付，解耦质量标准与执行工具。"
+  title="Nano Studio · 以人类经验工作流为核心的 AI 调度框架 | 周笑宇"
+  description="以 Checkpoint 为核心的人机协作 AI 调度框架：AI 干、人类审、进度自动汇报，解耦质量标准与执行工具。"
 >
   <Navbar active="nano" lang="zh" />
   <main class="relative z-10 bg-void">
-    <NanoStudio lang="zh" />
+    <NanoStudioShowcase lang="zh" />
     <Contact lang="zh" />
   </main>
 </Layout>

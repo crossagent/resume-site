@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import CausalStageShowcase from '../../components/CausalStageShowcase.astro';
+import Contact from '../../components/Contact.astro';
+---
+
+<Layout
+  lang="zh"
+  title="CausalStage · AI 真人秀的 UGC 舞台框架 | 周笑宇"
+  description="UE 5.9 权威物理舞台 × 多大模型自主博弈 × 模块化 UGC 节目框架：实机演播大厅、黄金大劫案圆桌博弈与直播切片。"
+>
+  <Navbar active="causal" lang="zh" />
+  <main class="relative z-10 bg-void">
+    <CausalStageShowcase lang="zh" />
+    <Contact lang="zh" />
+  </main>
+</Layout>

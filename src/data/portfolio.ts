@@ -4,7 +4,7 @@ import case01DiffReview from '../assets/works/case01-diff-review.png';
 import case02CodeReport from '../assets/works/case02-code-report.jpg';
 
 export type Locale = 'zh' | 'en';
-export type PageRoute = '/' | '/nano-studio/' | '/practice/';
+export type PageRoute = '/' | '/nano-studio/' | '/causal-stage/' | '/practice/';
 
 export function localizePath(base: string, lang: Locale, route: PageRoute): string {
   const cleanBase = base.replace(/\/$/, '');

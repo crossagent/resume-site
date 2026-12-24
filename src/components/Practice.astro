@@ -13,6 +13,7 @@ const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
 const nanoHref = localizePath(base, lang, '/nano-studio/');
+const causalHref = localizePath(base, lang, '/causal-stage/');
 ---
 
 <section
@@ -68,9 +69,18 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
         {isEn ? 'AI-Native Spatial Alignment' : 'AI 原生人机协作'}
       </span>
     </div>
-    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
-      {isEn ? 'UE Digital Human Generation' : 'UE 数字人生成'}
-    </h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+      <h2 class="text-2xl sm:text-3xl font-medium text-alabaster">
+        {isEn ? 'UE Digital Human Generation' : 'UE 数字人生成'}
+      </h2>
+      <a
+        href={nanoHref}
+        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-alabaster hover:text-vermilion transition-colors"
+      >
+        <span>{isEn ? 'Nano Studio Overview' : 'Nano Studio 专题介绍'}</span>
+        <ArrowUpRight class="size-4 text-vermilion" />
+      </a>
+    </div>
 
     <!-- 01 Key Mechanism: Anchored Photo <-> Clay Head -->
     <section class="mt-7 pt-6 hairline-t space-y-4">
@@ -113,9 +123,18 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
         {isEn ? 'Gameplay Concept Demo · UE 5.9' : '玩法概念 Demo · UE 5.9 实机'}
       </span>
     </div>
-    <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
-      {isEn ? 'CausalStage: AI Reality-Show Gameplay Concept Demo' : 'CausalStage：AI 真人秀玩法概念 Demo'}
-    </h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+      <h2 class="text-2xl sm:text-3xl font-medium text-alabaster">
+        {isEn ? 'CausalStage: AI Reality-Show Gameplay Concept Demo' : 'CausalStage：AI 真人秀玩法概念 Demo'}
+      </h2>
+      <a
+        href={causalHref}
+        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-alabaster hover:text-vermilion transition-colors"
+      >
+        <span>{isEn ? 'CausalStage Overview' : 'CausalStage 专题介绍'}</span>
+        <ArrowUpRight class="size-4 text-vermilion" />
+      </a>
+    </div>
     <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
       {isEn
         ? 'Built hands-on in UE 5 from an ambiguous concept into an iterative playable prototype—CausalStage puts multi-LLM digital humans inside an authoritative physics arena where limited vision, scarce resources, and real consequences naturally spark strategy talks, alliances, betrayal, and live execution. Decoupling the shared stage base from show rules creates reusable gameplay modules (Gold Heist, Glass Bridge, Twin Room), backed by built-in minimap replays and event-timeline review views for rapid gameplay iteration.'
