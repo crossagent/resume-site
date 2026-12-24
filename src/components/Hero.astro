@@ -33,11 +33,6 @@ const [photo320, photo640] = await Promise.all([320, 640].map(width => getImage(
           ? 'Senior Technical Game Designer with a software engineering background and 16+ years in game development across Tencent, ByteDance, Moonton, and Wuduan—focused on gameplay systems, UGC frameworks, production toolchains, and real-world AI Agent workflows.'
           : '资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统架构、UGC 玩法框架、研发工具链与生产级 AI Agent 落地。'}
       </p>
-        <p class="profile-context">
-        {isEn
-          ? 'Because a standard resume has limited room for interactive demos and live captures, this site gathers my AI work across two tracks: toolchains already used in live R&D teams, and independent research.'
-          : '简历篇幅有限、不方便展开交互演示与实机过程，本站专门集中展示我在 AI 方向的两条实践线：已在组织中落地的生产工具链，以及个人独立研究。'}
-      </p>
       </div>
       <nav class="no-print profile-actions" aria-label={isEn ? 'Explore portfolio' : '浏览作品集'}>
         <a href="#works" class="profile-action-primary">{isEn ? '01 · Used in Organization' : '01 · 已在组织中使用'} <ArrowDown class="size-4" /></a>

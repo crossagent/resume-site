@@ -187,7 +187,7 @@ const galleryPayload = {
             </figure>
           ))}
           <p class="case-delivery">{work.delivery}</p>
-          <details class="mt-6 border-y border-alabaster/10 py-1 case-evidence">
+          <details class="mt-6 border-y border-white/10 py-1 case-evidence">
             <summary class="cursor-pointer text-sm text-alabaster font-medium py-2">
               {isEn ? 'Expand full case & verification evidence' : '展开完整案例与验证证据'}
             </summary>
@@ -203,7 +203,7 @@ const galleryPayload = {
               <!-- Tab Switcher -->
               <div
                 class:list={[
-                  'no-print grid gap-1 p-1.5 hairline-b bg-surface-elevated/80',
+                  'no-print grid gap-1 p-1.5 hairline-b bg-[#0B0C0F]/80',
                   work.media.length === 4 ? 'grid-cols-4' : 'grid-cols-3',
                 ]}
                 role="tablist"
@@ -220,7 +220,7 @@ const galleryPayload = {
                       'case-tab-btn min-h-[36px] px-1 py-1 rounded-lg text-[10.5px] sm:text-[11px] font-mono transition-colors border truncate cursor-pointer',
                       idx === 0
                         ? 'bg-vermilion/15 text-alabaster border-vermilion/45'
-                        : 'text-stone-muted hover:text-alabaster border-transparent hover:bg-alabaster/5',
+                        : 'text-stone-muted hover:text-alabaster border-transparent hover:bg-white/5',
                     ]}
                   >
                     {item.tabLabel}
@@ -242,7 +242,7 @@ const galleryPayload = {
                       data-case-id={work.id}
                       data-media-idx={idx}
                       aria-label={isEn ? `Zoom into ${item.title}` : `放大查看 ${item.title}`}
-                      class="group relative block w-full aspect-[16/10] bg-surface-elevated overflow-hidden cursor-zoom-in focus-visible:outline-none"
+                      class="group relative block w-full aspect-[16/10] bg-[#0B0C0F] overflow-hidden cursor-zoom-in focus-visible:outline-none"
                     >
                       <Image
                         src={item.image}
@@ -262,7 +262,7 @@ const galleryPayload = {
                       data-case-id={work.id}
                       data-media-idx={idx}
                       aria-label={isEn ? `Open details for ${item.title}` : `放大查看 ${item.title}`}
-                      class="group w-full min-h-[196px] bg-surface-elevated p-3 text-left flex flex-col justify-between gap-2.5 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
+                      class="group w-full min-h-[196px] bg-[#0B0C0F] p-3 text-left flex flex-col justify-between gap-2.5 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
                     >
                       <div class="flex items-center justify-between gap-2 text-[9.5px] font-mono text-stone-muted">
                         <span class="truncate">{item.period}</span>
@@ -277,7 +277,7 @@ const galleryPayload = {
                           <div class="space-y-1.5">
                             {item.usage.items.map((metric) => (
                               <div class="flex items-baseline justify-between gap-1.5">
-                                <span class="text-[10px] text-zinc-600 truncate">{metric.shortLabel}</span>
+                                <span class="text-[10px] text-zinc-400 truncate">{metric.shortLabel}</span>
                                 <span class="text-[12px] font-mono font-semibold text-alabaster tabular-nums shrink-0">
                                   {metric.value}
                                 </span>
@@ -293,7 +293,7 @@ const galleryPayload = {
                           <div class="space-y-1.5">
                             {item.effect.items.map((metric) => (
                               <div class="flex items-baseline justify-between gap-1.5">
-                                <span class="text-[10px] text-zinc-600 truncate">{metric.shortLabel}</span>
+                                <span class="text-[10px] text-zinc-400 truncate">{metric.shortLabel}</span>
                                 <span
                                   class:list={[
                                     'text-[12px] font-mono font-semibold tabular-nums shrink-0',
@@ -323,7 +323,7 @@ const galleryPayload = {
                       data-case-id={work.id}
                       data-media-idx={idx}
                       aria-label={isEn ? `Open details for ${item.title}` : `放大查看 ${item.title}`}
-                      class="group w-full min-h-[196px] bg-surface-elevated p-3 text-left flex flex-col justify-between gap-2 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
+                      class="group w-full min-h-[196px] bg-[#0B0C0F] p-3 text-left flex flex-col justify-between gap-2 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
                     >
                       <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
                         <span class="text-alabaster font-medium truncate">{item.systemTag}</span>
@@ -352,7 +352,7 @@ const galleryPayload = {
                         </div>
                       </div>
 
-                      <div class="text-[10px] font-mono text-zinc-700/90 truncate pt-0.5">
+                      <div class="text-[10px] font-mono text-zinc-300/90 truncate pt-0.5">
                         {isEn ? 'Sample Diffs: ' : '示例 Diff：'}
                         {item.samples.map((s) => `${s.cell} ${s.field}`).join(' · ')}
                       </div>
@@ -366,7 +366,7 @@ const galleryPayload = {
                       data-case-id={work.id}
                       data-media-idx={idx}
                       aria-label={isEn ? `Open details for ${item.title}` : `放大查看 ${item.title}`}
-                      class="group w-full min-h-[196px] bg-surface-elevated p-3 text-left flex flex-col justify-between gap-2 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
+                      class="group w-full min-h-[196px] bg-[#0B0C0F] p-3 text-left flex flex-col justify-between gap-2 cursor-zoom-in focus-visible:outline-none hover:bg-surface/40 transition-colors"
                     >
                       <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
                         <span class="text-alabaster font-medium truncate">
@@ -384,7 +384,7 @@ const galleryPayload = {
                         <div class="text-[10px] font-mono text-vermilion/90 truncate">
                           {isEn ? 'Root cause: ' : '根因：'}{item.rootCategory}
                         </div>
-                        <p class="text-[10.5px] text-zinc-700 leading-relaxed line-clamp-3">
+                        <p class="text-[10.5px] text-zinc-300 leading-relaxed line-clamp-3">
                           {item.summary}
                         </p>
                       </div>
@@ -427,7 +427,7 @@ const galleryPayload = {
         <!-- Collapsible Engineering Detail -->
         <div
           id={`detail-${work.id}`}
-          class="case-detail hidden mt-5 pt-4 hairline-t space-y-3 text-xs sm:text-[13px] text-zinc-700 leading-relaxed"
+          class="case-detail hidden mt-5 pt-4 hairline-t space-y-3 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
         >
           <p><strong class="font-medium text-alabaster">{isEn ? 'Problem: ' : '痛点：'}</strong>{work.pain}</p>
           <p><strong class="font-medium text-alabaster">{isEn ? 'Architecture: ' : '架构解法：'}</strong>{work.architecture}</p>
@@ -495,7 +495,7 @@ const galleryPayload = {
 
       <div
         id="lightbox-img-wrap"
-        class="relative max-w-full max-h-[72svh] flex items-center justify-center rounded-2xl hairline-all bg-surface-elevated overflow-hidden p-2 sm:p-3"
+        class="relative max-w-full max-h-[72svh] flex items-center justify-center rounded-2xl hairline-all bg-[#0B0C0F] overflow-hidden p-2 sm:p-3"
       >
         <img
           id="lightbox-img"
@@ -521,7 +521,7 @@ const galleryPayload = {
     </div>
 
     <div class="max-w-6xl w-full mx-auto pt-3 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <p id="lightbox-caption" class="text-xs sm:text-sm text-zinc-700 leading-relaxed"></p>
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
       <div id="lightbox-pills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 shrink-0"></div>
     </div>
   </div>
@@ -727,7 +727,7 @@ const galleryPayload = {
               <div class="rounded-lg bg-surface/80 hairline-all p-3">
                 <div class="text-[11px] text-stone-muted">${esc(m.label)}</div>
                 <div class="text-lg sm:text-xl font-mono font-semibold tabular-nums mt-1 ${m.accent ? 'text-vermilion' : 'text-alabaster'}">${esc(m.value)}</div>
-                <div class="text-[10.5px] font-mono text-zinc-600 mt-1 leading-snug">${esc(m.sub)}</div>
+                <div class="text-[10.5px] font-mono text-zinc-400 mt-1 leading-snug">${esc(m.sub)}</div>
               </div>
             `
               )
@@ -823,7 +823,7 @@ const galleryPayload = {
         </div>
         <div class="rounded-xl bg-void/75 border border-vermilion/25 p-3.5 space-y-1">
           <div class="text-[11px] font-mono text-vermilion uppercase tracking-wider">${esc(labels.riskGateHeading)}</div>
-          <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${esc(item.riskNote)}</p>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${esc(item.riskNote)}</p>
         </div>
       `;
     }
@@ -841,7 +841,7 @@ const galleryPayload = {
         <div class="space-y-2">
           <div class="text-sm sm:text-base font-medium text-alabaster">${esc(item.issueTitle)}</div>
           <div class="text-xs font-mono text-vermilion">${esc(labels.rootCausePrefix)}${esc(item.rootCategory)}</div>
-          <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${esc(item.summary)}</p>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${esc(item.summary)}</p>
         </div>
         <div class="rounded-xl bg-void/75 border border-vermilion/25 p-3.5 space-y-1.5">
           <div class="text-[11px] font-mono text-vermilion uppercase tracking-wider">${esc(labels.fixAdviceHeading)}</div>

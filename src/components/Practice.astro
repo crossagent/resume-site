@@ -99,7 +99,7 @@ const acceptanceRows = isEn
       </div>
       <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
         <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Core Feature Alignment' : '核心五官 / 轮廓均差'}</dt>
-        <dd class="text-2xl sm:text-3xl font-mono font-medium text-emerald-700 mt-1.5 tabular-nums">
+        <dd class="text-2xl sm:text-3xl font-mono font-medium text-emerald-400 mt-1.5 tabular-nums">
           0.49–1.04 <span class="text-xs font-sans text-warm-serif font-normal">px</span>
         </dd>
         <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
@@ -198,7 +198,7 @@ const acceptanceRows = isEn
                 <figcaption>{isEn ? 'Profile lip peak aligns, but single-point edit distorts the front lip curve.' : '侧面唇尖对准了，但单点拉高影响了正面唇弓弧度。'}</figcaption>
               </figure>
               <figure class="proof">
-                <p class="proof-label text-emerald-700">{isEn ? 'Co-tune #26 + #22 · Both views balanced' : '联动微调 26 + 22 号 · 正侧曲线同时贴合'}</p>
+                <p class="proof-label text-emerald-400">{isEn ? 'Co-tune #26 + #22 · Both views balanced' : '联动微调 26 + 22 号 · 正侧曲线同时贴合'}</p>
                 <a href={media('head-align-lip-after.webp')} target="_blank" rel="noopener noreferrer">
                   <img
                     src={media('head-align-lip-after.webp')}
@@ -307,7 +307,7 @@ const acceptanceRows = isEn
           <figure class="proof">
             <p class="proof-label flex items-center justify-between gap-2">
               <span>{isEn ? '3-View Orthographic Sign-Off · Front, Side & Back Concept vs. Fitted Head' : '正、侧、背三视图同位核验总板 · 原画基准 vs 拟合成果'}</span>
-              <span class="text-[10px] font-mono text-emerald-700">FRONT · SIDE · BACK</span>
+              <span class="text-[10px] font-mono text-emerald-400">FRONT · SIDE · BACK</span>
             </p>
             <a href={media('head-fit-all-views.webp')} target="_blank" rel="noopener noreferrer">
               <img
@@ -355,7 +355,7 @@ const acceptanceRows = isEn
                   <tr>
                     <td class="py-2 px-3 text-alabaster font-medium">{row.region}</td>
                     <td class="py-2 px-3 text-right font-mono text-stone-muted tabular-nums">{row.baseErr}</td>
-                    <td class="py-2 px-3 text-right font-mono text-emerald-700 font-medium tabular-nums">{row.fittedErr}</td>
+                    <td class="py-2 px-3 text-right font-mono text-emerald-400 font-medium tabular-nums">{row.fittedErr}</td>
                   </tr>
                 ))}
               </tbody>
@@ -446,7 +446,7 @@ const acceptanceRows = isEn
               <figcaption>{isEn ? 'Playable greybox baseline: four vaults, core scoring, and resources.' : '可运行功能灰盒：四座库位、基本计分和资源。'}</figcaption>
             </figure>
             <figure class="proof">
-              <p class="proof-label text-emerald-700">{isEn ? '02:57:03 · Round 5 / Match Second 6' : '02:57:03 · 第五轮 / 游戏第 6 秒'}</p>
+              <p class="proof-label text-emerald-400">{isEn ? '02:57:03 · Round 5 / Match Second 6' : '02:57:03 · 第五轮 / 游戏第 6 秒'}</p>
               <a href={media('game-gold-final-06.webp')} target="_blank" rel="noopener noreferrer">
                 <img
                   src={media('game-gold-final-06.webp')}
@@ -476,7 +476,7 @@ const acceptanceRows = isEn
                 <figcaption>{isEn ? 'Center mine at 0, B & C tied; early HUD and prompt layout.' : '中央矿区 0，B、C 并列；旧版提示与功能布局。'}</figcaption>
               </figure>
               <figure class="proof">
-                <p class="proof-label text-emerald-700">{isEn ? 'Round 5 · Second 87' : '第五轮 · 游戏第 87 秒'}</p>
+                <p class="proof-label text-emerald-400">{isEn ? 'Round 5 · Second 87' : '第五轮 · 游戏第 87 秒'}</p>
                 <a href={media('game-gold-final-87.webp')} target="_blank" rel="noopener noreferrer">
                   <img
                     src={media('game-gold-final-87.webp')}
@@ -578,12 +578,12 @@ const acceptanceRows = isEn
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 0.85rem;
-    border: 1px solid rgba(32,37,43,.20);
+    border: 1px solid rgba(244, 244, 240, 0.18);
     color: var(--color-alabaster);
     border-radius: 999px;
   }
   .timeline {
-    border-left: 1px solid rgba(32,37,43,.20);
+    border-left: 1px solid rgba(244, 244, 240, 0.18);
     margin-left: 1.45rem;
     padding-left: 2.15rem;
     display: grid;
@@ -597,7 +597,7 @@ const acceptanceRows = isEn
     position: absolute;
     left: calc(-2.15rem - 25px);
     top: -0.15rem;
-    background: #FFFFFF;
+    background: #151519;
     border-radius: 17px;
   }
   .event-time {
@@ -620,15 +620,15 @@ const acceptanceRows = isEn
   }
   .inspect-status {
     background: #ff776d16;
-    color: #A32A21;
+    color: #ff9288;
   }
   .retry-status {
     background: #63d9a516;
-    color: #176743;
+    color: #77e2b5;
   }
   .learn-status {
     background: #a1b9ff16;
-    color: #365A98;
+    color: #b6c8ff;
   }
   .event h3 {
     color: var(--color-alabaster);
@@ -659,10 +659,10 @@ const acceptanceRows = isEn
     }
   }
   .evidence {
-    border: 1px solid rgba(32,37,43,.14);
+    border: 1px solid rgba(244, 244, 240, 0.12);
     border-radius: 0.75rem;
     padding: 0.9rem;
-    background: rgba(32,37,43,.025);
+    background: rgba(9, 9, 11, 0.25);
   }
   .evidence summary {
     cursor: pointer;
@@ -672,10 +672,10 @@ const acceptanceRows = isEn
     line-height: 1.5;
   }
   .proof {
-    border: 1px solid rgba(32,37,43,.14);
+    border: 1px solid rgba(244, 244, 240, 0.12);
     border-radius: 0.75rem;
     overflow: hidden;
-    background: rgba(32,37,43,.035);
+    background: rgba(9, 9, 11, 0.55);
   }
   .proof-label {
     font-size: 0.75rem;
