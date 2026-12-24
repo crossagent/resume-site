@@ -13,16 +13,19 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
 const practiceHref = localizePath(base, lang, '/practice/');
 ---
 
-<section id="nano-studio" class="max-w-6xl mx-auto px-5 sm:px-10 py-12 sm:py-16 hairline-t">
-  <div class="mb-6">
-    <p class="text-[11px] font-mono tracking-[0.2em] text-vermilion mb-2">04 / INDEPENDENT R&amp;D</p>
-    <h2 class="text-2xl sm:text-3xl text-alabaster font-medium tracking-tight">
-      {isEn ? 'Independent R&D: Two Flagship Frameworks' : '独立研发：两个代表框架与真实实践'}
+<section id="independent-research" class="max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-20 hairline-t">
+  <span id="nano-studio" class="sr-only" aria-hidden="true"></span>
+  <div class="mb-7 pb-6 hairline-b">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vermilion/12 border border-vermilion/30 text-[11px] font-mono tracking-[0.18em] uppercase text-vermilion mb-3">
+      <span>{isEn ? 'PART 02 · INDEPENDENT RESEARCH' : 'PART 02 · 个人独立研究'}</span>
+    </div>
+    <h2 class="text-2xl sm:text-4xl text-alabaster font-medium tracking-tight">
+      {isEn ? 'Personal AI Research & Experimental Frameworks' : '个人独立研究：框架探索与实机实践'}
     </h2>
     <p class="text-sm text-stone-muted mt-2 max-w-3xl leading-relaxed">
       {isEn
-        ? 'Ongoing independent explorations separated from the shipped commercial cases above—focused on an AI reality-show UGC framework and a general workflow framework for operating Agents in real production.'
-        : '以下两个独立研发框架仍在持续迭代中，与上方已验证的商业成果明确区分——分别探索「AI 真人秀的 UGC 框架」与「操作 Agent 的通用工作流框架」。'}
+        ? 'Separate from Part 01’s team-shipped tools, these ongoing personal projects explore two frontiers: an AI reality-show UGC framework in UE 5, and a general workflow framework for operating Agents across real creative pipelines.'
+        : '与第一部分「已在组织中使用」的商业工具明确区分——以下是我持续迭代的个人独立研究，聚焦「AI 真人秀的 UGC 框架」与「操作 Agent 的通用工作流框架」两个方向。'}
     </p>
   </div>
 
@@ -70,11 +73,11 @@ const practiceHref = localizePath(base, lang, '/practice/');
   >
     <div>
       <p class="text-[11px] font-mono text-vermilion">
-        {isEn ? 'WORK IN PROGRESS · REAL EVIDENCE TIMELINES' : 'PRACTICE · 真实迭代时间线与前后对照'}
+        {isEn ? 'PRACTICE · REAL EVIDENCE TIMELINES' : 'PRACTICE · 真实迭代时间线与前后对照'}
       </p>
       <p class="text-sm text-alabaster font-medium mt-1">
         {isEn
-          ? 'Inspect real timelines: film shot self-correction, numbered 3D Head-Space Alignment UI, and 5-round CausalStage UE 5.9 iterations'
+          ? 'Inspect three real timelines: film shot self-correction, numbered 3D Head-Space Alignment UI, and 5-round CausalStage UE 5.9 iterations'
           : '沿真实时间线看三个实证：影视镜头自检修正、数字人「头模空间对齐」人机交互界面、以及 CausalStage 铸金库 5 轮实机迭代'}
       </p>
     </div>

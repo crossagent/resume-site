@@ -149,16 +149,25 @@ const galleryPayload = {
 ---
 
 <section id="works" class="max-w-6xl mx-auto px-5 sm:px-10 py-10 sm:py-14">
-  <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
-    <div>
-      <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">01 / SELECTED WORKS</div>
-      <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster">
-        {isEn ? 'Shipped & Verified Commercial Outcomes' : '已落地验证的商业成果'}
-      </h2>
+  <div class="reveal mb-8 sm:mb-10 pb-6 hairline-b">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vermilion/12 border border-vermilion/30 text-[11px] font-mono tracking-[0.18em] uppercase text-vermilion mb-3">
+      <span>{isEn ? 'PART 01 · USED IN ORGANIZATION' : 'PART 01 · 已在组织中使用'}</span>
     </div>
-    <p class="text-xs font-mono text-stone-muted">
-      {isEn ? 'Live production data · Expand for full cases & evidence' : '工作实测 · 点击展开完整案例与证据'}
-    </p>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster">
+          {isEn ? 'Shipped AI Toolchains in Live R&D Teams' : '研发组织内已落地使用的 AI 工具链'}
+        </h2>
+        <p class="text-sm text-stone-muted mt-2 max-w-2xl leading-relaxed">
+          {isEn
+            ? 'Production-grade AI workflows deployed inside live commercial game teams—followed below by the human-AI workflow principles and TD tool-trimming methodology distilled from shipping them.'
+            : '以下案例均已部署在真实商业游戏研发组织中高频使用；紧随其后的是从落地实践中沉淀出的人机协作流程与技术策划工具链方法论。'}
+        </p>
+      </div>
+      <p class="text-xs font-mono text-stone-muted shrink-0">
+        {isEn ? 'Live telemetry · Expand for full evidence' : '正式区实测 · 点击展开完整证据'}
+      </p>
+    </div>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-start">

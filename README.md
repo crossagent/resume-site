@@ -2,12 +2,12 @@
 
 基于 **Astro 5 + Tailwind CSS v4** 构建的双端（移动端 + PC 端）自适应中英文双语个人作品集网站。全部字体、样式、图标与优化后图片均在构建期本地打包，零外部运行时 CDN 依赖，支持极速首屏加载。
 
-## 作品集的中英文双版结构
+## AI 作品集的双主线与中英文双版结构
 
 - **中文版（默认）**：
-  - `/`：职业简介、已验证的商业案例（完整证据可展开）、核心研发理念、技术策划工具链思路、独立研发代表框架入口（**CausalStage — AI 真人秀的 UGC 框架** & **Nano Studio — 操作 Agent 的通用工作流框架**）。
+  - `/`：AI 作品集总览，明确按两条主线展开——**Part 01 已在组织中使用**（配表 Agent、知识库与 Bug 自动归因 + 落地方法论与工具链原则）与 **Part 02 个人独立研究**（**CausalStage — AI 真人秀的 UGC 框架** & **Nano Studio — 操作 Agent 的通用工作流框架** + 实践成果入口）。
   - `/nano-studio/`：Nano Studio（操作 Agent 的通用工作流框架）设计理念与核心生产机制。
-  - `/practice/`：以真实时间线呈现 Nano Studio 影视镜头自检修正，以及 CausalStage（AI 真人秀 UGC 框架）在 UE 5 中的 5 轮实机迭代与前后对照。
+  - `/practice/`：三个真实实践时间线——影视镜头自检修正、数字人「头模空间对齐」136 编号锚点人机协同界面、CausalStage 在 UE 5 中的 5 轮实机迭代与前后对照。
 - **English Version**：
   - `/en/`、`/en/nano-studio/`、`/en/practice/`：与中文版逐页镜像，顶部导航栏支持一键在当前页面无损切换 `EN` / `中文`，并自带 `canonical` 与 `hreflang` 标记。
 

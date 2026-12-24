@@ -1,6 +1,6 @@
 ---
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
-import { getPortfolio, localizePath, type Locale } from '../data/portfolio';
+import { getPortfolio, type Locale } from '../data/portfolio';
 
 interface HeroBgMedia {
   src: string;
@@ -18,13 +18,11 @@ interface Props {
 const { bgMedia, lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const { heroStats, siteMeta } = getPortfolio(lang);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const nanoHref = localizePath(base, lang, '/nano-studio/');
 ---
 
 <section
   id="hero"
-  aria-label={isEn ? 'Portfolio hero' : '个人作品集首屏'}
+  aria-label={isEn ? 'AI Portfolio hero' : 'AI 作品集首屏'}
   class="relative min-h-[min(76svh,700px)] lg:min-h-[min(86svh,760px)] flex flex-col justify-between overflow-hidden bg-void pt-32 md:pt-28 pb-8 sm:pb-12"
 >
   <!-- Atmospheric Architectural Studio Backdrop -->
@@ -54,38 +52,39 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
       </p>
 
       <h1 class="editorial-display">
-        {siteMeta.name}
-        <span class="editorial-serif-accent font-normal block text-[clamp(1.65rem,5.2vw,3.5rem)] leading-tight">
-          Senior Technical Designer
+        {isEn ? 'AI Portfolio' : 'AI 作品集'}
+        <span class="editorial-serif-accent font-normal block text-[clamp(1.5rem,4.6vw,3.1rem)] leading-tight mt-1">
+          {isEn ? 'Xiaoyu Zhou · Senior Technical Designer' : '周笑宇 · 资深技术策划'}
         </span>
       </h1>
 
-      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed">
+      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-2xl leading-relaxed">
         {isEn
-          ? 'Senior Technical Game Designer with a software engineering background and 16+ years in game development across Tencent, ByteDance, Moonton, and Wuduan—focused on gameplay systems, UGC frameworks, production toolchains, and real-world AI Agent workflows.'
-          : '资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统架构、UGC 玩法框架、研发工具链与生产级 AI Agent 落地。'}
+          ? 'This site is my dedicated AI portfolio alongside my general resume—focused on game production pipelines and interactive systems across two tracks: production AI toolchains already used inside live R&D teams, and independent research on next-gen Agent workflows & AI reality-show UGC.'
+          : '本站是配合通用简历的 AI 专题作品集，聚焦游戏研发管线与互动玩法，按两条主线展开：一是已在研发组织中高频落地的生产级 AI 工具链，二是面向下一代 Agent 工作流与 AI 真人秀 UGC 的个人独立研究。'}
       </p>
 
-      <div class="no-print mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+      <!-- Two-Track Portfolio Switch / Entry -->
+      <div class="no-print mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5">
         <a
           href="#works"
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-void hover:bg-white transition-colors"
         >
-          <span>{isEn ? 'Commercial Results' : '查看已验证商业成果'}</span>
+          <span>{isEn ? '01 · Used in Organization' : '01 · 已在组织中使用'}</span>
           <ArrowDown class="w-3.5 h-3.5" />
         </a>
         <a
-          href={nanoHref}
-          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono tracking-wider hairline-all bg-void/55 backdrop-blur-sm text-alabaster hover:border-white/35 transition-colors"
+          href="#independent-research"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono tracking-wider hairline-all bg-void/60 backdrop-blur-sm text-alabaster hover:border-vermilion/50 transition-colors"
         >
-          <span>{isEn ? 'Explore Nano Studio' : '探索 Nano Studio'}</span>
-          <ArrowUpRight class="w-3.5 h-3.5 text-vermilion" />
+          <span>{isEn ? '02 · Independent Research' : '02 · 个人独立研究'}</span>
+          <ArrowDown class="w-3.5 h-3.5 text-vermilion" />
         </a>
         <a
           href="https://github.com/crossagent"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-sm text-alabaster hover:text-vermilion py-2"
+          class="inline-flex items-center gap-1.5 text-sm text-alabaster hover:text-vermilion py-2 px-1"
         >
           GitHub <ArrowUpRight class="size-3.5" />
         </a>
