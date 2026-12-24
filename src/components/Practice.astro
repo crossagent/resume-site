@@ -80,21 +80,21 @@ const acceptanceRows = isEn
     </h2>
     <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
       {isEn
-        ? 'Instead of debating “does the face look close enough?” through vague prompts, this pipeline introduces numbered spatial review checkpoints across front and side plates—locking 234 human-confirmed anchors before fitting. Concept art, review checkpoints, and the final UE-compatible 3D head share one exact review viewport so every contour can be verified visually and quantitatively.'
-        : '不再靠“感觉嘴唇怪怪的、鼻子再挺点”和 AI 反复抽卡：这条管线先用带编号的空间审核点让人与 Agent 对齐五官与轮廓（共锁定 234 个人工确认审核点），再在同一正交审核视口下直接对照验收最终的 UE 兼容 3D 头模——视觉贴合与像素误差一目了然。'}
+        ? 'Instead of debating “does the face look close enough?” through vague prompts, this pipeline introduces numbered spatial review checkpoints across front and side plates—expanding to 294 anatomical anchors that cover not only facial contours, but also bilateral nasal bridge ridges and zygomatic/cheekbone curves. Concept art, review checkpoints, and the fitted UE-compatible 3D head share one exact review viewport.'
+        : '不再靠“感觉嘴唇怪怪的、鼻子再挺点”和 AI 反复抽卡：这条管线用带编号的空间审核点让人与 Agent 对齐五官与立体骨相——目前已完善至 294 个空间审核点，除五官外轮廓外，进一步追加了双侧鼻骨脊线与颧骨/颧弓弧线表达。原画、审核点与最终的 UE 兼容 3D 头模锁定在同一正交视口下，贴合精度一目了然。'}
     </p>
 
     <!-- 3-Column Outcome Metrics -->
     <dl class="metrics-bar mt-6 mb-6 grid grid-cols-1 sm:grid-cols-3 hairline-all rounded-xl overflow-hidden">
       <div class="p-4 bg-void/55">
-        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Spatial Review Checkpoints' : '锁定空间审核点'}</dt>
+        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Spatial Review Checkpoints' : '空间审核点（含骨相）'}</dt>
         <dd class="text-2xl sm:text-3xl font-mono font-medium text-alabaster mt-1.5 tabular-nums">
-          234 <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'locked anchors' : '人工定案锚点'}</span>
+          294 <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'anatomical anchors' : '解剖与骨相锚点'}</span>
         </dd>
         <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
           {isEn
-            ? 'Unified front, side, and back checkpoints with anatomical labels and explicit conflict flags.'
-            : '正、侧、背三视图统一审核基准，按解剖部位分层标注并前置暴露原画冲突。'}
+            ? 'Covers facial contours plus nasal bridge ridges & cheekbone arch, surfacing 2D conflicts upfront.'
+            : '覆盖五官轮廓与双侧鼻骨脊线、颧骨颧弓弧线，前置暴露正侧原画视角冲突。'}
         </p>
       </div>
       <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
@@ -219,17 +219,17 @@ const acceptanceRows = isEn
       <section class="event retry">
         <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
         <p class="event-time">
-          11:57 → 13:13 <span class="status retry-status">{isEn ? '02 · Layered semantic checkpoints locked (234 pts)' : '02 · 分层语义审核点补全并定案（234 点）'}</span>
+          11:57 → 14:06 <span class="status retry-status">{isEn ? '02 · Expand to 294 checkpoints (nasal bone & cheekbone)' : '02 · 升级至 294 审核点，追加鼻骨与颧骨骨相表达'}</span>
         </p>
         <h3>
           {isEn
-            ? '“Separate brows, eyelid creases, lid rims, pupils, jaw & ears—surface 2D concept conflicts before modeling.”'
-            : '「把眉形、双眼皮、上下睑缘、瞳孔、下颌与耳廓拆层标清——拟合前先抓出正侧原画冲突。」'}
+            ? '“Beyond flat silhouettes—add nasal bridge ridges and cheekbone arches so 3D facial volume locks cleanly.”'
+            : '「不止于平面外轮廓——追加双侧鼻骨脊线与颧骨颧弓弧线，把面中立体骨相也锁准。」'}
         </h3>
         <p>
           {isEn
-            ? 'Expanding from initial facial anchors to 234 locked checkpoints gave every anatomical layer clear review rules: pupils (#127/#128) validate gaze without pulling skin, hair-occluded areas are marked as estimated rather than fake truth, and cross-view conflicts (such as a 22.5 px front-vs-side mismatch on #30) are resolved upfront before generating the 3D head.'
-            : '审图基准完善至 234 个锁定审核点，并对不同部位设立清晰边界：瞳孔中心（127/128 号）仅校眼位与视线、不参与皮肤形变；头发遮挡区显式标为推定而非强约束；正侧原画打架处（如 30 号点相差 22.5 px）在进入建模前即提前暴露并定案。'}
+            ? 'The review standard evolved from 136 to 234 and now 294 spatial checkpoints: separating brows, eyelid creases, lid rims, pupils (#127/#128), jawline, ears, bilateral nasal bridge ridges, and continuous cheekbone-to-ear arches. Cross-view conflicts (such as a 22.5 px mismatch on #30) surface visually before modeling begins.'
+            : '审图基准从 136 点、234 点演进至最新 294 个空间审核点：除清晰拆分眉形、双眼皮、上下睑缘、瞳孔（127/128 号仅校视线不扯皮肤）、下颌与耳廓外，进一步补齐从眉心贯通至鼻翼的双侧鼻骨脊线与横贯面中到耳前的颧骨/颧弓弧线，让 3D 骨相与体积也有明确审核标尺。'}
         </p>
         <div class="compare-inline">
           <div class="grid sm:grid-cols-[0.82fr_1fr] gap-3 sm:gap-4 mt-4 items-center">
@@ -262,8 +262,8 @@ const acceptanceRows = isEn
                 </li>
                 <li>
                   {isEn
-                    ? 'Once humans approve the 234 spatial checkpoints, downstream acceptance becomes an objective pixel check.'
-                    : '人工拍板锁定 234 个空间审核点后，后续每轮迭代都有客观统一的验收标尺。'}
+                    ? 'Once humans approve the 294 spatial checkpoints (including nasal bone & cheekbone curves), downstream acceptance becomes an objective pixel check.'
+                    : '人工拍板锁定 294 个空间审核点（含鼻骨与颧骨结构线）后，后续每轮迭代都有客观统一的验收标尺。'}
                 </li>
               </ul>
             </div>
@@ -271,64 +271,52 @@ const acceptanceRows = isEn
         </div>
       </section>
 
-      <!-- Step 03: Multi-View Visual Sign-Off & Clean 3D Result -->
+      <!-- Step 03: Bone-Structure Close-Up & 3-View Sign-Off -->
       <section class="event learn">
         <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
         <p class="event-time">
-          13:30 <span class="status learn-status">{isEn ? '03 · 3-view sign-off & clean 3D head output' : '03 · 三视图同位核验与最终纯净 3D 成品'}</span>
+          14:06 <span class="status learn-status">{isEn ? '03 · Nasal bone & cheekbone review close-up + 3-view board' : '03 · 鼻骨/颧骨骨相特写与正侧背三视图核验总板'}</span>
         </p>
         <h3>
           {isEn
-            ? '“Check front, side, back, and 45° side-by-side—both with review guides and as clean clay.”'
-            : '「正面、左侧、背面与 45° 斜侧全角度验收——既能对照审核点，也能检视纯净灰模质感。」'}
+            ? '“Inspect nasal bridge ridges, cheekbone arches, and full front/side/back alignment at review scale.”'
+            : '「近景核验鼻骨脊线与颧骨颧弓走势，并在正、侧、背三视图同位总板上完成整体把关。」'}
         </h3>
         <p>
           {isEn
-            ? 'Every view is inspected under the exact same framing as the approved concept plates, alongside clean guide-free renders and direct comparisons against the generic UE base head. Fourteen cheek contour guides are also surfaced for optional next-round refinement.'
-            : '最终成品按原画同机位输出正、侧、背三视图核验版与去辅助线的纯净灰模版，并与 UE 标准底模并列对照；同时标出苹果肌等局部待复核弧线，方便后续按需精修。'}
+            ? 'High-magnification facial review sheets let reviewers verify fine bone-structure transitions (nasal bridge to alae, cheekbone sweep to ear) alongside the full front, side, and back alignment board.'
+            : '通过高倍面中特写检视双侧鼻骨到鼻翼、颧骨到耳前的立体走势，并配合正、侧、背三视图同位核验总板一次性确认全局比例与轮廓贴合。'}
         </p>
-        <div class="compare-inline">
-          <div class="grid sm:grid-cols-[1.35fr_0.85fr] gap-3 mt-4">
-            <figure class="proof">
-              <p class="proof-label">{isEn ? '3-View Review Board · Front, Side & Back Alignment' : '三视图审验总板 · 正面 / 左侧 / 背面同位对照'}</p>
-              <a href={media('head-fit-all-views.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('head-fit-all-views.webp')}
-                  width="1600"
-                  height="1065"
-                  loading="lazy"
-                  decoding="async"
-                  alt={isEn ? 'Three-view orthographic comparison of front, side, and back concept plates above the fitted 3D clay head with shared red checkpoints' : '正面、左侧、背面三视图对照：上排原画叠加审核点，下排拟合灰模叠加同一套审核点'}
-                />
-              </a>
-            </figure>
-            <figure class="proof">
-              <p class="proof-label">{isEn ? 'Clean 45° Final Clay · Guides Hidden' : '纯净 45° 灰模成果 · 隐藏审核线'}</p>
-              <a href={media('head-fit-r1-45.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('head-fit-r1-45.webp')}
-                  width="1000"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                  alt={isEn ? 'Clean 45-degree clay render of the fitted UE-compatible digital human head without guide lines' : '去掉审核辅助线后的最终拟合头模 45° 纯净灰模渲染'}
-                />
-              </a>
-            </figure>
-          </div>
-          <figure class="proof mt-3">
+        <div class="compare-inline space-y-3 mt-4">
+          <figure class="proof">
             <p class="proof-label flex items-center justify-between gap-2">
-              <span>{isEn ? 'Full Before / After · UE Standard Base (Top) vs. Fitted Result (Bottom)' : '全局对比：UE 标准底模（上排）vs 拟合成果（下排）'}</span>
-              <span class="text-[10px] font-mono text-emerald-400">FRONT · 45° · SIDE</span>
+              <span>{isEn ? '294-Point Bone-Structure Close-Up · Nasal Bridge Ridges & Cheekbone Arch' : '294 审核点骨相特写 · 双侧鼻骨脊线与颧骨/颧弓弧线'}</span>
+              <span class="text-[10px] font-mono text-vermilion">LATEST · 294 PTS</span>
             </p>
-            <a href={media('head-fit-ue-vs-r1.webp')} target="_blank" rel="noopener noreferrer">
+            <a href={media('dh-294-details.webp')} target="_blank" rel="noopener noreferrer">
               <img
-                src={media('head-fit-ue-vs-r1.webp')}
+                src={media('dh-294-details.webp')}
+                width="1600"
+                height="797"
+                loading="lazy"
+                decoding="async"
+                alt={isEn ? 'High-magnification front and side facial review board showing 294 checkpoints including nasal bridge ridges and cheekbone arch curves' : '正侧高倍面部骨相审核特写，展示最新 294 个审核点含双侧鼻骨脊线与颧骨颧弓立体弧线'}
+              />
+            </a>
+          </figure>
+          <figure class="proof">
+            <p class="proof-label flex items-center justify-between gap-2">
+              <span>{isEn ? '3-View Orthographic Sign-Off · Front, Side & Back Concept vs. Fitted Head' : '正、侧、背三视图同位核验总板 · 原画基准 vs 拟合成果'}</span>
+              <span class="text-[10px] font-mono text-emerald-400">FRONT · SIDE · BACK</span>
+            </p>
+            <a href={media('head-fit-all-views.webp')} target="_blank" rel="noopener noreferrer">
+              <img
+                src={media('head-fit-all-views.webp')}
                 width="1600"
                 height="1065"
                 loading="lazy"
                 decoding="async"
-                alt={isEn ? 'Top row shows generic UE standard base head across front, 45 degrees, and side; bottom row shows fitted digital human head across the same three angles' : '上排为 UE 标准头模正面、45°、侧面；下排为拟合后的数字人头模同角度对照'}
+                alt={isEn ? 'Three-view orthographic comparison of front, side, and back concept plates above the fitted 3D clay head with shared red checkpoints' : '正面、左侧、背面三视图对照：上排原画叠加审核点，下排拟合灰模叠加同一套审核点'}
               />
             </a>
           </figure>

@@ -17,17 +17,16 @@ const views = {
     model: media('dh-front-model.webp'),
     r1: media('dh-front-r1.webp'),
     ue: media('dh-front-ue.webp'),
-    hasConcept: true,
     metrics: isEn
       ? [
           { label: 'Front 4 eyelid rims', before: '4.48 px', after: '0.79 px' },
           { label: 'Upper & lower lip rims', before: '2.89 px', after: '0.77 px' },
-          { label: 'Locked spatial anchors', before: '—', after: '234 pts' },
+          { label: 'Spatial review checkpoints', before: '136 → 234', after: '294 pts' },
         ]
       : [
           { label: '正面四条眼睑缘均差', before: '4.48 px', after: '0.79 px' },
           { label: '正面上下唇外缘均差', before: '2.89 px', after: '0.77 px' },
-          { label: '锁定空间审核锚点', before: '—', after: '234 点' },
+          { label: '空间审核点（含鼻骨/颧骨）', before: '136 → 234', after: '294 点' },
         ],
   },
   side: {
@@ -35,7 +34,6 @@ const views = {
     model: media('dh-side-model.webp'),
     r1: media('dh-side-r1.webp'),
     ue: media('dh-side-ue.webp'),
-    hasConcept: true,
     metrics: isEn
       ? [
           { label: 'Nose bridge / tip / base', before: '5.65 px', after: '0.49 px' },
@@ -48,77 +46,57 @@ const views = {
           { label: '下巴 / 颅顶轮廓均差', before: '5.42 / 51.2 px', after: '0.74 / 0.68 px' },
         ],
   },
-  angle45: {
-    review: '',
-    model: media('dh-45-model.webp'),
-    r1: media('dh-45-r1.webp'),
-    ue: media('dh-45-ue.webp'),
-    hasConcept: false,
-    metrics: isEn
-      ? [
-          { label: 'UE base topology & UV', before: 'Standard', after: '100% preserved' },
-          { label: 'Flipped faces / new overlaps', before: 'Check', after: '0 / 0' },
-          { label: 'Surface smoothness review', before: 'Base head', after: 'Clean clay' },
-        ]
-      : [
-          { label: 'UE 标准拓扑与 UV', before: '标准规格', after: '100% 完整保留' },
-          { label: '翻面 / 新增自交检查', before: '安全护栏', after: '0 / 0' },
-          { label: '45° 立体面型复核', before: '标准底模', after: '纯净灰模成果' },
-        ],
-  },
 };
 
 const labels = isEn
   ? {
       badge: 'INTERACTIVE 3-IN-1 REVIEW VIEWPORT',
-      viewFront: 'Front',
-      viewSide: 'Side',
-      view45: '45° Angle',
+      viewFront: 'Front View',
+      viewSide: 'Side View',
       pairConcept: 'Concept Review ↔ Result',
       pairUe: 'UE Base ↔ Result',
       modeSplit: 'Split Curtain',
       modeOnion: 'Onion-Skin',
-      guidesLabel: 'Review Checkpoints',
+      guidesLabel: '294 Review Guides',
       guidesOn: 'ON',
       guidesOff: 'OFF',
-      tagConcept: 'Concept + Anchors',
+      tagConcept: 'Concept + 294 Guides',
       tagUe: 'UE Standard Base',
-      tagResultGuides: 'Fitted Result + Anchors',
+      tagResultGuides: 'Fitted Result + Guides',
       tagResultClean: 'Fitted Result (Clean)',
       presetResult: '0% Result',
       presetHalf: '50% Blend',
       presetRef: '100% Ref',
-      dragHintSplit: 'Drag across face to verify pixel-locked alignment',
-      dragHintOnion: 'Slide opacity to overlay concept directly on 3D head',
+      dragHintSplit: 'Drag across face to verify pixel-locked alignment (with nasal bone & cheekbone curves)',
+      dragHintOnion: 'Slide opacity to overlay concept directly on the fitted 3D head',
       metricsHeading: 'Current View Acceptance',
       takeaway:
-        'Concept reference, 234 spatial review anchors, and the fitted 3D head lock into one review viewport—turning subjective likeness debates into pixel-accurate sign-off.',
+        'Concept reference, 294 spatial review checkpoints (now including nasal bridge ridges and zygomatic/cheekbone curves), and the fitted 3D head lock into one review viewport.',
       sliderAria: 'Comparison split or overlay slider',
     }
   : {
       badge: '可交互三合一审核视口',
-      viewFront: '正面',
-      viewSide: '侧面',
-      view45: '45° 斜侧',
+      viewFront: '正面视角',
+      viewSide: '侧面视角',
       pairConcept: '原画审核 ↔ 拟合成果',
       pairUe: 'UE 标准底模 ↔ 拟合成果',
       modeSplit: '卷帘对比',
       modeOnion: '叠影透视',
-      guidesLabel: '审核点与参考线',
+      guidesLabel: '294 审核点线',
       guidesOn: '显示',
       guidesOff: '隐藏',
-      tagConcept: '原画 + 审核点',
+      tagConcept: '原画 + 294 审核线',
       tagUe: 'UE 标准底模',
-      tagResultGuides: '拟合成果 + 审核点',
+      tagResultGuides: '拟合成果 + 审核线',
       tagResultClean: '拟合成果（纯净）',
       presetResult: '0% 看成果',
       presetHalf: '50% 对照',
       presetRef: '100% 看基准',
-      dragHintSplit: '左右拖动卷帘，实测原画与 3D 成果的像素级贴合',
+      dragHintSplit: '左右拖动卷帘，实测原画与 3D 成果的像素级贴合（已追加鼻骨与颧骨弧线）',
       dragHintOnion: '滑动叠影透明度，把 2D 原画直接透视叠加到 3D 头模',
       metricsHeading: '当前视角验收读数',
       takeaway:
-        '原画基准、234 个空间审核点与最终 3D 拟合头模锁定在同一审核视口中——审图与验收所见即所得，告别“感觉像不像”的口头拉扯。',
+        '原画基准、294 个空间审核点（已追加双侧鼻骨脊线与颧骨颧弓立体弧线）与最终 3D 拟合头模锁定在同一审核视口中——审图与验收所见即所得。',
       sliderAria: '审核对比滑块',
     };
 ---
@@ -140,14 +118,14 @@ const labels = isEn
       </span>
     </div>
 
-    <!-- Camera View Switcher -->
+    <!-- Front / Side View Switcher -->
     <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface hairline-all" role="tablist" aria-label={isEn ? 'Camera angle' : '审核视角'}>
       <button
         type="button"
         role="tab"
         aria-selected="true"
         data-hr-view="front"
-        class="hr-tab px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+        class="hr-tab px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
       >
         {labels.viewFront}
       </button>
@@ -156,18 +134,9 @@ const labels = isEn
         role="tab"
         aria-selected="false"
         data-hr-view="side"
-        class="hr-tab px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+        class="hr-tab px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
       >
         {labels.viewSide}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected="false"
-        data-hr-view="angle45"
-        class="hr-tab px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
-      >
-        {labels.view45}
       </button>
     </div>
   </div>
@@ -189,7 +158,7 @@ const labels = isEn
           height="960"
           decoding="async"
           draggable="false"
-          alt={isEn ? 'Fitted 3D digital human head aligned with spatial review checkpoints' : '与空间审核点像素对齐的 3D 数字人拟合头模'}
+          alt={isEn ? 'Fitted 3D digital human head aligned with 294 spatial review checkpoints' : '与 294 个空间审核点像素对齐的 3D 数字人拟合头模'}
           class="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
 
@@ -331,7 +300,7 @@ const labels = isEn
             <div class="flex items-center justify-between gap-3 text-xs py-1 hairline-b last:border-b-0">
               <span class="text-stone-muted">{m.label}</span>
               <span class="font-mono tabular-nums shrink-0">
-                {m.before !== '—' && <span class="text-stone-muted/80 line-through mr-1.5">{m.before}</span>}
+                {m.before !== '—' && <span class="text-stone-muted/80 mr-1.5">{m.before} →</span>}
                 <span class="text-emerald-400 font-medium">{m.after}</span>
               </span>
             </div>
@@ -366,7 +335,6 @@ const labels = isEn
     const guidesBtn = root.querySelector<HTMLButtonElement>('[data-hr-guides]');
     const guidesBadge = root.querySelector<HTMLElement>('[data-hr-guides-badge]');
     const metricsBox = root.querySelector<HTMLElement>('[data-hr-metrics]');
-    const conceptBtn = root.querySelector<HTMLButtonElement>('[data-hr-pair="concept"]');
 
     const viewBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hr-view]'));
     const pairBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hr-pair]'));
@@ -376,7 +344,7 @@ const labels = isEn
     if (!stage || !baseImg || !overlayImg || !divider || !range) return;
 
     const state = {
-      view: 'front' as 'front' | 'side' | 'angle45',
+      view: 'front' as 'front' | 'side',
       pair: 'concept' as 'concept' | 'ue',
       mode: 'split' as 'split' | 'onion',
       guides: true,
@@ -398,8 +366,8 @@ const labels = isEn
         right.className = 'font-mono tabular-nums shrink-0';
         if (m.before && m.before !== '—') {
           const oldSpan = document.createElement('span');
-          oldSpan.className = 'text-stone-muted/80 line-through mr-1.5';
-          oldSpan.textContent = m.before;
+          oldSpan.className = 'text-stone-muted/80 mr-1.5';
+          oldSpan.textContent = m.before + ' →';
           right.appendChild(oldSpan);
         }
         const newSpan = document.createElement('span');
@@ -415,16 +383,6 @@ const labels = isEn
 
     const render = () => {
       const v = views[state.view];
-      if (!v.hasConcept && state.pair === 'concept') {
-        state.pair = 'ue';
-      }
-
-      if (conceptBtn) {
-        conceptBtn.disabled = !v.hasConcept;
-        conceptBtn.classList.toggle('opacity-40', !v.hasConcept);
-        conceptBtn.classList.toggle('pointer-events-none', !v.hasConcept);
-      }
-
       const targetBase = state.guides ? v.model : v.r1;
       const targetOverlay = state.pair === 'concept' ? v.review : v.ue;
 
@@ -513,7 +471,7 @@ const labels = isEn
 
     viewBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const next = btn.dataset.hrView as 'front' | 'side' | 'angle45';
+        const next = btn.dataset.hrView as 'front' | 'side';
         if (!next) return;
         state.view = next;
         render();
@@ -523,7 +481,7 @@ const labels = isEn
     pairBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const next = btn.dataset.hrPair as 'concept' | 'ue';
-        if (!next || btn.disabled) return;
+        if (!next) return;
         state.pair = next;
         render();
       });

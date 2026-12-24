@@ -1,7 +1,6 @@
 ---
 import { ArrowUpRight, GitBranch, Workflow, Layers3 } from '@lucide/astro';
 import { localizePath, type Locale } from '../data/portfolio';
-import HeadReviewStage from './HeadReviewStage.astro';
 
 interface Props {
   lang?: Locale;
@@ -88,18 +87,6 @@ const principles = isEn
         text: '统一调度专业 3D 软件、游戏引擎、云端生成服务或外部 Agent 在原生工程上协作，预览、候选、验收与发布分开，换模型或工具不影响交付标准。',
       },
     ];
-
-const digitalHumanMetrics = isEn
-  ? [
-      { value: '234 pts', label: 'Human-confirmed spatial review anchors uniting front, side, and back sign-off' },
-      { value: '0.49–1.04 px', label: 'Mean alignment error across nose, lips, eyelids, chin, crown & forehead' },
-      { value: '100% Compatible', label: 'Preserves UE standard head topology & UV spec (0 flipped faces, 0 new overlaps)' },
-    ]
-  : [
-      { value: '234 审核点', label: '人工定案的三维空间审核基准，正/侧/背视角统一对齐' },
-      { value: '0.49–1.04 px', label: '核心五官与轮廓拟合均差（鼻梁 0.49、唇缘 0.77、眼睑 0.79、额头 1.04）' },
-      { value: '100% 兼容 UE', label: '完整保留 UE 标准头模拓扑与 UV 规范，零翻面、零新增自交' },
-    ];
 ---
 
 <section id="nano-studio" aria-labelledby="nano-heading" class="nano-section max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-10 sm:pb-14">
@@ -140,66 +127,8 @@ const digitalHumanMetrics = isEn
     </div>
   </div>
 
-  <!-- Flagship Interactive Output: Put the WOW right up front or right after framework -->
-  <div class="studio-card rounded-2xl p-5 sm:p-7 mb-9 sm:mb-12">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <p class="text-[11px] font-mono tracking-[0.16em] text-vermilion uppercase">
-        {isEn ? 'REPRESENTATIVE OUTPUT · DIGITAL HUMAN 3D HEAD PIPELINE' : '代表生产产出 · 数字人 3D 头模生成管线'}
-      </p>
-      <span class="text-xs font-mono text-stone-muted">
-        {isEn ? '3-in-1 Review Viewport · 2026.12.24' : '三合一审核视口 · 2026.12.24'}
-      </span>
-    </div>
-
-    <h2 class="text-xl sm:text-3xl text-alabaster font-medium tracking-tight">
-      {isEn
-        ? 'High-Fidelity Digital Human Generation: Spatial Review Checkpoints to UE-Ready Head Result'
-        : '高保真数字人生成管线：空间审核点校准 → UE 标准头模精准拟合'}
-    </h2>
-    <p class="text-sm text-stone-muted mt-2.5 max-w-3xl leading-relaxed">
-      {isEn
-        ? 'Our most mature Nano Studio pipeline replaces vague prompt guessing with a pixel-locked 3-in-1 review viewport. Humans and Agents lock 234 numbered spatial checkpoints across the concept turnaround first, then inspect the fitted UE-compatible 3D head under the exact same review framing—drag the slider below to verify alignment live.'
-        : '这是 Nano Studio 目前最成熟的一条实战管线：用「像素锁定的三合一审核视口」替代玄学 Prompt 盲猜。人与 Agent 先在正侧原画上锁定 234 个带编号的空间审核点，再在同一审核视角下直接对照验收最终的 UE 标准头模拟合成果——拖动下方滑块即可亲自核验贴合精度。'}
-    </p>
-
-    <div class="grid sm:grid-cols-3 gap-3 mt-5 mb-5">
-      {digitalHumanMetrics.map((m) => (
-        <div class="rounded-xl hairline-all bg-void/55 p-3.5 sm:p-4">
-          <p class="text-xl sm:text-2xl font-mono font-medium text-alabaster tabular-nums">{m.value}</p>
-          <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">{m.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <HeadReviewStage lang={lang} compact />
-
-    <div class="mt-6 pt-5 hairline-t flex flex-wrap gap-3 items-center justify-between">
-      <p class="text-xs text-stone-muted max-w-xl leading-relaxed">
-        {isEn
-          ? 'Dive into the full Practice record: numbered callout dialogue, lip & eyelid review proofs, full 8-region acceptance table, and CausalStage UE 5.9 iterations.'
-          : '进入实践成果页查看完整实录：编号点名审核对话、唇弓与眼部审核特写、全区域量化验收表，以及 CausalStage UE 5.9 实机迭代。'}
-      </p>
-      <div class="flex flex-wrap gap-2.5">
-        <a
-          href={practiceHref + '#head-loop'}
-          class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-2.5 font-medium text-sm hover:bg-white transition-colors"
-        >
-          {isEn ? 'Inspect Full Review Record' : '查看数字人审核与验收实录'}
-          <ArrowUpRight class="size-4" />
-        </a>
-        <a
-          href={practiceHref + '#game-loop'}
-          class="inline-flex items-center gap-2 rounded-full hairline-all text-alabaster px-4 py-2.5 text-sm hover:border-vermilion/50 transition-colors"
-        >
-          {isEn ? 'CausalStage UE 5.9' : 'CausalStage 实机'}
-          <ArrowUpRight class="size-4 text-vermilion" />
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- Framework Core Architecture -->
-  <div class="studio-card rounded-2xl p-5 sm:p-7">
+  <div class="studio-card rounded-2xl p-5 sm:p-7 mb-9 sm:mb-14">
     <div class="flex flex-wrap gap-x-4 gap-y-1 items-center justify-between mb-5">
       <h2 class="text-lg text-alabaster font-medium">
         {isEn
@@ -246,6 +175,28 @@ const digitalHumanMetrics = isEn
           : 'Task 对质量负责，Service 对效率负责；执行方式可替换，但任务验收不妥协。'}
       </span>
     </p>
+  </div>
+
+  <!-- Next CTA linking cleanly to Practice Showcase -->
+  <div class="studio-card rounded-2xl p-5 sm:p-7 flex flex-wrap gap-4 items-center justify-between">
+    <div>
+      <p class="text-[11px] font-mono text-vermilion mb-1">NEXT / PRACTICE</p>
+      <h2 class="text-xl text-alabaster font-medium">
+        {isEn ? 'What has this actually produced?' : '这套方法真正产出了什么？'}
+      </h2>
+      <p class="text-sm text-stone-muted mt-2 max-w-2xl leading-relaxed">
+        {isEn
+          ? 'Inspect the interactive 3-in-1 digital human review viewport (294 spatial checkpoints including nasal bone & cheekbone curves → fitted UE head result) and CausalStage’s 5-round UE 5.9 playtest iterations on the Practice page.'
+          : '前往实践成果页体验数字人 3D 头模的「可交互三合一审核视口」（294 空间审核点，含鼻骨与颧骨表达 → UE 标准头模拟合成果），以及 CausalStage 在 UE 5.9 中的 5 轮实机迭代。'}
+      </p>
+    </div>
+    <a
+      href={practiceHref + '#head-loop'}
+      class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-3 font-medium text-sm hover:bg-white transition-colors"
+    >
+      {isEn ? 'View Practice Outputs' : '查看实践成果'}
+      <ArrowUpRight class="size-4" />
+    </a>
   </div>
 </section>
 
