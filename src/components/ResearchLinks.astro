@@ -31,28 +31,11 @@ const practiceHref = localizePath(base, lang, '/practice/');
 
   <div class="grid sm:grid-cols-2 gap-6 sm:gap-8">
     <a
-      href={practiceHref + '#game-loop'}
-      class="studio-card rounded-xl p-6 sm:p-8 flex gap-4 justify-between items-start hover:border-vermilion/50 group"
-    >
-      <div>
-        <p class="text-xs font-mono text-vermilion mb-2">
-          {isEn ? 'AI REALITY-SHOW UGC FRAMEWORK · UE 5' : 'AI 真人秀的 UGC 框架 · UE 5'}
-        </p>
-        <h3 class="text-xl text-alabaster font-medium">CausalStage</h3>
-        <p class="text-sm text-stone-muted leading-[1.85] mt-4">
-          {isEn
-            ? 'Let multi-LLM digital humans compete, cooperate, and face real physical consequences in UE 5—creating unscripted AI reality-show drama while letting creators plug in new show formats like building blocks (Glass Bridge, Gold Haul, Livestream).'
-            : '让多组不同大模型驱动的数字人在真实物理世界同台博弈、自然长出「AI 真人秀」戏剧张力；将舞台底座与玩法解耦，像搭积木一样扩展淘汰挑战、资源争夺、弹幕直播间等新节目。'}
-        </p>
-      </div>
-      <ArrowUpRight class="size-5 shrink-0 text-vermilion" />
-    </a>
-
-    <a
       href={nanoHref}
-      class="studio-card rounded-xl p-6 sm:p-8 flex gap-4 justify-between items-start hover:border-vermilion/50 group"
+      class="studio-card research-case rounded-xl p-6 sm:p-8 hover:border-vermilion/50 group"
     >
-      <div>
+      <figure class="research-cover"><img src={base + "/nano-studio/head-fit-all-views.webp"} alt={isEn ? "Nano Studio fitted static head comparison" : "Nano Studio 的静态头模拟合成果对照"} loading="lazy" decoding="async" /></figure>
+      <div class="research-copy">
         <p class="text-xs font-mono text-vermilion mb-2">
           {isEn ? 'GENERAL AGENT WORKFLOW FRAMEWORK' : '操作 Agent 的通用工作流框架'}
         </p>
@@ -63,7 +46,26 @@ const practiceHref = localizePath(base, lang, '/practice/');
             : '告别盲目抽卡：保留原生可编辑工程，将「质量标准」与「执行工具」解耦，已跑通成熟的数字人 3D 头模生成管线，并在成果页提供可交互三合一审核视口（294 空间审核点 → UE 标准头模拟合成果）。'}
         </p>
       </div>
-      <ArrowUpRight class="size-5 shrink-0 text-vermilion" />
+      <span class="research-link">{isEn ? "Explore project" : "查看项目"} <ArrowUpRight class="size-4 text-vermilion" /></span>
+    </a>
+
+    <a
+      href={practiceHref + '#game-loop'}
+      class="studio-card research-case rounded-xl p-6 sm:p-8 hover:border-vermilion/50 group"
+    >
+      <figure class="research-cover"><img src={base + "/nano-studio/game-gold-final-06.webp"} alt={isEn ? "CausalStage Gold Haul in-engine UE 5 capture" : "CausalStage UE 5 铸金库实机画面"} loading="lazy" decoding="async" /></figure>
+      <div class="research-copy">
+        <p class="text-xs font-mono text-vermilion mb-2">
+          {isEn ? 'AI REALITY-SHOW UGC FRAMEWORK · UE 5' : 'AI 真人秀的 UGC 框架 · UE 5'}
+        </p>
+        <h3 class="text-xl text-alabaster font-medium">CausalStage</h3>
+        <p class="text-sm text-stone-muted leading-[1.85] mt-4">
+          {isEn
+            ? 'Let multi-LLM digital humans compete, cooperate, and face real physical consequences in UE 5—creating unscripted AI reality-show drama while letting creators plug in new show formats like building blocks (Glass Bridge, Gold Haul, Livestream).'
+            : '让多组不同大模型驱动的数字人在真实物理世界同台博弈、自然长出「AI 真人秀」戏剧张力；将舞台底座与玩法解耦，像搭积木一样扩展淘汰挑战、资源争夺、弹幕直播间等新节目。'}
+        </p>
+      </div>
+      <span class="research-link">{isEn ? "Explore project" : "查看项目"} <ArrowUpRight class="size-4 text-vermilion" /></span>
     </a>
   </div>
 

@@ -55,14 +55,14 @@ const { studioPedigree, toolTrims } = getPortfolio(lang);
     <div class="space-y-6 sm:space-y-5">
       {toolTrims.map((item) => (
         <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-4">
-          <div class="md:col-span-4 rounded-xl bg-void/65 border border-white/8 px-4 py-3.5 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-stone-muted shrink-0">
+          <div class="md:col-span-4 rounded-xl bg-void/65 border border-alabaster/8 px-4 py-3.5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-alabaster/5 border border-alabaster/10 flex items-center justify-center text-stone-muted shrink-0">
               {item.id === 'excel' && <FileSpreadsheet class="w-4 h-4" />}
               {item.id === 'knowledge' && <Database class="w-4 h-4" />}
               {item.id === 'engine' && <Blocks class="w-4 h-4" />}
             </div>
             <div class="min-w-0">
-              <div class="text-sm font-medium text-zinc-300">{item.heavyTool}</div>
+              <div class="text-sm font-medium text-zinc-700">{item.heavyTool}</div>
               <div class="text-xs text-stone-muted mt-0.5">{item.heavyPain}</div>
             </div>
           </div>
@@ -76,9 +76,9 @@ const { studioPedigree, toolTrims } = getPortfolio(lang);
             </span>
           </div>
 
-          <div class="md:col-span-6 rounded-xl bg-void/90 border border-white/18 px-4 py-3.5">
+          <div class="md:col-span-6 rounded-xl bg-void/90 border border-alabaster/18 px-4 py-3.5">
             <div class="text-sm sm:text-[15px] font-medium text-alabaster">{item.tailoredTool}</div>
-            <p class="text-xs text-zinc-300 mt-1 leading-relaxed">{item.tailoredValue}</p>
+            <p class="text-xs text-zinc-700 mt-1 leading-relaxed">{item.tailoredValue}</p>
           </div>
         </div>
       ))}

@@ -14,69 +14,39 @@ const { heroStats, siteMeta } = getPortfolio(lang);
 const [photo320, photo640] = await Promise.all([320, 640].map(width => getImage({ src: portrait, width, format: 'webp', quality: 86 })));
 ---
 
-<section id="hero" aria-label={isEn ? 'Portfolio hero' : '个人介绍首屏'} class="profile-hero">
+<section id="hero" aria-label={isEn ? 'About me' : '个人简介'} class="profile-hero">
   <div class="profile-shell">
-    <div class="profile-grid">
-      <p class="profile-eyebrow">
-        <span class="profile-dot"></span>
-        <span>{siteMeta.eyebrow}</span>
-      </p>
-      <div class="profile-heading">
-        <h1 class="profile-name">{siteMeta.name}</h1>
-        <p class="profile-role editorial-serif-accent">Senior Technical Designer</p>
-      </div>
+    <div class="profile-stack">
       <figure class="profile-photo">
-        <img src={photo640.src} srcset={`${photo320.src} 320w, ${photo640.src} 640w`}
-          sizes="(max-width: 767px) 112px, 288px" width={portrait.width} height={portrait.height}
+        <img src={photo320.src} srcset={`${photo320.src} 320w, ${photo640.src} 640w`}
+          sizes="(max-width: 767px) 116px, 140px" width={portrait.width} height={portrait.height}
           alt={isEn ? 'Portrait of Xiaoyu Zhou' : '周笑宇个人肖像'} loading="eager" decoding="async" fetchpriority="high" />
       </figure>
+      <div class="profile-heading">
+        <h1 class="profile-name">{siteMeta.name}</h1>
+        <p class="profile-role">Senior Technical Designer</p>
+      </div>
+      <p class="profile-eyebrow">{siteMeta.eyebrow}</p>
       <div class="profile-description">
-      <p class="profile-bio">
+        <p class="profile-bio">
         {isEn
           ? 'Senior Technical Game Designer with a software engineering background and 16+ years in game development across Tencent, ByteDance, Moonton, and Wuduan—focused on gameplay systems, UGC frameworks, production toolchains, and real-world AI Agent workflows.'
           : '资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统架构、UGC 玩法框架、研发工具链与生产级 AI Agent 落地。'}
       </p>
-
-      <p class="profile-context">
+        <p class="profile-context">
         {isEn
           ? 'Because a standard resume has limited room for interactive demos and live captures, this site gathers my AI work across two tracks: toolchains already used in live R&D teams, and independent research.'
           : '简历篇幅有限、不方便展开交互演示与实机过程，本站专门集中展示我在 AI 方向的两条实践线：已在组织中落地的生产工具链，以及个人独立研究。'}
       </p>
-
       </div>
-      <!-- Two-Track Portfolio Switch / Entry -->
-      <div class="no-print profile-actions">
-        <a
-          href="#works"
-          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-void hover:bg-white transition-colors"
-        >
-          <span>{isEn ? '01 · Used in Organization' : '01 · 已在组织中使用'}</span>
-          <ArrowDown class="w-3.5 h-3.5" />
-        </a>
-        <a
-          href="#independent-research"
-          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono tracking-wider hairline-all bg-void/60 backdrop-blur-sm text-alabaster hover:border-vermilion/50 transition-colors"
-        >
-          <span>{isEn ? '02 · Independent Research' : '02 · 个人独立研究'}</span>
-          <ArrowDown class="w-3.5 h-3.5 text-vermilion" />
-        </a>
-        <a
-          href="https://github.com/crossagent"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-sm text-alabaster hover:text-vermilion py-2 px-1"
-        >
-          GitHub <ArrowUpRight class="size-3.5" />
-        </a>
-      </div>
+      <nav class="no-print profile-actions" aria-label={isEn ? 'Explore portfolio' : '浏览作品集'}>
+        <a href="#works" class="profile-action-primary">{isEn ? '01 · Used in Organization' : '01 · 已在组织中使用'} <ArrowDown class="size-4" /></a>
+        <a href="#independent-research">{isEn ? '02 · Independent Research' : '02 · 个人独立研究'} <ArrowDown class="size-4" /></a>
+        <a href="https://github.com/crossagent" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight class="size-4" /></a>
+      </nav>
     </div>
     <dl class="profile-metrics" aria-label={isEn ? 'Measured results' : '已验证的成果指标'}>
-      {heroStats.map((stat) => (
-        <div class="profile-metric">
-          <dt>{stat.value}</dt>
-          <dd>{stat.label}</dd>
-        </div>
-      ))}
+      {heroStats.map(stat => <div class="profile-metric"><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}
     </dl>
   </div>
 </section>

@@ -301,7 +301,7 @@ const labels = isEn
               <span class="text-stone-muted">{m.label}</span>
               <span class="font-mono tabular-nums shrink-0">
                 {m.before !== '—' && <span class="text-stone-muted/80 mr-1.5">{m.before} →</span>}
-                <span class="text-emerald-400 font-medium">{m.after}</span>
+                <span class="text-emerald-700 font-medium">{m.after}</span>
               </span>
             </div>
           ))}
@@ -371,7 +371,7 @@ const labels = isEn
           right.appendChild(oldSpan);
         }
         const newSpan = document.createElement('span');
-        newSpan.className = 'text-emerald-400 font-medium';
+        newSpan.className = 'text-emerald-700 font-medium';
         newSpan.textContent = m.after;
         right.appendChild(newSpan);
 
@@ -560,8 +560,8 @@ const labels = isEn
     color: var(--color-alabaster);
   }
   .hr-pill[aria-pressed='false'] {
-    background: rgba(9, 9, 11, 0.55);
-    border: 1px solid rgba(244, 244, 240, 0.12);
+    background: rgba(32,37,43,.035);
+    border: 1px solid rgba(32,37,43,.14);
     color: var(--color-stone-muted);
   }
   .hr-pill[aria-pressed='false']:hover {
