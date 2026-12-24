@@ -167,22 +167,22 @@ export interface PortfolioContent {
 
 const zhPortfolio: PortfolioContent = {
   siteMeta: {
-    title: '周笑宇 · AI 作品集 — 组织内生产落地与个人独立研究',
+    title: '周笑宇 — 资深技术策划 · AI Agent 与游戏研发管线',
     description:
-      '周笑宇的 AI 专题作品集。聚焦游戏研发管线与互动系统，分为「已在组织中使用」的生产级 AI Agent 工具链与「个人独立研究」（CausalStage / Nano Studio / 头模空间对齐）两条主线。',
+      '周笑宇 — 资深游戏技术策划。历经腾讯、字节跳动、沐瞳与无端一线商业项目，专注游戏系统架构、UGC 玩法框架、研发工具链，以及组织内生产落地与个人独立研究两条 AI 实践主线。',
     name: '周笑宇',
     englishName: 'ZHOU XIAOYU',
-    eyebrow: 'AI PORTFOLIO · SHANGHAI · XIAOYU ZHOU',
+    eyebrow: 'SHANGHAI · AI AGENT × GAME PRODUCTION PIPELINES',
     email: '150273112@qq.com',
     location: '上海 · UTC+8',
     education: '江苏大学 ｜ 计算机科学与技术 ｜ 工学学士',
     techStack:
       'Python · C# · Lua · C/C++（底层基础）· SQL · Git / SVN 管线 · Unity / UE 5 · AI Agent 工作流与研发效能',
-    printSubtitle: '周笑宇 · AI 专题作品集｜组织内生产落地 × 个人独立研究',
-    printMeta: '上海 ｜ 150273112@qq.com ｜ 资深技术策划 · AI 工程与游戏研发管线',
+    printSubtitle: '资深技术策划负责人｜游戏系统架构 · UGC 框架 · AI Agent 与研发效能',
+    printMeta: '上海 ｜ 150273112@qq.com ｜ 江苏大学 · 计算机科学与技术（工学学士）',
   },
   navLinks: [
-    { id: 'home', label: 'AI 作品集', mobileIndex: '01', route: '/' },
+    { id: 'home', label: '首页', mobileIndex: '01', route: '/' },
     { id: 'nano', label: 'Nano Studio', mobileIndex: '02', route: '/nano-studio/' },
     { id: 'practice', label: '实践成果', mobileIndex: '03', route: '/practice/' },
   ],
@@ -435,22 +435,22 @@ const zhPortfolio: PortfolioContent = {
 
 const enPortfolio: PortfolioContent = {
   siteMeta: {
-    title: 'Xiaoyu Zhou · AI Portfolio — In-Org Production & Independent Research',
+    title: 'Xiaoyu Zhou — Senior Technical Game Designer · AI Agent & Production Pipelines',
     description:
-      'Xiaoyu Zhou’s dedicated AI portfolio for game production and interactive systems, organized into two tracks: AI Agent toolchains shipped in live R&D teams, and independent research (CausalStage, Nano Studio, Head-Space Alignment).',
+      'Xiaoyu Zhou — Senior Technical Game Designer with 16+ years across Tencent, ByteDance, Moonton, and Wuduan. Focused on gameplay systems, UGC frameworks, production toolchains, and AI practice across in-org deployment and independent research.',
     name: 'Xiaoyu Zhou',
     englishName: 'ZHOU XIAOYU',
-    eyebrow: 'AI PORTFOLIO · SHANGHAI · XIAOYU ZHOU',
+    eyebrow: 'SHANGHAI · AI AGENT × GAME PRODUCTION PIPELINES',
     email: '150273112@qq.com',
     location: 'Shanghai · UTC+8',
     education: 'Jiangsu University ｜ B.Eng. in Computer Science & Technology',
     techStack:
       'Python · C# · Lua · C/C++ (Foundations) · SQL · Git / SVN Pipelines · Unity / UE 5 · Production AI Agent Workflows',
-    printSubtitle: 'Xiaoyu Zhou · AI Portfolio ｜ In-Org Production × Independent Research',
-    printMeta: 'Shanghai ｜ 150273112@qq.com ｜ Senior Technical Game Designer',
+    printSubtitle: 'Senior Technical Game Designer ｜ Gameplay Systems · UGC Frameworks · AI Production Pipelines',
+    printMeta: 'Shanghai ｜ 150273112@qq.com ｜ Jiangsu University · B.Eng. in Computer Science',
   },
   navLinks: [
-    { id: 'home', label: 'AI Portfolio', mobileIndex: '01', route: '/' },
+    { id: 'home', label: 'Home', mobileIndex: '01', route: '/' },
     { id: 'nano', label: 'Nano Studio', mobileIndex: '02', route: '/nano-studio/' },
     { id: 'practice', label: 'Practice', mobileIndex: '03', route: '/practice/' },
   ],

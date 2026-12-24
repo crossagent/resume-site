@@ -22,7 +22,7 @@ const { heroStats, siteMeta } = getPortfolio(lang);
 
 <section
   id="hero"
-  aria-label={isEn ? 'AI Portfolio hero' : 'AI 作品集首屏'}
+  aria-label={isEn ? 'Portfolio hero' : '个人介绍首屏'}
   class="relative min-h-[min(76svh,700px)] lg:min-h-[min(86svh,760px)] flex flex-col justify-between overflow-hidden bg-void pt-32 md:pt-28 pb-8 sm:pb-12"
 >
   <!-- Atmospheric Architectural Studio Backdrop -->
@@ -52,16 +52,22 @@ const { heroStats, siteMeta } = getPortfolio(lang);
       </p>
 
       <h1 class="editorial-display">
-        {isEn ? 'AI Portfolio' : 'AI 作品集'}
-        <span class="editorial-serif-accent font-normal block text-[clamp(1.5rem,4.6vw,3.1rem)] leading-tight mt-1">
-          {isEn ? 'Xiaoyu Zhou · Senior Technical Designer' : '周笑宇 · 资深技术策划'}
+        {siteMeta.name}
+        <span class="editorial-serif-accent font-normal block text-[clamp(1.65rem,5.2vw,3.5rem)] leading-tight">
+          Senior Technical Designer
         </span>
       </h1>
 
-      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-2xl leading-relaxed">
+      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed">
         {isEn
-          ? 'This site is my dedicated AI portfolio alongside my general resume—focused on game production pipelines and interactive systems across two tracks: production AI toolchains already used inside live R&D teams, and independent research on next-gen Agent workflows & AI reality-show UGC.'
-          : '本站是配合通用简历的 AI 专题作品集，聚焦游戏研发管线与互动玩法，按两条主线展开：一是已在研发组织中高频落地的生产级 AI 工具链，二是面向下一代 Agent 工作流与 AI 真人秀 UGC 的个人独立研究。'}
+          ? 'Senior Technical Game Designer with a software engineering background and 16+ years in game development across Tencent, ByteDance, Moonton, and Wuduan—focused on gameplay systems, UGC frameworks, production toolchains, and real-world AI Agent workflows.'
+          : '资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统架构、UGC 玩法框架、研发工具链与生产级 AI Agent 落地。'}
+      </p>
+
+      <p class="mt-3 text-xs sm:text-sm text-stone-muted max-w-xl leading-relaxed border-l-2 border-vermilion/45 pl-3">
+        {isEn
+          ? 'Because a standard resume has limited room for interactive demos and live captures, this site gathers my AI work across two tracks: toolchains already used in live R&D teams, and independent research.'
+          : '简历篇幅有限、不方便展开交互演示与实机过程，本站专门集中展示我在 AI 方向的两条实践线：已在组织中落地的生产工具链，以及个人独立研究。'}
       </p>
 
       <!-- Two-Track Portfolio Switch / Entry -->
