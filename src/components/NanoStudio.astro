@@ -100,12 +100,14 @@ const principles = isEn
 >
   <div class="mb-9 sm:mb-12">
     {embedded && (
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vermilion/12 border border-vermilion/30 text-[11px] font-mono tracking-[0.18em] uppercase text-vermilion mb-4">
-        <span>{isEn ? 'PART 02 · INDEPENDENT RESEARCH' : 'PART 02 · 个人独立研究'}</span>
+      <div class="text-[11px] font-mono tracking-[0.12em] uppercase text-vermilion mb-3">
+        {isEn ? 'PART 02 · INDEPENDENT RESEARCH' : 'PART 02 · 个人独立研究'}
       </div>
     )}
     <div class="flex flex-wrap items-center gap-3 mb-4 text-[11px] font-mono tracking-[0.16em] uppercase">
-      <span class="text-vermilion">02 / NANO STUDIO · GENERAL AGENT WORKFLOW FRAMEWORK</span>
+      <span class="text-vermilion">
+        {isEn ? '02 / NANO STUDIO · AI ORCHESTRATOR' : '02 / NANO STUDIO · AI 调度工具'}
+      </span>
       <span class="hairline-all text-stone-muted rounded-full px-2.5 py-1 tracking-normal">
         {isEn ? 'Independent R&D · Active Iteration' : '独立研发 · 迭代中'}
       </span>
@@ -223,9 +225,3 @@ const principles = isEn
     </div>
   )}
 </section>
-
-<style>
-  .nano-section {
-    scroll-margin-top: 7rem;
-  }
-</style>

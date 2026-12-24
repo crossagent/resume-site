@@ -102,28 +102,6 @@ const emailFallbackPrefix = isEn ? 'Email: ' : '邮箱地址：';
         const copiedPrefix = body.getAttribute('data-copied-prefix') || 'Copied: ';
         const emailFallbackPrefix = body.getAttribute('data-email-fallback-prefix') || 'Email: ';
 
-        // ===== 1. Scroll-Throttled Reading Progress Hairline =====
-        const scrollProgressBar = document.getElementById('scroll-progress');
-        let scrollRafPending = false;
-
-        function updateProgress() {
-          scrollRafPending = false;
-          if (!scrollProgressBar) return;
-          const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
-          scrollProgressBar.style.width = pct.toFixed(1) + '%';
-        }
-
-        function onScrollOrResize() {
-          if (scrollRafPending) return;
-          scrollRafPending = true;
-          window.requestAnimationFrame(updateProgress);
-        }
-
-        window.addEventListener('scroll', onScrollOrResize, { passive: true });
-        window.addEventListener('resize', onScrollOrResize, { passive: true });
-        updateProgress();
-
         // ===== 4. Scroll Reveal =====
         const revealEls = document.querySelectorAll('.reveal');
         const prefersReducedMotion =
