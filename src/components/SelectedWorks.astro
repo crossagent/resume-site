@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { Expand, ChevronLeft, ChevronRight, X } from '@lucide/astro';
+import skjhIcon from '../assets/works/skjh-icon.jpg';
 import {
   getPortfolio,
   type Locale,
@@ -17,7 +18,7 @@ interface Props {
 
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
-const { heroStats, selectedWorks } = getPortfolio(lang);
+const { selectedWorks } = getPortfolio(lang);
 
 type LightboxMedia =
   | {
@@ -153,32 +154,31 @@ const galleryPayload = {
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vermilion/12 border border-vermilion/30 text-[11px] font-mono tracking-[0.18em] uppercase text-vermilion mb-3">
       <span>{isEn ? 'PART 01 · USED IN ORGANIZATION' : 'PART 01 · 已在组织中使用'}</span>
     </div>
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-      <div>
-        <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster">
-          {isEn ? 'Shipped AI Toolchains in Live R&D Teams' : '研发组织内已落地使用的 AI 工具链'}
-        </h2>
-        <p class="text-sm sm:text-base text-stone-muted mt-3 max-w-2xl leading-[1.85]">
-          {isEn
-            ? 'Production-grade AI toolchains already deployed and running daily inside live commercial game R&D teams.'
-            : '以下案例均已部署在真实商业游戏研发组织中高频使用，均有正式区运行实测数据。'}
+    <div>
+      <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster">
+        {isEn ? 'Shipped AI Toolchains in Live R&D Teams' : '研发组织内已落地使用的 AI 工具链'}
+      </h2>
+      <div class="mt-4 flex items-center gap-3.5 max-w-2xl">
+        <Image
+          src={skjhIcon}
+          width={96}
+          height={96}
+          format="webp"
+          quality={88}
+          loading="eager"
+          decoding="async"
+          alt={isEn ? 'Rust Mobile game icon' : '《失控进化》游戏图标'}
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-white/15 shrink-0 object-cover shadow-md"
+        />
+        <p class="text-sm sm:text-base text-stone-muted leading-[1.75]">
+          {isEn ? (
+            <>Deployed and running daily inside the commercial R&amp;D team for <span class="text-alabaster font-medium">Rust Mobile</span>, backed by live production telemetry.</>
+          ) : (
+            <>已部署在商业化游戏项目 <span class="text-alabaster font-medium">《失控进化》</span> 研发组织中高频使用，均有正式区运行实测数据。</>
+          )}
         </p>
       </div>
-      <p class="text-xs font-mono text-stone-muted shrink-0">
-        {isEn ? 'Live telemetry · Expand for full evidence' : '正式区实测 · 点击展开完整证据'}
-      </p>
     </div>
-    <dl
-      class="grid grid-cols-3 gap-3 sm:gap-8 mt-6 pt-5 border-t border-white/10"
-      aria-label={isEn ? 'Measured production results' : '组织内落地实测汇总'}
-    >
-      {heroStats.map((stat) => (
-        <div class="profile-metric">
-          <dt>{stat.value}</dt>
-          <dd>{stat.label}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-9 items-start">
@@ -188,14 +188,7 @@ const galleryPayload = {
         data-case-card={work.id}
       >
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <p class="case-kicker !mb-0">{work.tag}</p>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full hairline-all bg-void/70 text-[11px] font-mono text-alabaster/90">
-              <span class="text-vermilion">{isEn ? 'Project' : '应用项目'}</span>
-              <span class="text-stone-muted">·</span>
-              <span>{work.appliedProject}</span>
-            </span>
-          </div>
+          <p class="case-kicker">{work.tag}</p>
           <h3 class="case-title">{work.title}</h3>
           <p class="case-outcome">{work.metric}</p>
           {work.media.filter(item => item.kind === 'image').slice(0, 1).map(item => item.kind === 'image' && (
