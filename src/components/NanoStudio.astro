@@ -89,8 +89,8 @@ const principles = isEn
     ];
 ---
 
-<section id="nano-studio" aria-labelledby="nano-heading" class="nano-section max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-10 sm:pb-14">
-  <div class="mb-7 sm:mb-10">
+<section id="nano-studio" aria-labelledby="nano-heading" class="nano-section max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-16 sm:pb-24">
+  <div class="mb-9 sm:mb-12">
     <div class="flex flex-wrap items-center gap-3 mb-4 text-[11px] font-mono tracking-[0.16em] uppercase">
       <span class="text-vermilion">02 / NANO STUDIO · GENERAL AGENT WORKFLOW FRAMEWORK</span>
       <span class="hairline-all text-stone-muted rounded-full px-2.5 py-1 tracking-normal">
@@ -128,7 +128,7 @@ const principles = isEn
   </div>
 
   <!-- Framework Core Architecture -->
-  <div class="studio-card rounded-2xl p-5 sm:p-7 mb-9 sm:mb-14">
+  <div class="studio-card rounded-2xl p-6 sm:p-8 mb-12 sm:mb-16">
     <div class="flex flex-wrap gap-x-4 gap-y-1 items-center justify-between mb-5">
       <h2 class="text-lg text-alabaster font-medium">
         {isEn
@@ -142,7 +142,7 @@ const principles = isEn
         ? 'Every production run compounds reusable craft. Humans define milestone goals and quality boundaries; Agents execute via stage Skills and self-correct from Validation evidence without step-by-step micromanagement.'
         : '每次真实制作都积累可复用的专业经验。人定义阶段目标与质量边界，Agent 依靠阶段 Skill 执行、根据 Validation 的证据反复修正，不需要每一步都有人指挥。'}
     </p>
-    <ol class="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-5 gap-2.5">
+    <ol class="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-5 gap-4">
       {stages.map((stage) => (
         <li class="relative rounded-xl hairline-all bg-void/55 p-3 sm:p-4">
           <p class="text-[10px] font-mono text-vermilion mb-2 leading-snug">{stage.number} / {stage.label}</p>
@@ -151,7 +151,7 @@ const principles = isEn
         </li>
       ))}
     </ol>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5 pt-5 hairline-t">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8 pt-8 hairline-t">
       {principles.map((p) => {
         const Icon = p.icon;
         return (

@@ -10,15 +10,15 @@ const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 ---
 
-<section id="philosophy" class="defer-section max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-22 hairline-t">
-  <div class="reveal mb-8 sm:mb-10">
+<section id="philosophy" class="defer-section max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-24 hairline-t">
+  <div class="reveal mb-9 sm:mb-12">
     <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">
       {isEn ? '01-B / WORKFLOW PHILOSOPHY · DISTILLED FROM TEAM DEPLOYMENT' : '01-B / WORKFLOW PHILOSOPHY · 组织落地方法论'}
     </div>
     <h2 class="text-2xl sm:text-4xl font-medium tracking-tight text-alabaster leading-tight">
       {isEn ? 'How to Make AI Deliver Reliable Results in Game Pipelines' : '如何让 AI 在游戏管线产出可靠结果'}
     </h2>
-    <p class="mt-2.5 text-sm sm:text-base text-stone-muted max-w-2xl leading-relaxed">
+    <p class="mt-4 text-sm sm:text-base text-stone-muted max-w-2xl leading-[1.85]">
       {isEn ? (
         <>
           <span class="text-alabaster">Stop prompting AI like a gacha roll—rebuild dedicated tooling around Requirement-to-Delivery</span>

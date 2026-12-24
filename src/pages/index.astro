@@ -1,6 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
-import studioBg from '../assets/studio-bg.webp';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
@@ -10,24 +8,11 @@ import Toolcraft from '../components/Toolcraft.astro';
 import ResearchLinks from '../components/ResearchLinks.astro';
 import Contact from '../components/Contact.astro';
 
-const [heroBg640, heroBg1024, heroBg1440] = await Promise.all(
-  [640, 1024, 1440].map((width) =>
-    getImage({ src: studioBg, width, format: 'webp', quality: 70 })
-  )
-);
-
-const heroBgMedia = {
-  src: heroBg1024.src,
-  srcset: `${heroBg640.src} 640w, ${heroBg1024.src} 1024w, ${heroBg1440.src} 1440w`,
-  sizes: '100vw',
-  width: Number(heroBg1440.attributes.width ?? 1440),
-  height: Number(heroBg1440.attributes.height ?? 810),
-};
 ---
 
-<Layout lang="zh" heroPreload={heroBgMedia}>
+<Layout lang="zh">
   <Navbar active="home" lang="zh" />
-  <Hero bgMedia={heroBgMedia} lang="zh" />
+  <Hero lang="zh" />
 
   <main class="relative z-10 bg-void">
     <SelectedWorks lang="zh" />

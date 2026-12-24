@@ -1,77 +1,51 @@
 ---
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/profile-portrait.webp';
 import { getPortfolio, type Locale } from '../data/portfolio';
 
-interface HeroBgMedia {
-  src: string;
-  srcset: string;
-  sizes: string;
-  width: number;
-  height: number;
-}
-
 interface Props {
-  bgMedia: HeroBgMedia;
   lang?: Locale;
 }
 
-const { bgMedia, lang = 'zh' } = Astro.props;
+const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const { heroStats, siteMeta } = getPortfolio(lang);
+const [photo320, photo640] = await Promise.all([320, 640].map(width => getImage({ src: portrait, width, format: 'webp', quality: 86 })));
 ---
 
-<section
-  id="hero"
-  aria-label={isEn ? 'Portfolio hero' : '个人介绍首屏'}
-  class="relative min-h-[min(76svh,700px)] lg:min-h-[min(86svh,760px)] flex flex-col justify-between overflow-hidden bg-void pt-32 md:pt-28 pb-8 sm:pb-12"
->
-  <!-- Atmospheric Architectural Studio Backdrop -->
-  <div class="hero-backdrop absolute inset-0 pointer-events-none select-none">
-    <img
-      src={bgMedia.src}
-      srcset={bgMedia.srcset}
-      sizes={bgMedia.sizes}
-      width={bgMedia.width}
-      height={bgMedia.height}
-      alt={isEn ? 'Dark concrete architectural studio backdrop with warm light beam' : '暗调混凝土与暖光束建筑工作室空间'}
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-      class="w-full h-full object-cover object-[66%_center] md:object-center opacity-75 sm:opacity-85"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-void/80 via-void/35 to-void"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-void/90 via-void/65 sm:via-void/50 to-void/25 sm:to-transparent"></div>
-  </div>
-
-  <!-- Editorial Foreground Copy -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 my-auto py-8 sm:py-12">
-    <div class="max-w-3xl">
-      <p class="text-[11px] font-mono tracking-[0.16em] sm:tracking-[0.2em] uppercase text-stone-muted mb-5 sm:mb-6 flex items-center gap-2.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-vermilion shrink-0"></span>
+<section id="hero" aria-label={isEn ? 'Portfolio hero' : '个人介绍首屏'} class="profile-hero">
+  <div class="profile-shell">
+    <div class="profile-grid">
+      <p class="profile-eyebrow">
+        <span class="profile-dot"></span>
         <span>{siteMeta.eyebrow}</span>
       </p>
-
-      <h1 class="editorial-display">
-        {siteMeta.name}
-        <span class="editorial-serif-accent font-normal block text-[clamp(1.65rem,5.2vw,3.5rem)] leading-tight">
-          Senior Technical Designer
-        </span>
-      </h1>
-
-      <p class="mt-5 sm:mt-6 text-sm sm:text-base text-zinc-300/90 max-w-xl leading-relaxed">
+      <div class="profile-heading">
+        <h1 class="profile-name">{siteMeta.name}</h1>
+        <p class="profile-role editorial-serif-accent">Senior Technical Designer</p>
+      </div>
+      <figure class="profile-photo">
+        <img src={photo640.src} srcset={`${photo320.src} 320w, ${photo640.src} 640w`}
+          sizes="(max-width: 767px) 112px, 288px" width={portrait.width} height={portrait.height}
+          alt={isEn ? 'Portrait of Xiaoyu Zhou' : '周笑宇个人肖像'} loading="eager" decoding="async" fetchpriority="high" />
+      </figure>
+      <div class="profile-description">
+      <p class="profile-bio">
         {isEn
           ? 'Senior Technical Game Designer with a software engineering background and 16+ years in game development across Tencent, ByteDance, Moonton, and Wuduan—focused on gameplay systems, UGC frameworks, production toolchains, and real-world AI Agent workflows.'
           : '资深游戏技术策划，拥有软件工程背景与 16 年以上游戏研发相关经验。历经腾讯、字节跳动、沐瞳与无端，专注游戏系统架构、UGC 玩法框架、研发工具链与生产级 AI Agent 落地。'}
       </p>
 
-      <p class="mt-3 text-xs sm:text-sm text-stone-muted max-w-xl leading-relaxed border-l-2 border-vermilion/45 pl-3">
+      <p class="profile-context">
         {isEn
           ? 'Because a standard resume has limited room for interactive demos and live captures, this site gathers my AI work across two tracks: toolchains already used in live R&D teams, and independent research.'
           : '简历篇幅有限、不方便展开交互演示与实机过程，本站专门集中展示我在 AI 方向的两条实践线：已在组织中落地的生产工具链，以及个人独立研究。'}
       </p>
 
+      </div>
       <!-- Two-Track Portfolio Switch / Entry -->
-      <div class="no-print mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5">
+      <div class="no-print profile-actions">
         <a
           href="#works"
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-alabaster text-void hover:bg-white transition-colors"
@@ -96,27 +70,13 @@ const { heroStats, siteMeta } = getPortfolio(lang);
         </a>
       </div>
     </div>
-  </div>
-
-  <!-- Bottom Metrics & Scroll Cue -->
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10">
-    <div class="hairline-t pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-x-8 text-[10.5px] sm:text-[11px] font-mono tracking-normal sm:tracking-wider text-stone-muted">
-        {heroStats.map((stat) => (
-          <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-            <strong class="text-sm sm:text-xs text-alabaster font-medium">{stat.value}</strong>
-            <span class="leading-snug">{stat.label}</span>
-          </div>
-        ))}
-      </div>
-
-      <a
-        href="#works"
-        class="no-print hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono tracking-widest uppercase text-alabaster hover:text-vermilion transition-colors py-2"
-      >
-        <span>SCROLL</span>
-        <ArrowDown class="w-3.5 h-3.5" />
-      </a>
-    </div>
+    <dl class="profile-metrics" aria-label={isEn ? 'Measured results' : '已验证的成果指标'}>
+      {heroStats.map((stat) => (
+        <div class="profile-metric">
+          <dt>{stat.value}</dt>
+          <dd>{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

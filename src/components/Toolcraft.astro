@@ -11,8 +11,8 @@ const isEn = lang === 'en';
 const { studioPedigree, toolTrims } = getPortfolio(lang);
 ---
 
-<section id="toolcraft" class="defer-section max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-22 hairline-t">
-  <div class="reveal mb-8 sm:mb-10">
+<section id="toolcraft" class="defer-section max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-24 hairline-t">
+  <div class="reveal mb-9 sm:mb-12">
     <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-vermilion mb-3">
       {isEn ? '01-C / TECHNICAL DESIGN × TOOLCHAIN · NARROWING TOOL FREEDOM' : '01-C / TECHNICAL DESIGN × TOOLCHAIN · 工具链收敛原则'}
     </div>
@@ -21,7 +21,7 @@ const { studioPedigree, toolTrims } = getPortfolio(lang);
         ? 'A Technical Designer builds stable, iterative tools from Requirement to Delivery'
         : '技术策划的职能，是造出支持「从需求到交付」的稳定迭代工具'}
     </h2>
-    <p class="mt-2.5 text-sm sm:text-base text-stone-muted max-w-2xl leading-relaxed">
+    <p class="mt-4 text-sm sm:text-base text-stone-muted max-w-2xl leading-[1.85]">
       {isEn ? (
         <>
           General-purpose tools struggle in live production because they carry{' '}
@@ -37,7 +37,7 @@ const { studioPedigree, toolTrims } = getPortfolio(lang);
     </p>
   </div>
 
-  <div class="reveal workflow-panel rounded-2xl bg-surface hairline-all p-5 sm:p-7 space-y-4">
+  <div class="reveal workflow-panel rounded-xl bg-surface hairline-all p-5 sm:p-8 space-y-4">
     <!-- Desktop Column Header -->
     <div class="hidden md:grid md:grid-cols-12 items-center pb-3 hairline-b text-[11px] font-mono text-stone-muted">
       <div class="md:col-span-4">
@@ -52,9 +52,9 @@ const { studioPedigree, toolTrims } = getPortfolio(lang);
     </div>
 
     <!-- 3 Transformation Rows -->
-    <div class="space-y-3.5 sm:space-y-3">
+    <div class="space-y-6 sm:space-y-5">
       {toolTrims.map((item) => (
-        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-2.5 md:gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-4">
           <div class="md:col-span-4 rounded-xl bg-void/65 border border-white/8 px-4 py-3.5 flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-stone-muted shrink-0">
               {item.id === 'excel' && <FileSpreadsheet class="w-4 h-4" />}
