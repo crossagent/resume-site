@@ -14,28 +14,6 @@ const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
 const nanoHref = localizePath(base, lang, '/nano-studio/');
-
-const acceptanceRows = isEn
-  ? [
-      { region: 'Front 4 eyelid rims', baseErr: '4.48 px', fittedErr: '0.79 px' },
-      { region: 'Front upper & lower lip rims', baseErr: '2.89 px', fittedErr: '0.77 px' },
-      { region: 'Side forehead silhouette', baseErr: '28.44 px', fittedErr: '1.04 px' },
-      { region: 'Side nose bridge / tip / base', baseErr: '5.65 px', fittedErr: '0.49 px' },
-      { region: 'Side mouth profile', baseErr: '2.46 px', fittedErr: '0.91 px' },
-      { region: 'Side chin profile', baseErr: '5.42 px', fittedErr: '0.74 px' },
-      { region: 'Crown silhouette height', baseErr: '51.21 px', fittedErr: '0.68 px' },
-      { region: 'Side ear contour', baseErr: '63.27 px', fittedErr: '4.33 px' },
-    ]
-  : [
-      { region: '正面四条眼睑缘', baseErr: '4.48 px', fittedErr: '0.79 px' },
-      { region: '正面上下唇外缘', baseErr: '2.89 px', fittedErr: '0.77 px' },
-      { region: '侧面额头轮廓', baseErr: '28.44 px', fittedErr: '1.04 px' },
-      { region: '侧面鼻梁至鼻尖、鼻底', baseErr: '5.65 px', fittedErr: '0.49 px' },
-      { region: '侧面口周轮廓', baseErr: '2.46 px', fittedErr: '0.91 px' },
-      { region: '侧面下巴轮廓', baseErr: '5.42 px', fittedErr: '0.74 px' },
-      { region: '颅顶轮廓高度', baseErr: '51.21 px', fittedErr: '0.68 px' },
-      { region: '侧面耳廓外缘', baseErr: '63.27 px', fittedErr: '4.33 px' },
-    ];
 ---
 
 <section id="practice" class="max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-16 sm:pb-24">
@@ -70,331 +48,43 @@ const acceptanceRows = isEn
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">01 / NANO STUDIO · UE DIGITAL HUMAN</p>
       <span class="text-xs font-mono text-stone-muted">
-        {isEn ? 'AI-Native Collaboration & Final Output' : 'AI 原生协作方案与最终效果'}
+        {isEn ? 'AI-Native Spatial Alignment' : 'AI 原生人机协作'}
       </span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
       {isEn ? 'UE Digital Human Generation' : 'UE 数字人生成'}
     </h2>
-    <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
-      {isEn
-        ? 'Built on Nano Studio to generate production-ready UE digital humans, focusing on the hardest step: reconstructing an accurate static neutral head and 4K skin/makeup textures from reference photos. Below breaks down both the AI-native adjustment mechanism and the final reconstructed output.'
-        : '基于 Nano Studio 跑通的 UE 数字人生成管线，这里重点展示其中最难的一步——如何从参考照片精准还原可驱动的静态头模与 4K 肤色妆容材质。下面分别拆解「生成关键」与「生成结果」。'}
-    </p>
 
-    <!-- 3-Column Outcome Metrics -->
-    <dl class="metrics-bar mt-6 mb-8 grid grid-cols-1 sm:grid-cols-3 hairline-all rounded-xl overflow-hidden">
-      <div class="p-4 bg-void/55">
-        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Spatial Alignment Anchors' : '空间标点对齐基准'}</dt>
-        <dd class="text-2xl sm:text-3xl font-mono font-medium text-alabaster mt-1.5 tabular-nums">
-          302 <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'anatomical anchors' : '解剖与骨相标点'}</span>
-        </dd>
-        <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
-          {isEn
-            ? 'AI-native adjustment protocol covering orbital rim, nasal bridge ridges, cheekbone arch & isolated brow makeup.'
-            : 'AI 原生人机调校语言，覆盖眼眶闭环、鼻骨脊线、颧骨弧线与青色眉妆隔离区。'}
-        </p>
-      </div>
-      <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
-        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Core Feature Alignment' : '核心五官 / 轮廓均差'}</dt>
-        <dd class="text-2xl sm:text-3xl font-mono font-medium text-emerald-400 mt-1.5 tabular-nums">
-          0.49–1.04 <span class="text-xs font-sans text-warm-serif font-normal">px</span>
-        </dd>
-        <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
-          {isEn
-            ? 'Nose 5.65→0.49, lips 2.89→0.77, eyelids 4.48→0.79, forehead 28.44→1.04 (724px plate).'
-            : '鼻梁 5.65→0.49、唇缘 2.89→0.77、眼睑 4.48→0.79、额头 28.44→1.04（724px 原画基准）。'}
-        </p>
-      </div>
-      <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
-        <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'UE Asset Spec Integrity' : 'UE 标准资产规格护栏'}</dt>
-        <dd class="text-2xl sm:text-3xl font-mono font-medium text-alabaster mt-1.5 tabular-nums">
-          100% <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'topology & UV preserved' : '原拓扑与 UV 兼容'}</span>
-        </dd>
-        <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
-          {isEn
-            ? 'Zero flipped faces and zero new self-intersections relative to the UE standard base head.'
-            : '完整保留 UE 标准底模拓扑、UV 与原点规范，相对原模零翻面、零新增自交。'}
-        </p>
-      </div>
-    </dl>
-
-    <!-- Subsection 01: Key Mechanism (AI-Native Adjustment & Human-AI Collaboration) -->
-    <section class="pt-7 hairline-t space-y-5">
+    <!-- 01 Key Mechanism: Anchored Photo <-> Clay Head -->
+    <section class="mt-7 pt-6 hairline-t space-y-4">
       <div>
         <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
           {isEn ? '01 · KEY MECHANISM' : '01 · 生成关键'}
         </p>
-        <h3 class="text-xl sm:text-2xl font-medium text-alabaster mt-1.5">
-          {isEn ? 'AI-Native Spatial Anchor Alignment & Human-AI Collaboration' : 'AI 原生的空间标点对齐与人机协作调整方案'}
+        <h3 class="text-xl sm:text-2xl font-medium text-alabaster mt-1">
+          {isEn ? 'Spatial Anchor Alignment → Clay Reconstruction' : '空间点位对齐 → 灰模精准还原'}
         </h3>
-        <p class="text-sm text-stone-muted leading-relaxed mt-2 max-w-3xl">
-          {isEn
-            ? 'Instead of vague prompt gacha (“make the mouth look more natural”), humans and Agents collaborate over an original numbered 3D spatial anchor interface. Front and side photos share 302 anatomical checkpoints—covering eyelids, lips, full orbital rims, bilateral nasal bridge ridges, cheekbone arches, and cyan-isolated brow makeup. Calling out an anchor ID updates both views simultaneously and exposes 2D concept conflicts before generation.'
-            : '告别“嘴唇怪怪的、鼻子再挺一点”的玄学 Prompt 抽卡：这套原创的 AI 原生交互方案让正侧照片共享 302 个带编号与解剖语义的三维空间标点（含眼眶闭环、双侧鼻骨脊线、颧骨弧线与青色眉妆隔离区）。人类看图直接点名编号，正侧视图同步联动，把原本口头说不清的局部微调变成零歧义的人机协作。'}
-        </p>
       </div>
-
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <figure class="proof">
-          <p class="proof-label flex items-center justify-between gap-2">
-            <span>{isEn ? 'Front Callout Interface · Shared Anchor IDs' : '正面编号点名界面 · 共用三维编号'}</span>
-            <span class="text-[10px] font-mono text-vermilion">CALLOUT UI</span>
-          </p>
-          <a href={media('head-align-front.webp')} target="_blank" rel="noopener noreferrer">
-            <img
-              src={media('head-align-front.webp')}
-              width="1200"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt={isEn ? 'Front virtual portrait overlaid with numbered red 3D anatomical anchors' : '虚拟人正面参考图叠加带编号的三维解剖红线标点'}
-            />
-          </a>
-        </figure>
-        <figure class="proof">
-          <p class="proof-label flex items-center justify-between gap-2">
-            <span>{isEn ? 'Side Callout Interface · Synced Live' : '侧面编号点名界面 · 正侧同步联动'}</span>
-            <span class="text-[10px] font-mono text-vermilion">3D SYNCED</span>
-          </p>
-          <a href={media('head-align-side.webp')} target="_blank" rel="noopener noreferrer">
-            <img
-              src={media('head-align-side.webp')}
-              width="1200"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt={isEn ? 'Side profile portrait overlaid with the exact same numbered 3D anchor IDs synced with the front view' : '虚拟人侧面参考图叠加同一套编号的三维空间红线标点'}
-            />
-          </a>
-        </figure>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-3.5 items-start">
-        <figure class="proof">
-          <p class="proof-label flex items-center justify-between gap-2">
-            <span>{isEn ? '302-Point Bone Structure · Orbital Rim, Nasal Bridge & Brow Isolation' : '302 空间标点骨相特写 · 眼眶、鼻骨、颧骨与青色眉妆隔离'}</span>
-            <span class="text-[10px] font-mono text-vermilion">302 PTS</span>
-          </p>
-          <a href={media('dh-302-details.webp')} target="_blank" rel="noopener noreferrer">
-            <img
-              src={media('dh-302-details.webp')}
-              width="1200"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              alt={isEn ? 'High-magnification front and side clean vs lined review board showing 302 spatial anchors including orbital rim, nasal bridge ridges, cheekbone arch, and cyan brow isolation' : '正侧高倍无标线与标线对照特写，展示 302 个空间标点含眼眶闭环、鼻骨脊线、颧骨弧线与青色眉妆隔离区'}
-            />
-          </a>
-        </figure>
-
-        <div class="space-y-3.5">
-          <figure class="proof">
-            <p class="proof-label">{isEn ? 'Eye Layer Separation · Brow, Crease, Lids & Pupil #128' : '眼部分层语义 · 眉线 / 双眼皮 / 上下睑 / 128 瞳孔'}</p>
-            <a href={media('head-align-eye.webp')} target="_blank" rel="noopener noreferrer">
-              <img
-                src={media('head-align-eye.webp')}
-                width="873"
-                height="896"
-                loading="lazy"
-                alt={isEn ? 'Macro view of numbered anchors around eyebrow, double eyelid crease, upper and lower lids, and pupil 128' : '眼部高倍特写：清晰区分眉线、双眼皮、上下睑缘与瞳孔中心 128'}
-              />
-            </a>
-          </figure>
-
-          <div class="rounded-xl hairline-all bg-void/55 p-4 space-y-2 text-xs sm:text-sm text-stone-muted leading-relaxed">
-            <p class="text-alabaster font-medium">
-              {isEn ? 'How Humans & AI Collaborate Through This Interface:' : '人与 AI 如何通过这套界面高效协作：'}
-            </p>
-            <ul class="list-disc pl-4 space-y-1.5">
-              <li>
-                {isEn
-                  ? 'Direct ID callout: “raise #26 lip peak in profile” or “shift #13 nose tip 2 px left” replaces ambiguous natural language.'
-                  : '直接点名编号：「26 号唇尖侧面抬高」「13 号鼻尖正面左移 2 像素」，零歧义直达空间坐标。'}
-              </li>
-              <li>
-                {isEn
-                  ? 'Layered anatomical rules: cyan brow makeup and pupils (#127/#128) stay decoupled from skin geometry so makeup never warps the face.'
-                  : '解剖语义分层：青色眉妆参考区与瞳孔（127/128 号）独立于皮肤几何，绝不因妆容或视线误扯脸型。'}
-              </li>
-              <li>
-                {isEn
-                  ? 'Front-vs-side conflicts surface visually during review, letting humans and Agents resolve contradictions before fitting.'
-                  : '正侧照片透视打架处（如 30 号点正侧错位）在审图阶段直接显形，前置定案再做还原。'}
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <details class="evidence">
-        <summary>
-          {isEn
-            ? 'Real collaboration example: co-tuning #26 + #22 to align profile lip peak without flattening the front Cupid’s bow'
-            : '展开真实人机协作案例：发现单抬 26 号会拉平正面唇弓，Agent 主动给出 26 + 22 号联动微调对照'}
-        </summary>
-        <div class="grid sm:grid-cols-2 gap-3 mt-4">
-          <figure class="proof">
-            <p class="proof-label text-vermilion">{isEn ? 'Move #26 only (+1.65 px) · Front bow flattens' : '只上移 26 号（+1.65 px）· 正面唇弓变平'}</p>
-            <a href={media('head-align-lip-before.webp')} target="_blank" rel="noopener noreferrer">
-              <img
-                src={media('head-align-lip-before.webp')}
-                width="960"
-                height="651"
-                loading="lazy"
-                alt={isEn ? 'Close-up of lips after raising anchor 26 alone, flattening the left Cupid bow' : '仅上移 26 号点后的唇部特写，可见正面左侧唇弓变平'}
-              />
-            </a>
-            <figcaption>{isEn ? 'Profile lip peak aligns, but single-point edit distorts the front lip curve.' : '侧面唇尖对准了，但单点拉高影响了正面唇弓弧度。'}</figcaption>
-          </figure>
-          <figure class="proof">
-            <p class="proof-label text-emerald-400">{isEn ? 'Co-tune #26 + #22 · Both views balanced' : '联动微调 26 + 22 号 · 正侧曲线同时贴合'}</p>
-            <a href={media('head-align-lip-after.webp')} target="_blank" rel="noopener noreferrer">
-              <img
-                src={media('head-align-lip-after.webp')}
-                width="960"
-                height="651"
-                loading="lazy"
-                alt={isEn ? 'Close-up of lips after co-tuning anchor 26 and anchor 22, restoring the Cupid bow' : '联动微调 26 号与 22 号后的唇部特写，恢复正面唇弓'}
-              />
-            </a>
-            <figcaption>{isEn ? 'Restores the Cupid’s bow while keeping #23 and lip corners anchored.' : '恢复正面唇弓弧度，同时 23 号与双嘴角纹丝不动。'}</figcaption>
-          </figure>
-        </div>
-      </details>
+      <HeadReviewStage lang={lang} variant="align" />
     </section>
 
-    <!-- Subsection 02: Generated Output (Final Reconstructed UE Digital Human) -->
-    <section class="mt-10 pt-7 hairline-t space-y-5">
+    <!-- 02 Generated Result: Source Photo <-> Final Result -->
+    <section class="mt-9 pt-6 hairline-t space-y-4">
       <div>
         <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
-          {isEn ? '02 · GENERATED OUTPUT' : '02 · 生成结果'}
+          {isEn ? '02 · GENERATED RESULT' : '02 · 生成结果'}
         </p>
-        <h3 class="text-xl sm:text-2xl font-medium text-alabaster mt-1.5">
-          {isEn ? 'Reconstructed UE Digital Human: Interactive Alignment, Multi-Angle & Relighting' : '当前还原成品：像素级交互对照、多角度与换灯实测'}
+        <h3 class="text-xl sm:text-2xl font-medium text-alabaster mt-1">
+          {isEn ? 'Source Photo → Final Result' : '原始图 → 最终结果'}
         </h3>
-        <p class="text-sm text-stone-muted leading-relaxed mt-2 max-w-3xl">
-          {isEn
-            ? 'Built directly on the UE standard head UV and topology without breaking engine compatibility: drag the viewport below to compare the source photo against the 4K textured digital human (with bare-skin/makeup toggle and one-click switch to the 302-point spatial alignment view).'
-            : '在不破坏 UE 标准头模拓扑与 UV 规范的前提下，输出 4K 素颜肤色、完整妆容与粗糙度贴图。拖动下方视口即可实时对比原图与最终成品（支持带妆/素颜切换，以及一键切回 302 点空间标点对齐核验）。'}
-        </p>
       </div>
-
-      <!-- Interactive Pixel-Locked Comparison Viewport -->
-      <HeadReviewStage lang={lang} />
-
-      <div class="space-y-3.5">
-        <figure class="proof">
-          <p class="proof-label flex items-center justify-between gap-2">
-            <span>{isEn ? 'Final Output · Front, 45° & Side Under Shared Studio Lighting' : '最终成品三角度 · 正面 / 45° / 侧面共用灯光实拍'}</span>
-            <span class="text-[10px] font-mono text-vermilion">FINAL · 4K PBR</span>
-          </p>
-          <a href={media('dh-r3-angles.webp')} target="_blank" rel="noopener noreferrer">
-            <img
-              src={media('dh-r3-angles.webp')}
-              width="1497"
-              height="585"
-              loading="lazy"
-              decoding="async"
-              alt={isEn ? 'Final reconstructed UE digital human rendered under shared studio lighting across front, 45 degrees, and side views' : '最终还原的 UE 数字人带妆成品在共用灯光下的正面、45° 与侧面三角度实拍'}
-            />
-          </a>
-        </figure>
-
-        <figure class="proof">
-          <p class="proof-label flex items-center justify-between gap-2">
-            <span>{isEn ? 'Relighting Stress Test · Forehead Blend, Lip Specular & Facial Planes' : '换灯打光实测 · 检验额头衔接、唇部光泽与面部立体转折'}</span>
-            <span class="text-[10px] font-mono text-emerald-400">RELIGHT CHECK</span>
-          </p>
-          <a href={media('dh-r3-relight.webp')} target="_blank" rel="noopener noreferrer">
-            <img
-              src={media('dh-r3-relight.webp')}
-              width="1497"
-              height="585"
-              loading="lazy"
-              decoding="async"
-              alt={isEn ? 'Relighting verification of the reconstructed UE digital human across multiple light directions showing natural skin shading and lip gloss' : '不同灯光角度下的换灯打光实测，验证额头衔接、肤质粗糙度与唇部高光转折'}
-            />
-          </a>
-        </figure>
-      </div>
-
-      <details class="evidence">
-        <summary>{isEn ? 'Expand bare-skin vs. makeup toggle, 3-view alignment board & quantitative acceptance metrics' : '展开查看素颜/带妆对照、正侧背三视图核验总板与 8 区域量化验收表'}</summary>
-        <div class="space-y-4 mt-4">
-          <div class="grid sm:grid-cols-[0.82fr_1.18fr] gap-3.5 items-start">
-            <figure class="proof">
-              <p class="proof-label">{isEn ? 'Bare Skin vs. Full Makeup Toggle' : '素颜肤色 vs 完整妆容一键切换'}</p>
-              <a href={media('dh-r3-makeup.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('dh-r3-makeup.webp')}
-                  width="1046"
-                  height="1254"
-                  loading="lazy"
-                  decoding="async"
-                  alt={isEn ? 'Comparison showing bare skin on the left and full brow, eyeliner, blush, and lip makeup on the right across front and side views' : '左列素颜肤色底图、右列开启完整眉眼唇妆的正侧对照'}
-                />
-              </a>
-            </figure>
-            <figure class="proof">
-              <p class="proof-label flex items-center justify-between gap-2">
-                <span>{isEn ? '3-View Orthographic Sign-Off · Front, Side & Back' : '正、侧、背三视图同位核验总板'}</span>
-                <span class="text-[10px] font-mono text-emerald-400">FRONT · SIDE · BACK</span>
-              </p>
-              <a href={media('head-fit-all-views.webp')} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={media('head-fit-all-views.webp')}
-                  width="1600"
-                  height="1065"
-                  loading="lazy"
-                  decoding="async"
-                  alt={isEn ? 'Three-view orthographic comparison of front, side, and back reference plates above the fitted 3D head with shared spatial anchors' : '正面、左侧、背面三视图对照：上排参考原图叠加空间标点，下排拟合头模叠加同一套空间标点'}
-                />
-              </a>
-            </figure>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl hairline-all bg-void/55">
-            <table class="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr class="hairline-b text-stone-muted font-mono">
-                  <th class="py-2.5 px-3 font-medium">{isEn ? 'Anatomical Region' : '验收区域'}</th>
-                  <th class="py-2.5 px-3 font-medium text-right">{isEn ? 'UE Base Error' : 'UE 底模均差'}</th>
-                  <th class="py-2.5 px-3 font-medium text-right">{isEn ? 'Fitted Result' : '还原成果均差'}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-alabaster/10">
-                {acceptanceRows.map((row) => (
-                  <tr>
-                    <td class="py-2 px-3 text-alabaster font-medium">{row.region}</td>
-                    <td class="py-2 px-3 text-right font-mono text-stone-muted tabular-nums">{row.baseErr}</td>
-                    <td class="py-2 px-3 text-right font-mono text-emerald-400 font-medium tabular-nums">{row.fittedErr}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <ul class="list-disc pl-5 text-xs sm:text-sm text-stone-muted leading-relaxed space-y-1.5">
-            <li>
-              {isEn
-                ? 'Asset spec integrity: preserves 100% of the UE standard head topology, face ordering, UV layout, and world origin—ready for downstream engine integration.'
-                : '资产规格完整保留：不破坏 UE 标准头模的拓扑、面序、UV 与世界原点，可直接无缝衔接后续引擎管线。'}
-            </li>
-            <li>
-              {isEn
-                ? 'Mesh health checks passed: 0 flipped faces and 0 newly introduced self-intersections relative to the UE standard template.'
-                : '网格健康检查通过：相对 UE 标准底模零翻面、零新增自交，曲面形变比例处于安全区间。'}
-            </li>
-          </ul>
-        </div>
-      </details>
+      <HeadReviewStage lang={lang} variant="final" />
     </section>
 
     <p class="mt-6 text-xs text-stone-muted leading-relaxed">
       {isEn
-        ? 'Note on scope: all reference portraits shown are synthetic virtual characters. The demo above focuses on the hardest step of UE digital human generation—reconstructing static geometry and 4K skin/makeup textures from photos on the UE standard head; final facial rigging, dynamic expressions, and live engine assembly proceed in subsequent checkpoints.'
-        : '边界说明：图中人物均为 AI 生成虚拟形象。当前展示聚焦 UE 数字人生成中最难的一步——从参考照片精准还原静态几何与 4K 肤色妆容材质（完整兼容 UE 标准拓扑与 UV）；后续面部绑定、动态表情与引擎实机组装按管线在下一阶段推进验收。'}
+        ? 'All reference portraits shown are AI-generated synthetic virtual characters.'
+        : '图中人物均为 AI 生成虚拟形象。'}
     </p>
   </article>
 
