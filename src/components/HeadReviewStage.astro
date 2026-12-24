@@ -13,27 +13,31 @@ const media = (name: string) => base + '/nano-studio/' + name;
 
 const views = {
   front: {
+    art: media('dh-front-art.webp'),
+    final: media('dh-front-final.webp'),
+    bare: media('dh-front-bare.webp'),
     review: media('dh-front-review.webp'),
     model: media('dh-front-model.webp'),
     r1: media('dh-front-r1.webp'),
-    ue: media('dh-front-ue.webp'),
     metrics: isEn
       ? [
           { label: 'Front 4 eyelid rims', before: '4.48 px', after: '0.79 px' },
           { label: 'Upper & lower lip rims', before: '2.89 px', after: '0.77 px' },
-          { label: 'Spatial review checkpoints', before: '136 → 234', after: '302 pts' },
+          { label: 'Spatial alignment anchors', before: '136 → 234', after: '302 pts' },
         ]
       : [
           { label: '正面四条眼睑缘均差', before: '4.48 px', after: '0.79 px' },
           { label: '正面上下唇外缘均差', before: '2.89 px', after: '0.77 px' },
-          { label: '空间审核点（眶周/鼻骨/颧骨）', before: '136 → 234', after: '302 点' },
+          { label: '空间标点对齐（眶周/鼻骨/颧骨）', before: '136 → 234', after: '302 点' },
         ],
   },
   side: {
+    art: media('dh-side-art.webp'),
+    final: media('dh-side-final.webp'),
+    bare: media('dh-side-bare.webp'),
     review: media('dh-side-review.webp'),
     model: media('dh-side-model.webp'),
     r1: media('dh-side-r1.webp'),
-    ue: media('dh-side-ue.webp'),
     metrics: isEn
       ? [
           { label: 'Nose bridge / tip / base', before: '5.65 px', after: '0.49 px' },
@@ -50,53 +54,63 @@ const views = {
 
 const labels = isEn
   ? {
-      badge: 'INTERACTIVE 3-IN-1 REVIEW VIEWPORT',
+      badge: 'INTERACTIVE UE DIGITAL HUMAN REVIEW VIEWPORT',
       viewFront: 'Front View',
       viewSide: 'Side View',
-      pairConcept: 'Concept Review ↔ Result',
-      pairUe: 'UE Base ↔ Result',
+      pairFinal: 'Photo ↔ Final Result',
+      pairAlign: 'Spatial Anchor Alignment',
       modeSplit: 'Split Curtain',
       modeOnion: 'Onion-Skin',
-      guidesLabel: '302 Review Guides',
-      guidesOn: 'ON',
-      guidesOff: 'OFF',
-      tagConcept: 'Concept + 302 Guides',
-      tagUe: 'UE Standard Base',
-      tagResultGuides: 'Fitted Result + Guides',
-      tagResultClean: 'Fitted Result (Clean)',
+      toggleFinalLabel: 'Makeup Layer',
+      toggleFinalOn: 'Makeup',
+      toggleFinalOff: 'Bare Skin',
+      toggleAlignLabel: '302 Spatial Anchors',
+      toggleAlignOn: 'ON',
+      toggleAlignOff: 'OFF',
+      tagPhoto: 'Source Photo',
+      tagReview: 'Photo + 302 Anchors',
+      tagFinalMakeup: '3D Digital Human (Makeup)',
+      tagFinalBare: '3D Digital Human (Bare)',
+      tagModelGuides: '3D Head + 302 Anchors',
+      tagModelClean: '3D Head (Clean Clay)',
       presetResult: '0% Result',
       presetHalf: '50% Blend',
-      presetRef: '100% Ref',
-      dragHintSplit: 'Drag across face to verify pixel-locked alignment (orbital rim, nasal bone & cheekbone curves)',
-      dragHintOnion: 'Slide opacity to overlay concept directly on the fitted 3D head',
+      presetRef: '100% Photo',
+      dragHintSplit: 'Drag across face to compare the source photo against the reconstructed UE digital human',
+      dragHintOnion: 'Slide opacity to overlay the source photo directly onto the 3D digital human',
       metricsHeading: 'Current View Acceptance',
       takeaway:
-        'Concept reference, 302 spatial review checkpoints (orbital rim loop, nasal bridge ridges, cheekbone arch, and cyan brow-makeup isolation), and the fitted 3D head lock into one review viewport.',
+        'Spatial Anchor Alignment is the core update method behind this result: switch between the 302-point alignment review and the final 4K textured digital human in one pixel-locked viewport.',
       sliderAria: 'Comparison split or overlay slider',
     }
   : {
-      badge: '可交互三合一审核视口',
+      badge: '可交互 UE 数字人审核视口',
       viewFront: '正面视角',
       viewSide: '侧面视角',
-      pairConcept: '原画审核 ↔ 拟合成果',
-      pairUe: 'UE 标准底模 ↔ 拟合成果',
+      pairFinal: '照片 ↔ 最终成品',
+      pairAlign: '空间标点对齐',
       modeSplit: '卷帘对比',
       modeOnion: '叠影透视',
-      guidesLabel: '302 审核点线',
-      guidesOn: '显示',
-      guidesOff: '隐藏',
-      tagConcept: '原画 + 302 审核线',
-      tagUe: 'UE 标准底模',
-      tagResultGuides: '拟合成果 + 审核线',
-      tagResultClean: '拟合成果（纯净）',
-      presetResult: '0% 看成果',
+      toggleFinalLabel: '妆容材质切换',
+      toggleFinalOn: '完整妆容',
+      toggleFinalOff: '素颜肤色',
+      toggleAlignLabel: '302 空间标点',
+      toggleAlignOn: '显示',
+      toggleAlignOff: '隐藏',
+      tagPhoto: '原始参考照片',
+      tagReview: '原图 + 302 空间标点',
+      tagFinalMakeup: 'UE 数字人成品（带妆）',
+      tagFinalBare: 'UE 数字人成品（素颜）',
+      tagModelGuides: '拟合头模 + 302 标点',
+      tagModelClean: '拟合头模（纯净灰模）',
+      presetResult: '0% 看成品',
       presetHalf: '50% 对照',
-      presetRef: '100% 看基准',
-      dragHintSplit: '左右拖动卷帘，实测原画与 3D 成果的像素级贴合（含眼眶闭环、鼻骨与颧骨标线）',
-      dragHintOnion: '滑动叠影透明度，把 2D 原画直接透视叠加到 3D 头模',
+      presetRef: '100% 看原图',
+      dragHintSplit: '左右拖动卷帘，直接对比原图照片与还原后的 UE 数字人成品',
+      dragHintOnion: '滑动叠影透明度，把原图照片直接透视叠加到 3D 数字人',
       metricsHeading: '当前视角验收读数',
       takeaway:
-        '原画基准、302 个空间审核点（含完整眶周闭环、双侧鼻骨脊线、颧骨弧线与青色眉妆隔离区）与最终 3D 拟合头模锁定在同一审核视口中——审图与验收所见即所得。',
+        '「空间标点对齐」是整套还原与持续更新的核心方式：在同一像素锁定视口中，可随时在「照片 ↔ 最终成品」与「302 点空间标点对齐」间切换核验。',
       sliderAria: '审核对比滑块',
     };
 ---
@@ -150,27 +164,27 @@ const labels = isEn
         class="hr-stage relative aspect-square w-full max-w-[540px] mx-auto rounded-xl overflow-hidden hairline-all bg-[#4e5159] select-none cursor-ew-resize"
         style="--hr-pos: 50%;"
       >
-        <!-- Base Image: Fitted Result (with or without Review Guides) -->
+        <!-- Base Image: Final Textured Result OR Spatial Alignment Model -->
         <img
           data-hr-base
-          src={views.front.model}
+          src={views.front.final}
           width="960"
           height="960"
           decoding="async"
           draggable="false"
-          alt={isEn ? 'Fitted 3D digital human head aligned with 302 spatial review checkpoints' : '与 302 个空间审核点像素对齐的 3D 数字人拟合头模'}
+          alt={isEn ? 'Reconstructed UE digital human head with 4K skin and makeup textures' : '还原后的 UE 数字人带妆成品头模'}
           class="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
 
-        <!-- Overlay Image: Concept Review OR UE Standard Base -->
+        <!-- Overlay Image: Clean Source Photo OR Photo with 302 Spatial Anchors -->
         <img
           data-hr-overlay
-          src={views.front.review}
+          src={views.front.art}
           width="960"
           height="960"
           decoding="async"
           draggable="false"
-          alt={isEn ? '2D concept reference or UE standard base head for pixel-locked comparison' : '用于像素对齐对比的 2D 原画审核基准或 UE 标准底模'}
+          alt={isEn ? 'Source reference portrait for pixel-locked comparison' : '用于像素对齐对比的原始参考照片'}
           class="hr-overlay absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
 
@@ -189,13 +203,13 @@ const labels = isEn
           data-hr-left-tag
           class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-void/80 backdrop-blur-sm border border-alabaster/15 text-[11px] font-mono text-alabaster pointer-events-none"
         >
-          {labels.tagConcept}
+          {labels.tagPhoto}
         </span>
         <span
           data-hr-right-tag
           class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-void/80 backdrop-blur-sm border border-vermilion/40 text-[11px] font-mono text-alabaster pointer-events-none"
         >
-          {labels.tagResultGuides}
+          {labels.tagFinalMakeup}
         </span>
       </div>
 
@@ -214,19 +228,19 @@ const labels = isEn
         <div class="grid grid-cols-2 gap-1.5">
           <button
             type="button"
-            data-hr-pair="concept"
+            data-hr-pair="final"
             aria-pressed="true"
             class="hr-pill px-3 py-2 rounded-lg text-xs font-medium text-center cursor-pointer transition-colors"
           >
-            {labels.pairConcept}
+            {labels.pairFinal}
           </button>
           <button
             type="button"
-            data-hr-pair="ue"
+            data-hr-pair="align"
             aria-pressed="false"
             class="hr-pill px-3 py-2 rounded-lg text-xs font-medium text-center cursor-pointer transition-colors"
           >
-            {labels.pairUe}
+            {labels.pairAlign}
           </button>
         </div>
       </div>
@@ -259,9 +273,9 @@ const labels = isEn
             aria-pressed="true"
             class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg hairline-all bg-void/70 text-[11px] font-mono text-alabaster cursor-pointer hover:border-vermilion/50 transition-colors"
           >
-            <span class="text-stone-muted">{labels.guidesLabel}</span>
+            <span data-hr-guides-label class="text-stone-muted">{labels.toggleFinalLabel}</span>
             <span data-hr-guides-badge class="px-1.5 py-0.5 rounded bg-vermilion/20 text-vermilion font-medium">
-              {labels.guidesOn}
+              {labels.toggleFinalOn}
             </span>
           </button>
         </div>
@@ -333,6 +347,7 @@ const labels = isEn
     const hintEl = root.querySelector<HTMLElement>('[data-hr-hint]');
     const range = root.querySelector<HTMLInputElement>('[data-hr-range]');
     const guidesBtn = root.querySelector<HTMLButtonElement>('[data-hr-guides]');
+    const guidesLabelEl = root.querySelector<HTMLElement>('[data-hr-guides-label]');
     const guidesBadge = root.querySelector<HTMLElement>('[data-hr-guides-badge]');
     const metricsBox = root.querySelector<HTMLElement>('[data-hr-metrics]');
 
@@ -345,9 +360,9 @@ const labels = isEn
 
     const state = {
       view: 'front' as 'front' | 'side',
-      pair: 'concept' as 'concept' | 'ue',
+      pair: 'final' as 'final' | 'align',
       mode: 'split' as 'split' | 'onion',
-      guides: true,
+      toggleOn: true,
       pos: 50,
     };
 
@@ -383,8 +398,11 @@ const labels = isEn
 
     const render = () => {
       const v = views[state.view];
-      const targetBase = state.guides ? v.model : v.r1;
-      const targetOverlay = state.pair === 'concept' ? v.review : v.ue;
+      const isFinal = state.pair === 'final';
+      const targetOverlay = isFinal ? v.art : v.review;
+      const targetBase = isFinal
+        ? (state.toggleOn ? v.final : v.bare)
+        : (state.toggleOn ? v.model : v.r1);
 
       if (baseImg.getAttribute('src') !== targetBase) {
         baseImg.setAttribute('src', targetBase);
@@ -411,10 +429,12 @@ const labels = isEn
       }
 
       if (leftTag) {
-        leftTag.textContent = state.pair === 'concept' ? labels.tagConcept : labels.tagUe;
+        leftTag.textContent = isFinal ? labels.tagPhoto : labels.tagReview;
       }
       if (rightTag) {
-        rightTag.textContent = state.guides ? labels.tagResultGuides : labels.tagResultClean;
+        rightTag.textContent = isFinal
+          ? (state.toggleOn ? labels.tagFinalMakeup : labels.tagFinalBare)
+          : (state.toggleOn ? labels.tagModelGuides : labels.tagModelClean);
       }
       if (hintEl) {
         hintEl.textContent = state.mode === 'split' ? labels.dragHintSplit : labels.dragHintOnion;
@@ -430,9 +450,14 @@ const labels = isEn
         btn.setAttribute('aria-pressed', String(btn.dataset.hrMode === state.mode));
       });
       if (guidesBtn && guidesBadge) {
-        guidesBtn.setAttribute('aria-pressed', String(state.guides));
-        guidesBadge.textContent = state.guides ? labels.guidesOn : labels.guidesOff;
-        guidesBadge.className = state.guides
+        guidesBtn.setAttribute('aria-pressed', String(state.toggleOn));
+        if (guidesLabelEl) {
+          guidesLabelEl.textContent = isFinal ? labels.toggleFinalLabel : labels.toggleAlignLabel;
+        }
+        guidesBadge.textContent = isFinal
+          ? (state.toggleOn ? labels.toggleFinalOn : labels.toggleFinalOff)
+          : (state.toggleOn ? labels.toggleAlignOn : labels.toggleAlignOff);
+        guidesBadge.className = state.toggleOn
           ? 'px-1.5 py-0.5 rounded bg-vermilion/20 text-vermilion font-medium'
           : 'px-1.5 py-0.5 rounded bg-alabaster/10 text-stone-muted font-medium';
       }
@@ -480,9 +505,10 @@ const labels = isEn
 
     pairBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const next = btn.dataset.hrPair as 'concept' | 'ue';
+        const next = btn.dataset.hrPair as 'final' | 'align';
         if (!next) return;
         state.pair = next;
+        state.toggleOn = true;
         render();
       });
     });
@@ -500,7 +526,7 @@ const labels = isEn
     });
 
     guidesBtn?.addEventListener('click', () => {
-      state.guides = !state.guides;
+      state.toggleOn = !state.toggleOn;
       render();
     });
 
