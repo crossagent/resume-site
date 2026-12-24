@@ -3,11 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Hero from '../../components/Hero.astro';
 import SelectedWorks from '../../components/SelectedWorks.astro';
-import Philosophy from '../../components/Philosophy.astro';
-import Toolcraft from '../../components/Toolcraft.astro';
-import ResearchLinks from '../../components/ResearchLinks.astro';
+import NanoStudio from '../../components/NanoStudio.astro';
+import Practice from '../../components/Practice.astro';
 import Contact from '../../components/Contact.astro';
-
 ---
 
 <Layout lang="en">
@@ -16,12 +14,10 @@ import Contact from '../../components/Contact.astro';
 
   <main class="relative z-10 bg-void">
     <SelectedWorks lang="en" />
-    <details class="methodology-details">
-      <summary>Workflow philosophy & technical design methodology</summary>
-      <Philosophy lang="en" />
-      <Toolcraft lang="en" />
-    </details>
-    <ResearchLinks lang="en" />
+    <div id="independent-research" class="scroll-mt-24">
+      <NanoStudio lang="en" embedded />
+      <Practice lang="en" embedded />
+    </div>
     <Contact lang="en" />
   </main>
 </Layout>

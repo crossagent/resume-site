@@ -43,8 +43,6 @@ const zhAlternateUrl = new URL(zhPath, 'https://xstudiolab.top/').toString();
 const enAlternateUrl = new URL(enPath, 'https://xstudiolab.top/').toString();
 
 const isEn = lang === 'en';
-const expandLabel = isEn ? 'Show architecture breakdown' : '展开架构拆解';
-const collapseLabel = isEn ? 'Hide breakdown' : '收起拆解';
 const copiedPrefix = isEn ? 'Copied email: ' : '已复制邮箱：';
 const emailFallbackPrefix = isEn ? 'Email: ' : '邮箱地址：';
 ---
@@ -83,8 +81,6 @@ const emailFallbackPrefix = isEn ? 'Email: ' : '邮箱地址：';
   </head>
   <body
     class="font-sans selection:bg-vermilion/30 selection:text-alabaster"
-    data-expand-label={expandLabel}
-    data-collapse-label={collapseLabel}
     data-copied-prefix={copiedPrefix}
     data-email-fallback-prefix={emailFallbackPrefix}
   >
@@ -103,8 +99,6 @@ const emailFallbackPrefix = isEn ? 'Email: ' : '邮箱地址：';
         'use strict';
 
         const body = document.body;
-        const expandLabel = body.getAttribute('data-expand-label') || 'Expand';
-        const collapseLabel = body.getAttribute('data-collapse-label') || 'Collapse';
         const copiedPrefix = body.getAttribute('data-copied-prefix') || 'Copied: ';
         const emailFallbackPrefix = body.getAttribute('data-email-fallback-prefix') || 'Email: ';
 
@@ -129,25 +123,6 @@ const emailFallbackPrefix = isEn ? 'Email: ' : '邮箱地址：';
         window.addEventListener('scroll', onScrollOrResize, { passive: true });
         window.addEventListener('resize', onScrollOrResize, { passive: true });
         updateProgress();
-
-        // ===== 3. Case Study Expand/Collapse =====
-        document.querySelectorAll<HTMLButtonElement>('.btn-case-toggle').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const cid = btn.getAttribute('data-case');
-            if (!cid) return;
-            const detail = document.getElementById('detail-' + cid);
-            if (!detail) return;
-            const isHidden = detail.classList.toggle('hidden');
-            const expanded = !isHidden;
-            btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-            const labelSpan = btn.querySelector('.case-toggle-label');
-            const plusIcon = btn.querySelector('.case-icon-plus');
-            const minusIcon = btn.querySelector('.case-icon-minus');
-            if (labelSpan) labelSpan.textContent = expanded ? collapseLabel : expandLabel;
-            if (plusIcon) plusIcon.classList.toggle('hidden', expanded);
-            if (minusIcon) minusIcon.classList.toggle('hidden', !expanded);
-          });
-        });
 
         // ===== 4. Scroll Reveal =====
         const revealEls = document.querySelectorAll('.reveal');

@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import { Plus, Minus, Expand, ChevronLeft, ChevronRight, X } from '@lucide/astro';
+import { Expand, ChevronLeft, ChevronRight, X } from '@lucide/astro';
 import {
   getPortfolio,
   type Locale,
@@ -160,8 +160,8 @@ const galleryPayload = {
         </h2>
         <p class="text-sm sm:text-base text-stone-muted mt-3 max-w-2xl leading-[1.85]">
           {isEn
-            ? 'Production-grade AI workflows deployed inside live commercial game teams—followed below by the human-AI workflow principles and TD tool-trimming methodology distilled from shipping them.'
-            : '以下案例均已部署在真实商业游戏研发组织中高频使用；紧随其后的是从落地实践中沉淀出的人机协作流程与技术策划工具链方法论。'}
+            ? 'Production-grade AI toolchains already deployed and running daily inside live commercial game R&D teams.'
+            : '以下案例均已部署在真实商业游戏研发组织中高频使用，均有正式区运行实测数据。'}
         </p>
       </div>
       <p class="text-xs font-mono text-stone-muted shrink-0">
@@ -188,7 +188,14 @@ const galleryPayload = {
         data-case-card={work.id}
       >
         <div class="min-w-0">
-          <p class="case-kicker">{work.tag}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="case-kicker">{work.tag}</p>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full hairline-all bg-void/70 text-[11px] font-mono text-alabaster/90">
+              <span class="text-vermilion">{isEn ? 'Project' : '应用项目'}</span>
+              <span class="text-stone-muted">·</span>
+              <span>{work.appliedProject}</span>
+            </span>
+          </div>
           <h3 class="case-title">{work.title}</h3>
           <p class="case-outcome">{work.metric}</p>
           {work.media.filter(item => item.kind === 'image').slice(0, 1).map(item => item.kind === 'image' && (
@@ -198,7 +205,7 @@ const galleryPayload = {
             </figure>
           ))}
           <p class="case-delivery">{work.delivery}</p>
-          <details class="mt-6 border-y border-white/10 py-1 case-evidence">
+          <details class="mt-6 border-t border-white/10 pt-2 case-evidence">
             <summary class="cursor-pointer text-sm text-alabaster font-medium py-2">
               {isEn ? 'Expand full case & verification evidence' : '展开完整案例与验证证据'}
             </summary>
@@ -433,32 +440,6 @@ const galleryPayload = {
               ))}
             </div>
           </details>
-        </div>
-
-        <!-- Collapsible Engineering Detail -->
-        <div
-          id={`detail-${work.id}`}
-          class="case-detail hidden mt-5 pt-4 hairline-t space-y-3 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
-        >
-          <p><strong class="font-medium text-alabaster">{isEn ? 'Problem: ' : '痛点：'}</strong>{work.pain}</p>
-          <p><strong class="font-medium text-alabaster">{isEn ? 'Architecture: ' : '架构解法：'}</strong>{work.architecture}</p>
-          <p><strong class="font-medium text-alabaster">{isEn ? 'Measured Delivery: ' : '量化交付：'}</strong>{work.delivery}</p>
-        </div>
-
-        <!-- Card Footer -->
-        <div class="mt-4 pt-2 flex items-center justify-between gap-3">
-          <span class="text-[11px] font-mono text-stone-muted truncate">{work.orgRole}</span>
-          <button
-            type="button"
-            data-case={work.id}
-            aria-expanded="false"
-            aria-controls={`detail-${work.id}`}
-            class="btn-case-toggle no-print min-h-[44px] px-2 -mr-2 text-xs font-mono text-alabaster hover:text-vermilion transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-          >
-            <span class="case-toggle-label">{isEn ? 'Show architecture breakdown' : '展开架构拆解'}</span>
-            <Plus class="case-icon-plus w-3.5 h-3.5" />
-            <Minus class="case-icon-minus w-3.5 h-3.5 hidden" />
-          </button>
         </div>
       </article>
     ))}

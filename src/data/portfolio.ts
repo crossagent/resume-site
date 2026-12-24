@@ -126,6 +126,7 @@ export interface CaseStudy {
   title: string;
   summary: string;
   media: CaseMediaItem[];
+  appliedProject: string;
   orgRole: string;
   pain: string;
   architecture: string;
@@ -257,6 +258,7 @@ const zhPortfolio: PortfolioContent = {
           alt: 'SOC TABLE 表格差异审核界面截图，左右并排高亮展示原始 CSV 与计划 CSV 的删改与新增差异',
         },
       ],
+      appliedProject: '《失控进化》',
       orgRole: '游戏研发管线 · 正式区高频生产',
       pain: '此前没有专用配表工具，策划直接打开多本大型 Excel 源表手工录入并跨分支合并，在 Excel、Unity 与规范文档间频繁切换；单批 5 个资产需约 1.5 天，且整表核对极易漏改、改错引发导表冲突。',
       architecture:
@@ -390,6 +392,7 @@ const zhPortfolio: PortfolioContent = {
             '7 项隐藏页签 + 12 项缺少可靠二级归属内容不猜测插入；保留 141 行无变化旧正文，待人工核对后复制入库。',
         },
       ],
+      appliedProject: '《失控进化》',
       orgRole: '策划 & QA 效能 · 正式区高频生产',
       pain: '长线大团队的策划文档、配表结构、游戏内小助手内容与 Redmine 缺陷单分散在多平台，跨部门对齐与小助手内容随版本维护成本极高；大量 Bug 单初筛查表持续消耗研发工时。',
       architecture:
@@ -528,6 +531,7 @@ const enPortfolio: PortfolioContent = {
           alt: 'Side-by-side table diff viewer comparing original CSV and planned CSV rows before deterministic writeback',
         },
       ],
+      appliedProject: 'Rust Mobile',
       orgRole: 'Game Production Pipeline · High-Frequency Live Ops',
       pain: 'With no specialized table tooling, designers edited large, interdependent Excel sheets by hand and merged across branches while switching between Excel, Unity, and docs. A 5-asset batch took ~1.5 days and full-sheet visual checks frequently missed subtle regressions.',
       architecture:
@@ -663,6 +667,7 @@ const enPortfolio: PortfolioContent = {
             '7 hidden tabs + 12 entries lacking reliable L2 mapping are never guessed or auto-inserted; 141 unchanged legacy rows stay untouched pending human sign-off.',
         },
       ],
+      appliedProject: 'Rust Mobile',
       orgRole: 'Design & QA Productivity · Live Production',
       pain: 'In a long-running live-ops team, design docs, table schemas, in-game guide entries, and Redmine bug tickets lived across disconnected tools—driving up cross-team alignment cost, manual guide updates, and repetitive first-pass bug investigation.',
       architecture:

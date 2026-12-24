@@ -1,30 +1,46 @@
 ---
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
-import PracticeArchive from './PracticeArchive.astro';
 import HeadReviewStage from './HeadReviewStage.astro';
 import { localizePath, type Locale } from '../data/portfolio';
 
 interface Props {
   lang?: Locale;
+  embedded?: boolean;
 }
 
-const { lang = 'zh' } = Astro.props;
+const { lang = 'zh', embedded = false } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
 const nanoHref = localizePath(base, lang, '/nano-studio/');
 ---
 
-<section id="practice" class="max-w-6xl mx-auto px-5 sm:px-10 pt-32 md:pt-28 pb-16 sm:pb-24">
+<section
+  id="practice"
+  class:list={[
+    'max-w-6xl mx-auto px-5 sm:px-10',
+    embedded ? 'py-12 sm:py-18 hairline-t scroll-mt-24' : 'pt-32 md:pt-28 pb-16 sm:pb-24',
+  ]}
+>
   <div class="mb-9 sm:mb-12">
     <p class="text-[11px] font-mono tracking-[0.19em] text-vermilion mb-3">03 / PRACTICE · 2026.12.23–24</p>
-    <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">
-      {isEn ? (
-        <>How Humans &amp; Agents Iterate<br class="hidden sm:block" /> Toward Real Production Quality</>
-      ) : (
-        <>人与 Agent 如何在制作中<br class="hidden sm:block" />持续把质量做准？</>
-      )}
-    </h1>
+    {embedded ? (
+      <h2 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">
+        {isEn ? (
+          <>How Humans &amp; Agents Iterate<br class="hidden sm:block" /> Toward Real Production Quality</>
+        ) : (
+          <>人与 Agent 如何在制作中<br class="hidden sm:block" />持续把质量做准？</>
+        )}
+      </h2>
+    ) : (
+      <h1 class="text-3xl sm:text-5xl text-alabaster font-medium tracking-tight leading-tight">
+        {isEn ? (
+          <>How Humans &amp; Agents Iterate<br class="hidden sm:block" /> Toward Real Production Quality</>
+        ) : (
+          <>人与 Agent 如何在制作中<br class="hidden sm:block" />持续把质量做准？</>
+        )}
+      </h1>
+    )}
     <p class="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-stone-muted">
       {isEn
         ? 'Two real production showcases from my independent research: UE digital human generation (AI-native spatial alignment & output) and CausalStage (AI reality-show arena & UGC framework).'
@@ -90,13 +106,13 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
   <!-- 02 CausalStage AI Reality-Show Arena & UGC -->
   <article id="game-loop" class="studio-card rounded-xl p-5 sm:p-9">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · AI REALITY-SHOW UGC (UE 5.9)</p>
+      <p class="text-[11px] font-mono tracking-[0.17em] text-vermilion">02 / CAUSALSTAGE · {isEn ? 'GAMEPLAY CONCEPT DEMO' : '玩法概念 DEMO'}</p>
       <span class="text-xs font-mono text-stone-muted">
-        {isEn ? 'Live UE 5.9 Captures' : 'UE 5.9 实机录制'}
+        {isEn ? 'Gameplay Concept Demo · UE 5.9' : '玩法概念 Demo · UE 5.9 实机'}
       </span>
     </div>
     <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-3">
-      {isEn ? 'CausalStage: AI Reality-Show Arena & UGC Stage' : 'CausalStage：AI 真人秀场与 UGC 舞台'}
+      {isEn ? 'CausalStage: AI Reality-Show Gameplay Concept Demo' : 'CausalStage：AI 真人秀玩法概念 Demo'}
     </h2>
     <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
       {isEn
@@ -206,20 +222,17 @@ const nanoHref = localizePath(base, lang, '/nano-studio/');
 
     <p class="mt-5 text-xs text-stone-muted">
       {isEn
-        ? 'CausalStage is developed independently in UE 5.9; all footage above is captured directly from standalone runs.'
-        : 'CausalStage 为独立研发的 UE 5.9 框架，以上视频均由独立实机运行直接录制。'}
+        ? 'Gameplay concept demo in UE 5.9: focused on validating AI autonomous play, roundtable dynamics, and modular UGC stage assembly; visuals remain at prototype stage.'
+        : '当前为 UE 5.9 玩法概念 Demo，重点验证 AI 自主博弈、圆桌机制与 UGC 关卡扩展，画面与美术仍处于原型阶段。'}
     </p>
   </article>
 
-  <details class="evidence mt-6">
-    <summary>{isEn ? 'Expand additional stage captures & engineering notes' : '展开更多实机画面与工程记录'}</summary>
-    <PracticeArchive lang={lang} />
-  </details>
-
-  <a href={nanoHref} class="inline-flex items-center gap-2 mt-6 py-3 text-sm text-alabaster hover:text-vermilion">
-    {isEn ? 'Back to Nano Studio Design Philosophy' : '回到 Nano Studio 理念'}
-    <ArrowUpRight class="size-4 text-vermilion" />
-  </a>
+  {!embedded && (
+    <a href={nanoHref} class="inline-flex items-center gap-2 mt-6 py-3 text-sm text-alabaster hover:text-vermilion">
+      {isEn ? 'Back to Nano Studio Design Philosophy' : '回到 Nano Studio 理念'}
+      <ArrowUpRight class="size-4 text-vermilion" />
+    </a>
+  )}
 </section>
 
 <style>
