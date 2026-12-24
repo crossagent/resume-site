@@ -21,12 +21,12 @@ const views = {
       ? [
           { label: 'Front 4 eyelid rims', before: '4.48 px', after: '0.79 px' },
           { label: 'Upper & lower lip rims', before: '2.89 px', after: '0.77 px' },
-          { label: 'Spatial review checkpoints', before: '136 → 234', after: '294 pts' },
+          { label: 'Spatial review checkpoints', before: '136 → 234', after: '302 pts' },
         ]
       : [
           { label: '正面四条眼睑缘均差', before: '4.48 px', after: '0.79 px' },
           { label: '正面上下唇外缘均差', before: '2.89 px', after: '0.77 px' },
-          { label: '空间审核点（含鼻骨/颧骨）', before: '136 → 234', after: '294 点' },
+          { label: '空间审核点（眶周/鼻骨/颧骨）', before: '136 → 234', after: '302 点' },
         ],
   },
   side: {
@@ -57,21 +57,21 @@ const labels = isEn
       pairUe: 'UE Base ↔ Result',
       modeSplit: 'Split Curtain',
       modeOnion: 'Onion-Skin',
-      guidesLabel: '294 Review Guides',
+      guidesLabel: '302 Review Guides',
       guidesOn: 'ON',
       guidesOff: 'OFF',
-      tagConcept: 'Concept + 294 Guides',
+      tagConcept: 'Concept + 302 Guides',
       tagUe: 'UE Standard Base',
       tagResultGuides: 'Fitted Result + Guides',
       tagResultClean: 'Fitted Result (Clean)',
       presetResult: '0% Result',
       presetHalf: '50% Blend',
       presetRef: '100% Ref',
-      dragHintSplit: 'Drag across face to verify pixel-locked alignment (with nasal bone & cheekbone curves)',
+      dragHintSplit: 'Drag across face to verify pixel-locked alignment (orbital rim, nasal bone & cheekbone curves)',
       dragHintOnion: 'Slide opacity to overlay concept directly on the fitted 3D head',
       metricsHeading: 'Current View Acceptance',
       takeaway:
-        'Concept reference, 294 spatial review checkpoints (now including nasal bridge ridges and zygomatic/cheekbone curves), and the fitted 3D head lock into one review viewport.',
+        'Concept reference, 302 spatial review checkpoints (orbital rim loop, nasal bridge ridges, cheekbone arch, and cyan brow-makeup isolation), and the fitted 3D head lock into one review viewport.',
       sliderAria: 'Comparison split or overlay slider',
     }
   : {
@@ -82,21 +82,21 @@ const labels = isEn
       pairUe: 'UE 标准底模 ↔ 拟合成果',
       modeSplit: '卷帘对比',
       modeOnion: '叠影透视',
-      guidesLabel: '294 审核点线',
+      guidesLabel: '302 审核点线',
       guidesOn: '显示',
       guidesOff: '隐藏',
-      tagConcept: '原画 + 294 审核线',
+      tagConcept: '原画 + 302 审核线',
       tagUe: 'UE 标准底模',
       tagResultGuides: '拟合成果 + 审核线',
       tagResultClean: '拟合成果（纯净）',
       presetResult: '0% 看成果',
       presetHalf: '50% 对照',
       presetRef: '100% 看基准',
-      dragHintSplit: '左右拖动卷帘，实测原画与 3D 成果的像素级贴合（已追加鼻骨与颧骨弧线）',
+      dragHintSplit: '左右拖动卷帘，实测原画与 3D 成果的像素级贴合（含眼眶闭环、鼻骨与颧骨标线）',
       dragHintOnion: '滑动叠影透明度，把 2D 原画直接透视叠加到 3D 头模',
       metricsHeading: '当前视角验收读数',
       takeaway:
-        '原画基准、294 个空间审核点（已追加双侧鼻骨脊线与颧骨颧弓立体弧线）与最终 3D 拟合头模锁定在同一审核视口中——审图与验收所见即所得。',
+        '原画基准、302 个空间审核点（含完整眶周闭环、双侧鼻骨脊线、颧骨弧线与青色眉妆隔离区）与最终 3D 拟合头模锁定在同一审核视口中——审图与验收所见即所得。',
       sliderAria: '审核对比滑块',
     };
 ---
@@ -158,7 +158,7 @@ const labels = isEn
           height="960"
           decoding="async"
           draggable="false"
-          alt={isEn ? 'Fitted 3D digital human head aligned with 294 spatial review checkpoints' : '与 294 个空间审核点像素对齐的 3D 数字人拟合头模'}
+          alt={isEn ? 'Fitted 3D digital human head aligned with 302 spatial review checkpoints' : '与 302 个空间审核点像素对齐的 3D 数字人拟合头模'}
           class="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
 

@@ -80,8 +80,8 @@ const acceptanceRows = isEn
     </h2>
     <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
       {isEn
-        ? 'Instead of debating “does the face look close enough?” through vague prompts, this pipeline introduces numbered spatial review checkpoints across front and side plates—expanding to 294 anatomical anchors that cover not only facial contours, but also bilateral nasal bridge ridges and zygomatic/cheekbone curves. Concept art, review checkpoints, and the fitted UE-compatible 3D head share one exact review viewport.'
-        : '不再靠“感觉嘴唇怪怪的、鼻子再挺点”和 AI 反复抽卡：这条管线用带编号的空间审核点让人与 Agent 对齐五官与立体骨相——目前已完善至 294 个空间审核点，除五官外轮廓外，进一步追加了双侧鼻骨脊线与颧骨/颧弓弧线表达。原画、审核点与最终的 UE 兼容 3D 头模锁定在同一正交视口下，贴合精度一目了然。'}
+        ? 'Instead of debating “does the face look close enough?” through vague prompts, this pipeline introduces numbered spatial review checkpoints across front and side plates—expanding to 302 active anatomical anchors covering facial contours, full orbital rims, bilateral nasal bridge ridges, cheekbone curves, and cyan-isolated brow makeup zones. Concept art, review checkpoints, and the fitted UE-compatible 3D head share one exact review viewport.'
+        : '不再靠“感觉嘴唇怪怪的、鼻子再挺点”和 AI 反复抽卡：这条管线用带编号的空间审核点让人与 Agent 对齐五官与立体骨相——目前已完善至 302 个有效空间审核点，除五官轮廓外，完整表达了眼眶闭环、双侧鼻骨脊线与颧骨弧线，并用青色区域将眉妆参考与骨相几何明确隔离。原画、审核点与最终的 UE 兼容 3D 头模锁定在同一正交视口下，贴合精度一目了然。'}
     </p>
 
     <!-- 3-Column Outcome Metrics -->
@@ -89,12 +89,12 @@ const acceptanceRows = isEn
       <div class="p-4 bg-void/55">
         <dt class="text-[11px] font-mono text-stone-muted uppercase">{isEn ? 'Spatial Review Checkpoints' : '空间审核点（含骨相）'}</dt>
         <dd class="text-2xl sm:text-3xl font-mono font-medium text-alabaster mt-1.5 tabular-nums">
-          294 <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'anatomical anchors' : '解剖与骨相锚点'}</span>
+          302 <span class="text-xs font-sans text-warm-serif font-normal">{isEn ? 'anatomical anchors' : '解剖与骨相锚点'}</span>
         </dd>
         <p class="text-xs text-stone-muted mt-1.5 leading-relaxed">
           {isEn
-            ? 'Covers facial contours plus nasal bridge ridges & cheekbone arch, surfacing 2D conflicts upfront.'
-            : '覆盖五官轮廓与双侧鼻骨脊线、颧骨颧弓弧线，前置暴露正侧原画视角冲突。'}
+            ? 'Covers facial contours, orbital rim, nasal bridge ridges & cheekbone arch, with brow makeup isolated.'
+            : '覆盖五官轮廓、眼眶闭环、鼻骨脊线与颧骨弧线，并青色隔离眉妆参考区。'}
         </p>
       </div>
       <div class="p-4 bg-void/55 hairline-t sm:hairline-t-0 sm:border-l sm:border-alabaster/10">
@@ -219,17 +219,17 @@ const acceptanceRows = isEn
       <section class="event retry">
         <div class="event-icon"><AgentFace mood="retry" size={48} /></div>
         <p class="event-time">
-          11:57 → 14:06 <span class="status retry-status">{isEn ? '02 · Expand to 294 checkpoints (nasal bone & cheekbone)' : '02 · 升级至 294 审核点，追加鼻骨与颧骨骨相表达'}</span>
+          11:57 → 14:54 <span class="status retry-status">{isEn ? '02 · Expand to 302 checkpoints (orbital rim, nasal bone & cheekbone)' : '02 · 升级至 302 审核点，修正眼眶、鼻骨与颧骨立体标线'}</span>
         </p>
         <h3>
           {isEn
-            ? '“Beyond flat silhouettes—add nasal bridge ridges and cheekbone arches so 3D facial volume locks cleanly.”'
-            : '「不止于平面外轮廓——追加双侧鼻骨脊线与颧骨颧弓弧线，把面中立体骨相也锁准。」'}
+            ? '“Beyond flat silhouettes—lock the orbital rim, nasal bridge ridges, and cheekbone arch while isolating brow makeup.”'
+            : '「不止于平面外轮廓——把眼眶闭环、鼻骨脊线与颧骨弧线校到真实骨相位置，同时隔离眉妆参考区。」'}
         </h3>
         <p>
           {isEn
-            ? 'The review standard evolved from 136 to 234 and now 294 spatial checkpoints: separating brows, eyelid creases, lid rims, pupils (#127/#128), jawline, ears, bilateral nasal bridge ridges, and continuous cheekbone-to-ear arches. Cross-view conflicts (such as a 22.5 px mismatch on #30) surface visually before modeling begins.'
-            : '审图基准从 136 点、234 点演进至最新 294 个空间审核点：除清晰拆分眉形、双眼皮、上下睑缘、瞳孔（127/128 号仅校视线不扯皮肤）、下颌与耳廓外，进一步补齐从眉心贯通至鼻翼的双侧鼻骨脊线与横贯面中到耳前的颧骨/颧弓弧线，让 3D 骨相与体积也有明确审核标尺。'}
+            ? 'The review standard evolved from 136 to 234 and now 302 active spatial checkpoints: separating brows (cyan makeup reference) from bone structure, closing the orbital rim loop into the nasal bridge ridges and cheekbone sweep, and keeping pupils (#127/#128) strictly for gaze validation. Cross-view conflicts surface visually before modeling begins.'
+            : '审图基准从 136 点、234 点演进至最新 302 个有效空间审核点：将眉妆单独标为青色参考区避免拉扯皮肤，闭合眶周眼窝环并顺滑衔接双侧鼻骨脊线与颧骨下缘，同时保持瞳孔（127/128 号）仅作视线校验，让 3D 骨相与体积在拟合前就彻底对齐。'}
         </p>
         <div class="compare-inline">
           <div class="grid sm:grid-cols-[0.82fr_1fr] gap-3 sm:gap-4 mt-4 items-center">
@@ -262,8 +262,8 @@ const acceptanceRows = isEn
                 </li>
                 <li>
                   {isEn
-                    ? 'Once humans approve the 294 spatial checkpoints (including nasal bone & cheekbone curves), downstream acceptance becomes an objective pixel check.'
-                    : '人工拍板锁定 294 个空间审核点（含鼻骨与颧骨结构线）后，后续每轮迭代都有客观统一的验收标尺。'}
+                    ? 'Once humans approve the 302 spatial checkpoints (including orbital rim, nasal bone & cheekbone curves), downstream acceptance becomes an objective pixel check.'
+                    : '人工拍板锁定 302 个空间审核点（含眼眶闭环、鼻骨与颧骨结构线）后，后续每轮迭代都有客观统一的验收标尺。'}
                 </li>
               </ul>
             </div>
@@ -275,32 +275,32 @@ const acceptanceRows = isEn
       <section class="event learn">
         <div class="event-icon"><AgentFace mood="learn" size={48} /></div>
         <p class="event-time">
-          14:06 <span class="status learn-status">{isEn ? '03 · Nasal bone & cheekbone review close-up + 3-view board' : '03 · 鼻骨/颧骨骨相特写与正侧背三视图核验总板'}</span>
+          14:54 <span class="status learn-status">{isEn ? '03 · Orbital, nasal bone & cheekbone close-up + 3-view board' : '03 · 眼眶/鼻骨/颧骨骨相特写与正侧背三视图核验总板'}</span>
         </p>
         <h3>
           {isEn
-            ? '“Inspect nasal bridge ridges, cheekbone arches, and full front/side/back alignment at review scale.”'
-            : '「近景核验鼻骨脊线与颧骨颧弓走势，并在正、侧、背三视图同位总板上完成整体把关。」'}
+            ? '“Inspect orbital rims, nasal bridge ridges, cheekbone curves, and full front/side/back alignment at review scale.”'
+            : '「近景核验眼眶闭环、双侧鼻骨与颧骨走势，并在正、侧、背三视图同位总板上完成整体把关。」'}
         </h3>
         <p>
           {isEn
-            ? 'High-magnification facial review sheets let reviewers verify fine bone-structure transitions (nasal bridge to alae, cheekbone sweep to ear) alongside the full front, side, and back alignment board.'
-            : '通过高倍面中特写检视双侧鼻骨到鼻翼、颧骨到耳前的立体走势，并配合正、侧、背三视图同位核验总板一次性确认全局比例与轮廓贴合。'}
+            ? 'High-magnification clean vs. lined review sheets verify fine bone-structure transitions (cyan brow isolation, orbital loop, nasal bridge to alae, cheekbone sweep) alongside the updated front, side, and back alignment board.'
+            : '通过高倍无标线 vs 标线对照特写检视青色眉妆隔离区、眼眶闭环、鼻骨到鼻翼及颧骨立体走势，并配合最新版正、侧、背三视图同位核验总板确认全局贴合。'}
         </p>
         <div class="compare-inline space-y-3 mt-4">
           <figure class="proof">
             <p class="proof-label flex items-center justify-between gap-2">
-              <span>{isEn ? '294-Point Bone-Structure Close-Up · Nasal Bridge Ridges & Cheekbone Arch' : '294 审核点骨相特写 · 双侧鼻骨脊线与颧骨/颧弓弧线'}</span>
-              <span class="text-[10px] font-mono text-vermilion">LATEST · 294 PTS</span>
+              <span>{isEn ? '302-Point Bone-Structure Close-Up · Orbital Rim, Nasal Bridge & Brow Isolation' : '302 审核点骨相特写 · 眼眶闭环、鼻骨脊线、颧骨与青色眉妆隔离区'}</span>
+              <span class="text-[10px] font-mono text-vermilion">LATEST · 302 PTS</span>
             </p>
-            <a href={media('dh-294-details.webp')} target="_blank" rel="noopener noreferrer">
+            <a href={media('dh-302-details.webp')} target="_blank" rel="noopener noreferrer">
               <img
-                src={media('dh-294-details.webp')}
-                width="1600"
-                height="797"
+                src={media('dh-302-details.webp')}
+                width="1200"
+                height="1200"
                 loading="lazy"
                 decoding="async"
-                alt={isEn ? 'High-magnification front and side facial review board showing 294 checkpoints including nasal bridge ridges and cheekbone arch curves' : '正侧高倍面部骨相审核特写，展示最新 294 个审核点含双侧鼻骨脊线与颧骨颧弓立体弧线'}
+                alt={isEn ? 'High-magnification front and side clean vs lined review board showing 302 corrected checkpoints including orbital rim, nasal bridge ridges, cheekbone arch, and cyan brow reference' : '正侧高倍无标线与标线对照特写，展示最新 302 个修正审核点含眼眶闭环、鼻骨脊线、颧骨弧线与青色眉妆参考区'}
               />
             </a>
           </figure>
