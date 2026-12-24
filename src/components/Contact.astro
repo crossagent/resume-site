@@ -45,6 +45,18 @@ const { collaborateTags, siteMeta } = getPortfolio(lang);
         </div>
       </button>
 
+      <a
+        href={`tel:+86${siteMeta.phone}`}
+        class="group min-h-[44px] py-1 text-left lg:text-right max-w-full"
+      >
+        <div class="text-[11px] font-mono tracking-widest uppercase text-stone-muted mb-1">
+          {isEn ? 'Mobile' : '个人手机号'}
+        </div>
+        <div class="text-xl sm:text-3xl font-mono text-alabaster group-hover:text-vermilion transition-colors">
+          {siteMeta.phone}
+        </div>
+      </a>
+
       <div class="flex flex-wrap items-center gap-3 mt-1">
         <button
           id="btn-print-resume"
@@ -62,9 +74,7 @@ const { collaborateTags, siteMeta } = getPortfolio(lang);
   <footer class="mt-14 sm:mt-16 pt-6 hairline-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-stone-muted text-center sm:text-left">
     <span>© 2026 {siteMeta.name} · {siteMeta.englishName}</span>
     <span>
-      {isEn
-        ? 'ASTRO + TAILWIND CSS V4 · Phone number omitted on public site'
-        : 'ASTRO + TAILWIND CSS V4 · 公开版已隐藏个人手机号'}
+      ASTRO + TAILWIND CSS V4
     </span>
   </footer>
 </section>
