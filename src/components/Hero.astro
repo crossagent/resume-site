@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import { ArrowDown } from '@lucide/astro';
 import { getImage } from 'astro:assets';
 import portrait from '../assets/profile-portrait.webp';
 import { getPortfolio, type Locale } from '../data/portfolio';
@@ -10,7 +10,7 @@ interface Props {
 
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
-const { heroStats, siteMeta } = getPortfolio(lang);
+const { siteMeta } = getPortfolio(lang);
 const [photo320, photo640] = await Promise.all([320, 640].map(width => getImage({ src: portrait, width, format: 'webp', quality: 86 })));
 ---
 
@@ -37,11 +37,7 @@ const [photo320, photo640] = await Promise.all([320, 640].map(width => getImage(
       <nav class="no-print profile-actions" aria-label={isEn ? 'Explore portfolio' : '浏览作品集'}>
         <a href="#works" class="profile-action-primary">{isEn ? '01 · Used in Organization' : '01 · 已在组织中使用'} <ArrowDown class="size-4" /></a>
         <a href="#independent-research">{isEn ? '02 · Independent Research' : '02 · 个人独立研究'} <ArrowDown class="size-4" /></a>
-        <a href="https://github.com/crossagent" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight class="size-4" /></a>
       </nav>
     </div>
-    <dl class="profile-metrics" aria-label={isEn ? 'Measured results' : '已验证的成果指标'}>
-      {heroStats.map(stat => <div class="profile-metric"><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}
-    </dl>
   </div>
 </section>

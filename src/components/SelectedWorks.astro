@@ -17,7 +17,7 @@ interface Props {
 
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
-const { selectedWorks } = getPortfolio(lang);
+const { heroStats, selectedWorks } = getPortfolio(lang);
 
 type LightboxMedia =
   | {
@@ -168,6 +168,17 @@ const galleryPayload = {
         {isEn ? 'Live telemetry · Expand for full evidence' : '正式区实测 · 点击展开完整证据'}
       </p>
     </div>
+    <dl
+      class="grid grid-cols-3 gap-3 sm:gap-8 mt-6 pt-5 border-t border-white/10"
+      aria-label={isEn ? 'Measured production results' : '组织内落地实测汇总'}
+    >
+      {heroStats.map((stat) => (
+        <div class="profile-metric">
+          <dt>{stat.value}</dt>
+          <dd>{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-9 items-start">
