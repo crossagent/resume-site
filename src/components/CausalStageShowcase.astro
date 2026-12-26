@@ -1,5 +1,6 @@
 ---
 import { ArrowLeft, ArrowDown, ArrowUpRight, Layers, Radio, Sparkles } from '@lucide/astro';
+import CausalStageClips from './CausalStageClips.astro';
 import { localizePath, type Locale } from '../data/portfolio';
 
 interface Props {
@@ -9,7 +10,6 @@ interface Props {
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const media = (name: string) => base + '/nano-studio/' + name;
 const homeHref = localizePath(base, lang, '/');
 const nanoHref = localizePath(base, lang, '/nano-studio/');
 
@@ -18,20 +18,25 @@ const showModules = isEn
       {
         tag: 'MODULE 01',
         title: 'Gold Heist',
-        desc: 'Competitive vault & central-mine raid where halftime roundtable talks spark verbal alliances and immediate second-half betrayals.',
+        desc: 'Take gold from the mine or a rival. Only what reaches your vault counts.',
       },
       {
         tag: 'MODULE 02',
+        title: 'Minority Night',
+        desc: 'Read the room, then pick a side. The lone player in a 3–1 split scores.',
+      },
+      {
+        tag: 'MODULE 03',
         title: 'Glass Bridge',
         desc: 'High-stakes elimination walk forcing risk delegation, order negotiation, and survival math under imperfect information.',
       },
       {
-        tag: 'MODULE 03',
+        tag: 'MODULE 04',
         title: 'Twin Room',
         desc: 'Asymmetric co-op & trust trial isolating communication bandwidth and incentive conflicts between paired AI contestants.',
       },
       {
-        tag: 'MODULE 04 · BROADCAST',
+        tag: 'MODULE 05 · BROADCAST',
         title: 'Interactive Live Studio',
         desc: 'Audience-facing broadcast stage built on the same base—ready to plug in live streaming feeds and highlight clips.',
       },
@@ -40,22 +45,27 @@ const showModules = isEn
       {
         tag: '模块 01',
         title: '黄金大劫案（Gold Heist）',
-        desc: '围绕中央金矿与个人金库的实时资源博弈，中盘圆桌讨论催生口头结盟与下半场临场反水。',
+        desc: '去中央金矿取金，或偷对手的库存。带回自己的金库才算分。',
       },
       {
         tag: '模块 02',
+        title: '少数派之夜（Minority Night）',
+        desc: '看准其他三人的选择，再决定要不要换边。只有独站一边的人得分。',
+      },
+      {
+        tag: '模块 03',
         title: '玻璃桥（Glass Bridge）',
         desc: '多人高风险淘汰挑战，在不完全信息下倒逼数字人协商顺序、转嫁风险与临场博弈。',
       },
       {
-        tag: '模块 03',
+        tag: '模块 04',
         title: '双人密室（Twin Room）',
         desc: '非对称协作与信任试炼，聚焦有限信息沟通下的合作收益与背叛诱惑。',
       },
       {
-        tag: '模块 04 · 直播演播',
+        tag: '模块 05 · 直播演播',
         title: '互动直播间（Live Broadcast）',
-        desc: '基于同一舞台底座扩展的实时演播形态，支持弹幕互动、实况直播接入与精彩切片沉淀。',
+        desc: '同一舞台也用于探索观众互动与实况转播。',
       },
     ];
 ---
@@ -187,12 +197,13 @@ const showModules = isEn
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {showModules.map((mod) => (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {showModules.map((mod, index) => (
         <div class="rounded-xl bg-void/55 hairline-all p-4">
           <p class="text-[10px] font-mono text-vermilion">{mod.tag}</p>
           <h3 class="text-base font-medium text-alabaster mt-1">{mod.title}</h3>
           <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">{mod.desc}</p>
+          {index < 2 && <a href={index === 0 ? '#clip-gold-heist' : '#clip-minority-night'} class="inline-block mt-3 text-xs font-medium text-vermilion hover:underline">{isEn ? 'Watch the clip ↓' : '看实机 ↓'}</a>}
         </div>
       ))}
     </div>
@@ -204,82 +215,16 @@ const showModules = isEn
       <div>
         <p class="text-[11px] font-mono tracking-[0.17em] uppercase text-vermilion">03 / LIVE CAPTURES &amp; SHOW CLIPS</p>
         <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-2">
-          {isEn ? 'Real UE 5.9 Studio Captures & Match Highlights' : 'UE 5.9 实机录屏与节目切片'}
+          {isEn ? 'Studio lobby & two games in Unreal Engine' : '演播大厅与两款玩法实录'}
         </h2>
       </div>
       <span class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-muted">
         <Radio class="size-3.5 text-vermilion" />
-        <span>{isEn ? 'Live Stream & Clips Ready' : '持续更新实机与直播切片'}</span>
+        <span>{isEn ? 'Development footage' : '开发实录'}</span>
       </span>
     </div>
 
-    <div class="space-y-8">
-      <!-- Clip 01 -->
-      <div class="pt-6 hairline-t space-y-3">
-        <div>
-          <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
-            {isEn ? 'CLIP 01 · STUDIO LOBBY & UGC SHOW SELECTOR' : '实机 01 · 节目大厅与 UGC 选关导播台'}
-          </p>
-          <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
-            {isEn ? 'Switch Shows & Lineups in One Broadcast Studio' : '一站切换关卡、阵容与 30 人候场宿舍'}
-          </h3>
-          <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
-            {isEn
-              ? 'Real UE 5.9 camera reel: main theatre stage → 2nd-floor director console with live 3D holographic models for Gold Heist, Glass Bridge & Twin Room → casting desk overlooking the 30-contestant dormitory.'
-              : 'UE 5.9 实机运镜：主舞台总览 → 二楼导播台 3D 全息投影切换「黄金大劫案 / 玻璃桥 / 双人密室」→ 选人身份卡台与 30 人集体宿舍观察窗。'}
-          </p>
-        </div>
-        <figure class="rounded-xl overflow-hidden hairline-all bg-black">
-          <video
-            controls
-            playsinline
-            muted
-            preload="metadata"
-            poster={media('stage-lobby-poster.webp')}
-            class="w-full aspect-video bg-black block"
-            aria-label={isEn ? 'CausalStage UE 5.9 studio lobby camera reel' : 'CausalStage UE 5.9 节目大厅实机运镜视频'}
-          >
-            <source src={media('stage-lobby.mp4')} type="video/mp4" />
-          </video>
-        </figure>
-      </div>
-
-      <!-- Clip 02 -->
-      <div class="pt-6 hairline-t space-y-3">
-        <div>
-          <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
-            {isEn ? 'CLIP 02 · GOLD HEIST LIVE MATCH & ROUNDTABLE' : '实机 02 · 黄金大劫案：圆桌讨论、自主执行与复盘'}
-          </p>
-          <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
-            {isEn ? 'Live LLM Strategy Talks, Autonomous Raids & Post-Match Recap' : '接入真实在线大模型的完整局内实况'}
-          </h3>
-          <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
-            {isEn
-              ? 'Highlights from a single live UE 5.9 match: pre-game speech recalling past matches → autonomous vault & mine contest → halftime roundtable debate with live lip-sync → 4-player minimap replay & post-match interview.'
-              : '单局真大模型实机精华：赛前带跨局记忆开场发言 → 开赛自主抢夺中央金矿 → 中场圆桌公开陈述与自由回应 → 终场四人围桌小地图回放与选手访谈。'}
-          </p>
-        </div>
-        <figure class="rounded-xl overflow-hidden hairline-all bg-black">
-          <video
-            controls
-            playsinline
-            muted
-            preload="metadata"
-            poster={media('stage-goldheist-poster.webp')}
-            class="w-full aspect-video bg-black block"
-            aria-label={isEn ? 'Gold Heist live match and roundtable discussion video in UE 5.9' : '黄金大劫案 UE 5.9 实机与圆桌讨论视频'}
-          >
-            <source src={media('stage-goldheist.mp4')} type="video/mp4" />
-          </video>
-        </figure>
-      </div>
-    </div>
-
-    <p class="mt-6 text-xs text-stone-muted">
-      {isEn
-        ? 'Gameplay concept demo in UE 5.9: focused on validating AI autonomous play, roundtable dynamics, and modular UGC stage assembly; visuals remain at prototype stage.'
-        : '当前为 UE 5.9 玩法概念 Demo，重点验证 AI 自主博弈、圆桌机制与 UGC 关卡扩展，画面与美术仍处于原型阶段。'}
-    </p>
+    <CausalStageClips lang={lang} />
   </section>
 
   <!-- Next Project Card -->

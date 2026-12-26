@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../data/portfolio';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/nano-studio/';
+const clips = [
+  {
+    key: 'lobby', file: 'stage-lobby', version: '',
+    title: isEn ? 'The early studio lobby' : '早期演播大厅',
+    label: isEn ? 'ARCHIVE · SILENT' : '早期实录 · 无声',
+    desc: isEn
+      ? 'An earlier build of the main stage, the miniature show selector and the wall of contestant portraits.'
+      : '早期版本的主舞台、选关台和候场选手照片墙。',
+  },
+  {
+    key: 'gold-heist', file: 'stage-goldheist', version: '0d413cd1',
+    title: isEn ? 'Gold Heist' : '黄金大劫案',
+    label: isEn ? 'RULES TEST · ORIGINAL AUDIO' : '玩法实机 · 原声',
+    desc: isEn
+      ? 'Four players race to fill their vaults. Gold in hand doesn’t count. Stealing from a rival vault takes six seconds; a shove interrupts it. The fullest vault wins.'
+      : '四人抢金，只算存进自家金库的，手里的不算。偷对手金库要六秒，被推就中断。终场谁的库存最多，谁赢。',
+  },
+  {
+    key: 'minority-night', file: 'stage-minority-night', version: '366ec345',
+    title: isEn ? 'Minority Night' : '少数派之夜',
+    label: isEn ? 'RULES TEST · SILENT' : '玩法实机 · 无声',
+    desc: isEn
+      ? 'Four players, three rounds. After taking turns to speak, players have 45 seconds to switch between red and blue. At 3–1, the lone player scores one point. At 2–2, 4–0, or with anyone outside, nobody scores. Highest total wins; ties stand.'
+      : '四人三轮。每轮轮流发言，再用 45 秒在红蓝两区自由换边。3∶1 时，独站一边的人得 1 分；2∶2、4∶0 或有人在区外，都不计分。三轮总分最高者获胜，可并列。',
+  },
+];
+---
+
+<div class="space-y-8">
+  {clips.map((clip, index) => (
+    <section id={'clip-' + clip.key} class="scroll-mt-24 pt-6 hairline-t space-y-3">
+      <div>
+        <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
+          0{index + 1} · {clip.label}
+        </p>
+        <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">{clip.title}</h3>
+        <p id={'rules-' + clip.key} class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed max-w-3xl">{clip.desc}</p>
+      </div>
+      <figure class="rounded-xl overflow-hidden hairline-all bg-black">
+        <video controls playsinline preload="none" width="1280" height="720"
+          class="w-full h-auto aspect-video bg-black block"
+          aria-label={clip.title} aria-describedby={'rules-' + clip.key}
+          poster={base + clip.file + '-poster.webp' + (clip.version ? '?v=' + clip.version : '')}>
+          <source src={base + clip.file + '.mp4' + (clip.version ? '?v=' + clip.version : '')} type="video/mp4" />
+          <a href={base + clip.file + '.mp4' + (clip.version ? '?v=' + clip.version : '')}>{isEn ? 'Open video' : '打开视频'}</a>
+        </video>
+      </figure>
+    </section>
+  ))}
+</div>
+<p class="mt-5 text-xs text-stone-muted">
+  {isEn
+    ? 'Development footage captured in Unreal Engine. The two games are controlled tests of movement and scoring, not autonomous matches.'
+    : '以上均为开发中的 UE 实录。两段玩法录像用受控对局验证行动和计分，并非选手自主比赛。'}
+</p>

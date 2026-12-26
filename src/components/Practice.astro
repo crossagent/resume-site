@@ -1,5 +1,6 @@
 ---
 import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import CausalStageClips from './CausalStageClips.astro';
 import HeadReviewStage from './HeadReviewStage.astro';
 import { localizePath, type Locale } from '../data/portfolio';
 
@@ -137,8 +138,8 @@ const causalHref = localizePath(base, lang, '/causal-stage/');
     </div>
     <p class="text-sm text-stone-muted leading-relaxed mt-3 max-w-3xl">
       {isEn
-        ? 'Built hands-on in UE 5 from an ambiguous concept into an iterative playable prototype—CausalStage puts multi-LLM digital humans inside an authoritative physics arena where limited vision, scarce resources, and real consequences naturally spark strategy talks, alliances, betrayal, and live execution. Decoupling the shared stage base from show rules creates reusable gameplay modules (Gold Heist, Glass Bridge, Twin Room), backed by built-in minimap replays and event-timeline review views for rapid gameplay iteration.'
-        : '从模糊概念出发、在 UE 5 中亲手搭建并持续迭代的可玩原型（Playable Prototype）——CausalStage 把多组大模型驱动的数字人放进权威物理舞台，靠局部视野、稀缺资源与真实后果自然长出策略试探、结盟、背叛与临场执行。同时将通用舞台底座与具体节目规则解耦，沉淀出可复用玩法模块（黄金大劫案、玻璃桥、双人密室等），并内置小地图回放与事件复盘视图以支撑高频玩法调试与验证。'}
+        ? 'Built hands-on in UE 5 from an ambiguous concept into an iterative playable prototype—CausalStage puts multi-LLM digital humans inside an authoritative physics arena where limited vision, scarce resources, and real consequences naturally spark strategy talks, alliances, betrayal, and live execution. Decoupling the shared stage base from show rules creates reusable gameplay modules (Gold Heist, Minority Night, Glass Bridge, Twin Room), backed by built-in minimap replays and event-timeline review views for rapid gameplay iteration.'
+        : '从模糊概念出发、在 UE 5 中亲手搭建并持续迭代的可玩原型（Playable Prototype）——CausalStage 把多组大模型驱动的数字人放进权威物理舞台，靠局部视野、稀缺资源与真实后果自然长出策略试探、结盟、背叛与临场执行。同时将通用舞台底座与具体节目规则解耦，沉淀出可复用玩法模块（黄金大劫案、少数派之夜、玻璃桥、双人密室等），并内置小地图回放与事件复盘视图以支撑高频玩法调试与验证。'}
     </p>
 
     <!-- 4-Step Live Show Flow -->
@@ -181,71 +182,7 @@ const causalHref = localizePath(base, lang, '/causal-stage/');
       </li>
     </ol>
 
-    <!-- Live Video 01: Lobby & Show Selector -->
-    <section class="mt-7 pt-6 hairline-t space-y-3">
-      <div>
-        <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
-          {isEn ? '01 · STUDIO LOBBY & UGC SHOW SELECTOR' : '01 · 节目大厅与 UGC 选关导播台'}
-        </p>
-        <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
-          {isEn ? 'Switch Shows & Lineups in One Broadcast Studio' : '一站切换关卡、阵容与 30 人候场宿舍'}
-        </h3>
-        <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
-          {isEn
-            ? 'Real UE 5.9 camera reel: main theatre stage → 2nd-floor director console with live 3D holographic models for Gold Heist, Glass Bridge & Twin Room → casting desk overlooking the 30-contestant dormitory.'
-            : 'UE 5.9 实机运镜：主舞台总览 → 二楼导播台 3D 全息投影切换「黄金大劫案 / 玻璃桥 / 双人密室」→ 选人身份卡台与 30 人集体宿舍观察窗。'}
-        </p>
-      </div>
-      <figure class="proof">
-        <video
-          controls
-          playsinline
-          muted
-          preload="metadata"
-          poster={media('stage-lobby-poster.webp')}
-          class="w-full aspect-video bg-black block"
-          aria-label={isEn ? 'CausalStage UE 5.9 studio lobby camera reel' : 'CausalStage UE 5.9 节目大厅实机运镜视频'}
-        >
-          <source src={media('stage-lobby.mp4')} type="video/mp4" />
-        </video>
-      </figure>
-    </section>
-
-    <!-- Live Video 02: Gold Heist Roundtable & Live Execution -->
-    <section class="mt-8 pt-6 hairline-t space-y-3">
-      <div>
-        <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">
-          {isEn ? '02 · GOLD HEIST LIVE MATCH & ROUNDTABLE' : '02 · 黄金大劫案实机：圆桌讨论、自主执行与复盘'}
-        </p>
-        <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">
-          {isEn ? 'Live LLM Strategy Talks, Autonomous Raids & Post-Match Recap' : '接入真实在线大模型的完整局内实况'}
-        </h3>
-        <p class="text-xs sm:text-sm text-stone-muted mt-1 leading-relaxed">
-          {isEn
-            ? 'Highlights from a single live UE 5.9 match: pre-game speech recalling past matches → autonomous vault & mine contest → halftime roundtable debate with live lip-sync → 4-player minimap replay & post-match interview.'
-            : '单局真大模型实机精华：赛前带跨局记忆开场发言 → 开赛自主抢夺中央金矿 → 中场圆桌公开陈述与自由回应 → 终场四人围桌小地图回放与选手访谈。'}
-        </p>
-      </div>
-      <figure class="proof">
-        <video
-          controls
-          playsinline
-          muted
-          preload="metadata"
-          poster={media('stage-goldheist-poster.webp')}
-          class="w-full aspect-video bg-black block"
-          aria-label={isEn ? 'Gold Heist live match and roundtable discussion video in UE 5.9' : '黄金大劫案 UE 5.9 实机与圆桌讨论视频'}
-        >
-          <source src={media('stage-goldheist.mp4')} type="video/mp4" />
-        </video>
-      </figure>
-    </section>
-
-    <p class="mt-5 text-xs text-stone-muted">
-      {isEn
-        ? 'Gameplay concept demo in UE 5.9: focused on validating AI autonomous play, roundtable dynamics, and modular UGC stage assembly; visuals remain at prototype stage.'
-        : '当前为 UE 5.9 玩法概念 Demo，重点验证 AI 自主博弈、圆桌机制与 UGC 关卡扩展，画面与美术仍处于原型阶段。'}
-    </p>
+    <div class="mt-7"><CausalStageClips lang={lang} /></div>
   </article>
 
   {!embedded && (
