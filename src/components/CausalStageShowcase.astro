@@ -110,7 +110,7 @@ const showModules = isEn
         href="#clips"
         class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-2.5 text-sm font-medium hover:bg-white transition-colors"
       >
-        <span>{isEn ? 'Watch Live UE 5.9 Captures' : '观看 UE 5.9 实机与切片'}</span>
+        <span>{isEn ? 'Watch the studio lobby' : '观看 UE 5.9 实机与切片'}</span>
         <ArrowDown class="size-4" />
       </a>
       <a
@@ -203,7 +203,7 @@ const showModules = isEn
           <p class="text-[10px] font-mono text-vermilion">{mod.tag}</p>
           <h3 class="text-base font-medium text-alabaster mt-1">{mod.title}</h3>
           <p class="text-xs sm:text-sm text-stone-muted leading-relaxed mt-1.5">{mod.desc}</p>
-          {index < 2 && <a href={index === 0 ? '#clip-gold-heist' : '#clip-minority-night'} class="inline-block mt-3 text-xs font-medium text-vermilion hover:underline">{isEn ? 'Watch the clip ↓' : '看实机 ↓'}</a>}
+          {index < 2 && <a href={index === 0 ? '#rules-gold-heist' : '#rules-minority-night'} class="inline-block mt-3 text-xs font-medium text-vermilion hover:underline">{isEn ? 'Read the rules ↓' : '看规则 ↓'}</a>}
         </div>
       ))}
     </div>
@@ -213,9 +213,9 @@ const showModules = isEn
   <section id="clips" class="studio-card rounded-2xl p-5 sm:p-9 mb-12">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
       <div>
-        <p class="text-[11px] font-mono tracking-[0.17em] uppercase text-vermilion">03 / LIVE CAPTURES &amp; SHOW CLIPS</p>
+        <p class="text-[11px] font-mono tracking-[0.17em] uppercase text-vermilion">03 / STUDIO LOBBY &amp; GAME RULES</p>
         <h2 class="text-2xl sm:text-3xl font-medium text-alabaster mt-2">
-          {isEn ? 'Studio lobby & two games in Unreal Engine' : '演播大厅与两款玩法实录'}
+          {isEn ? 'Studio lobby & game rules' : '演播大厅与玩法规则'}
         </h2>
       </div>
       <span class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-muted">
