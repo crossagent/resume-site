@@ -5,44 +5,31 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/nano-studio/';
-const games = [
-  {
-    key: 'gold-heist',
-    title: isEn ? 'Gold Heist' : '黄金大劫案',
-    desc: isEn
-      ? 'Four players race to fill their vaults. Gold in hand doesn’t count. Stealing from a rival vault takes six seconds; a shove interrupts it. The fullest vault wins.'
-      : '四人抢金，只算存进自家金库的，手里的不算。偷对手金库要六秒，被推就中断。终场谁的库存最多，谁赢。',
-  },
-  {
-    key: 'minority-night',
-    title: isEn ? 'Minority Night' : '少数派之夜',
-    desc: isEn
-      ? 'Four players, three rounds. After taking turns to speak, players have 45 seconds to switch between red and blue. At 3–1, the lone player scores one point. At 2–2, 4–0, or with anyone outside, nobody scores. Highest total wins; ties stand.'
-      : '四人三轮。每轮轮流发言，再用 45 秒在红蓝两区自由换边。3∶1 时，独站一边的人得 1 分；2∶2、4∶0 或有人在区外，都不计分。三轮总分最高者获胜，可并列。',
-  },
-];
+const lobbyVideo = base + 'stage-lobby.mp4?v=r61';
+const lobbyPoster = base + 'stage-lobby-poster.webp?v=r61';
+const lobbyTitle = isEn ? 'Studio lobby · Game selection and voting' : '演播大厅 · 选关与投票';
 ---
 
 <section id="clip-lobby" class="pt-6 hairline-t space-y-3">
   <div>
-    <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">{isEn ? 'ARCHIVE · SILENT' : '早期实录 · 无声'}</p>
-    <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">{isEn ? 'The early studio lobby' : '早期演播大厅'}</h3>
-    <p class="text-xs sm:text-sm text-stone-muted mt-1">{isEn ? 'The main stage, miniature show selector and contestant wall.' : '主舞台、选关台和候场选手照片墙。'}</p>
+    <p class="text-[11px] font-mono tracking-[0.16em] uppercase text-vermilion">{isEn ? 'UE 5.9 · 32 SEC · SILENT' : 'UE 5.9 实机剪辑 · 32 秒 · 无声'}</p>
+    <h3 class="text-lg sm:text-xl font-medium text-alabaster mt-1">{lobbyTitle}</h3>
+    <p class="text-xs sm:text-sm text-stone-muted mt-1">{isEn
+      ? 'The selector turns to Twin Room. When voting closes, the two contestants with the most votes take the stage.'
+      : '选关台转到《双人密室》。投票结束后，四位候选人中得票最多的两人登台。'}</p>
   </div>
   <figure class="rounded-xl overflow-hidden hairline-all bg-black">
-    <video controls playsinline preload="none" width="1280" height="720" class="w-full h-auto aspect-video bg-black block"
-      aria-label={isEn ? 'Early studio lobby' : '早期演播大厅'} poster={base + 'stage-lobby-poster.webp'}>
-      <source src={base + 'stage-lobby.mp4'} type="video/mp4" />
-      <a href={base + 'stage-lobby.mp4'}>{isEn ? 'Open video' : '打开视频'}</a>
+    <video controls playsinline preload="none" width="1440" height="810" class="w-full h-auto aspect-video bg-black block"
+      aria-label={lobbyTitle} poster={lobbyPoster}>
+      <source src={lobbyVideo} type="video/mp4" />
+      <a href={lobbyVideo}>{isEn ? 'Open video' : '打开视频'}</a>
     </video>
   </figure>
 </section>
-<div class="grid sm:grid-cols-2 gap-4 mt-7">
-  {games.map((game, i) => (
-    <section id={'rules-' + game.key} class="rounded-xl hairline-all bg-void/55 p-5 scroll-mt-24">
-      <p class="text-[10px] font-mono tracking-[0.16em] text-vermilion">{isEn ? 'GAME RULES' : '玩法规则'} · 0{i + 1}</p>
-      <h3 class="text-lg text-alabaster font-medium mt-2">{game.title}</h3>
-      <p class="text-sm leading-relaxed text-stone-muted mt-2">{game.desc}</p>
-    </section>
-  ))}
-</div>
+<section id="rules-gold-heist" class="mt-7 rounded-xl hairline-all bg-void/55 p-5 scroll-mt-24">
+  <p class="text-[10px] font-mono tracking-[0.16em] text-vermilion">{isEn ? 'GAME RULES' : '玩法规则'}</p>
+  <h3 class="text-lg text-alabaster font-medium mt-2">{isEn ? 'Gold Heist' : '黄金大劫案'}</h3>
+  <p class="text-sm leading-relaxed text-stone-muted mt-2">{isEn
+    ? 'Four players race to fill their vaults. Gold in hand doesn’t count. Stealing from a rival vault takes six seconds. A shove interrupts it. The fullest vault wins.'
+    : '四人抢金，只算存进自家金库的，手里的不算。偷对手金库要六秒，被推就中断。终场谁的库存最多，谁赢。'}</p>
+</section>
