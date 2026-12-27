@@ -32,6 +32,9 @@ const causalHref = localizePath(base, lang, '/causal-stage/');
   </div>
   <NanoCore lang={lang} />
   <div class="mt-6 mb-14 sm:mb-18 flex flex-wrap items-center gap-3">
+    <a href="https://nano-studio-crossagent.onrender.com/workbench" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full hairline-all px-4 py-2.5 text-sm text-alabaster hover:border-vermilion/50 transition-colors">
+      <span>{isEn ? 'Open Nano Studio Workbench (sign-in required)' : '打开 Nano Studio 公网工作台（需登录）'}</span><ArrowUpRight class="size-4 text-vermilion" />
+    </a>
     <a href="https://github.com/crossagent/nano-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-2.5 text-sm font-medium hover:bg-white transition-colors">
       <span>{isEn ? 'GitHub Repository' : '查看 GitHub 开源仓库'}</span><ArrowUpRight class="size-4" />
     </a>
