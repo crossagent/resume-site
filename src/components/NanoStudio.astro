@@ -1,74 +1,64 @@
 ---
-import { ArrowDown, ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, Expand, LockKeyhole } from '@lucide/astro';
 import NanoCore from './NanoCore.astro';
-import { localizePath, type Locale } from '../data/portfolio';
+import { getNanoGallery } from '../data/nano';
+import type { Locale } from '../data/portfolio';
 
-interface Props {
-  lang: Locale;
-  embedded?: boolean;
-}
-
-const { lang, embedded = false } = Astro.props;
+interface Props { lang: Locale }
+const { lang } = Astro.props;
 const isEn = lang === 'en';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const homeHref = localizePath(base, lang, '/');
-const nanoPageHref = localizePath(base, lang, '/nano-studio/');
-const productHref = 'https://nano-studio-crossagent.onrender.com/';
-const Heading = embedded ? 'h2' : 'h1';
+const gallery = getNanoGallery(lang);
 ---
 
-<section
-  id="nano-studio"
-  aria-labelledby="nano-heading"
-  class:list={[
-    'nano-section max-w-6xl mx-auto px-5 sm:px-10',
-    embedded ? 'py-14 sm:py-20 hairline-t' : 'pt-32 md:pt-28 pb-16 sm:pb-24',
-  ]}
->
-  {embedded ? (
-    <p class="text-[11px] font-mono tracking-[0.12em] uppercase text-vermilion mb-4">
-      {isEn ? 'PART 02 · INDEPENDENT RESEARCH' : 'PART 02 · 个人独立研究'}
-    </p>
-  ) : (
-    <a href={homeHref + '#nano-studio'} class="inline-flex items-center gap-1.5 text-xs font-mono text-stone-muted hover:text-alabaster transition-colors mb-6">
-      <ArrowLeft class="size-3.5 text-vermilion" />
-      {isEn ? 'Back to portfolio' : '返回作品集首页'}
-    </a>
-  )}
+<section id="nano-studio" aria-labelledby="nano-heading" class="nano-section max-w-6xl mx-auto px-5 sm:px-10 py-14 sm:py-20 hairline-t">
+  <p class="text-[11px] font-mono tracking-[0.12em] uppercase text-vermilion mb-4">
+    {isEn ? 'PART 02 · INDEPENDENT RESEARCH' : 'PART 02 · 个人独立研究'}
+  </p>
   <div class="flex flex-wrap items-center gap-3">
     <p class="text-warm-serif font-serif italic text-2xl sm:text-3xl">Nano Studio</p>
     <span class="hairline-all text-stone-muted rounded-full px-2.5 py-1 text-[11px]">
       {isEn ? 'Open source · In development' : '开源 · 持续迭代'}
     </span>
   </div>
-  <Heading id="nano-heading" class="text-3xl sm:text-5xl text-balance tracking-tight text-alabaster font-medium leading-[1.2] mt-3">
+  <h2 id="nano-heading" class="text-3xl sm:text-5xl text-balance tracking-tight text-alabaster font-medium leading-[1.2] mt-3">
     {isEn ? 'Keep AI delivering.' : '让 AI 持续交付。'}
-  </Heading>
-  <p class="mt-3 text-sm sm:text-base text-stone-muted">
+  </h2>
+  <p class="mt-3 mb-9 sm:mb-12 text-sm sm:text-base text-stone-muted">
     {isEn ? 'Follow every step from planning to final review.' : '从计划到验收，跟踪 AI 的每一步。'}
   </p>
-  <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1 mt-6 mb-9 sm:mb-12 text-sm">
-    <a href={productHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 min-h-11 font-medium hover:bg-white transition-colors">
-      {isEn ? 'Product site' : '产品首页'} <ArrowUpRight class="size-4" />
-    </a>
-    <a href={productHref + 'workbench'} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-11 hover:text-vermilion transition-colors">
-      {isEn ? 'Workbench' : '进入工作台'}
-      <span class="text-xs text-stone-muted">{isEn ? '(sign in)' : '需登录'}</span>
-      <ArrowUpRight class="size-4 text-vermilion" />
-    </a>
-    {embedded ? (
-      <a href={nanoPageHref} class="inline-flex items-center gap-1.5 min-h-11 hover:text-vermilion transition-colors">
-        {isEn ? 'Project details' : '查看项目详情'} <ArrowUpRight class="size-4 text-vermilion" />
-      </a>
-    ) : (
-      <a href="#nano-output" class="inline-flex items-center gap-1.5 min-h-11 hover:text-vermilion transition-colors">
-        {isEn ? 'UE digital human' : '查看 UE 实践成果'} <ArrowDown class="size-4 text-vermilion" />
-      </a>
-    )}
-    <a href="https://github.com/crossagent/nano-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-11 text-stone-muted hover:text-vermilion transition-colors">
-      GitHub <ArrowUpRight class="size-4" />
+  <NanoCore lang={lang} />
+
+  <div class="mt-10 sm:mt-14 pt-8 hairline-t flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h3 class="text-2xl font-medium tracking-tight">{gallery.title}</h3>
+      <p class="mt-2 text-sm text-stone-muted">
+        {isEn ? 'Short film demo · Sample data · Click to enlarge' : '春日短片 · 脱敏示例 · 点击截图放大'}
+      </p>
+    </div>
+    <a href="https://nano-studio-crossagent.onrender.com/workbench" target="_blank" rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-4 sm:px-5 min-h-11 text-sm font-medium hover:bg-white transition-colors">
+      <LockKeyhole class="size-4" aria-hidden="true" />
+      {isEn ? 'Open workbench' : '进入工作台'}
+      <span class="text-xs font-normal text-zinc-600">{isEn ? 'Password required' : '需要密码'}</span>
+      <ArrowUpRight class="size-4" aria-hidden="true" />
     </a>
   </div>
-  <NanoCore lang={lang} embedded={embedded} />
-  <slot />
+  <div class="grid gap-5 mt-6 md:grid-cols-2">
+    {gallery.media.map((screen, index) => (
+      <figure class="studio-card rounded-2xl flex flex-col overflow-hidden">
+        <figcaption class="px-5 py-4">
+          <h4 class="text-lg font-medium">{screen.title}</h4>
+          <p class="mt-1.5 text-sm text-stone-muted leading-relaxed">{screen.caption}</p>
+        </figcaption>
+        <button type="button" data-lightbox-open data-case-id={gallery.id} data-media-idx={index}
+          aria-haspopup="dialog" aria-label={isEn ? `Enlarge ${screen.title}` : `放大${screen.title}截图`}
+          class="group mt-auto relative w-full hairline-t cursor-zoom-in focus-visible:outline-offset-[-3px]">
+          <img src={screen.src} width="1880" height="1924" alt={screen.alt} loading="lazy" decoding="async" class="w-full h-auto" />
+          <span class="absolute right-3 bottom-3 p-2 rounded-full bg-void/90 hairline-all group-hover:text-vermilion transition-colors">
+            <Expand class="size-4" aria-hidden="true" />
+          </span>
+        </button>
+      </figure>
+    ))}
+  </div>
 </section>

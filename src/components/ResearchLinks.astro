@@ -9,7 +9,7 @@ interface Props {
 const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const nanoHref = localizePath(base, lang, '/nano-studio/');
+const nanoHref = localizePath(base, lang, '/#nano-studio');
 const practiceHref = localizePath(base, lang, '/practice/');
 ---
 

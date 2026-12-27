@@ -4,7 +4,7 @@ import case01DiffReview from '../assets/works/case01-diff-review.png';
 import case02CodeReport from '../assets/works/case02-code-report.jpg';
 
 export type Locale = 'zh' | 'en';
-export type PageRoute = '/' | '/nano-studio/' | '/causal-stage/' | '/practice/';
+export type PageRoute = '/' | '/#nano-studio' | '/causal-stage/' | '/practice/';
 
 export function localizePath(base: string, lang: Locale, route: PageRoute): string {
   const cleanBase = base.replace(/\/$/, '');
@@ -186,7 +186,7 @@ const zhPortfolio: PortfolioContent = {
   },
   navLinks: [
     { id: 'home', label: '首页', mobileIndex: '01', route: '/' },
-    { id: 'nano', label: 'Nano Studio', mobileIndex: '02', route: '/nano-studio/' },
+    { id: 'nano', label: 'Nano Studio', mobileIndex: '02', route: '/#nano-studio' },
     { id: 'practice', label: '实践成果', mobileIndex: '03', route: '/practice/' },
   ],
   heroStats: [
@@ -457,7 +457,7 @@ const enPortfolio: PortfolioContent = {
   },
   navLinks: [
     { id: 'home', label: 'Home', mobileIndex: '01', route: '/' },
-    { id: 'nano', label: 'Nano Studio', mobileIndex: '02', route: '/nano-studio/' },
+    { id: 'nano', label: 'Nano Studio', mobileIndex: '02', route: '/#nano-studio' },
     { id: 'practice', label: 'Practice', mobileIndex: '03', route: '/practice/' },
   ],
   heroStats: [

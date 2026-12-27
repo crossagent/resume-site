@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import { getNanoGallery } from '../data/nano';
 import { Expand, ChevronLeft, ChevronRight, X } from '@lucide/astro';
 import skjhIcon from '../assets/works/skjh-icon.jpg';
 import {
@@ -145,7 +146,7 @@ const galleryPayload = {
           }
         : m
     ),
-  })),
+  })).concat(getNanoGallery(lang)),
 };
 ---
 
@@ -453,6 +454,11 @@ const galleryPayload = {
         <h3 id="lightbox-title" class="text-sm sm:text-base font-medium text-alabaster truncate mt-0.5"></h3>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="lightbox-size" type="button" hidden aria-controls="lightbox-img-wrap"
+          data-fit={isEn ? 'Fit to screen' : '适应屏幕'} data-full={isEn ? 'Actual size' : '原始大小'}
+          class="cursor-pointer py-2.5 text-xs text-alabaster hover:text-vermilion"
+        ></button>
         <span id="lightbox-counter" class="text-xs font-mono text-stone-muted px-2">1 / 3</span>
         <button
           id="lightbox-close"
@@ -513,6 +519,17 @@ const galleryPayload = {
 
   <script type="application/json" id="case-gallery-data" set:html={JSON.stringify(galleryPayload)} />
 </section>
+
+<style>
+  #lightbox-img-wrap.read-size {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+    max-height: 100%;
+    min-width: 0;
+  }
+  .read-size #lightbox-img { width: 940px; max-width: none; max-height: none; }
+</style>
 
 <script>
   (function () {
@@ -688,6 +705,15 @@ const galleryPayload = {
     const nextBtn = document.getElementById('lightbox-next');
     const stageEl = document.getElementById('lightbox-stage');
 
+    const sizeBtn = document.getElementById('lightbox-size');
+
+    function setReadSize(enabled: boolean) {
+      imgWrapEl?.classList.toggle('read-size', enabled);
+      imgWrapEl?.scrollTo(0, 0);
+      if (sizeBtn) sizeBtn.textContent = (enabled ? sizeBtn.dataset.fit : sizeBtn.dataset.full) || '';
+    }
+    sizeBtn?.addEventListener('click', () => setReadSize(!imgWrapEl?.classList.contains('read-size')));
+
     let activeCaseId = '';
     let activeIdx = 0;
     let lastFocused: HTMLElement | null = null;
@@ -859,6 +885,9 @@ const galleryPayload = {
       const total = currentCase.media.length;
       activeIdx = ((activeIdx % total) + total) % total;
       const item = currentCase.media[activeIdx];
+      const isWorkbench = currentCase.id === 'nano-studio';
+      if (sizeBtn) sizeBtn.hidden = !isWorkbench;
+      setReadSize(isWorkbench);
 
       if (item.kind === 'image') {
         richWrapEl?.classList.add('hidden');
@@ -960,7 +989,7 @@ const galleryPayload = {
     stageEl?.addEventListener(
       'touchend',
       (e) => {
-        if (e.changedTouches.length !== 1) return;
+        if (e.changedTouches.length !== 1 || imgWrapEl?.classList.contains('read-size')) return;
         const deltaX = e.changedTouches[0].clientX - touchStartX;
         if (Math.abs(deltaX) > 48) {
           activeIdx += deltaX < 0 ? 1 : -1;

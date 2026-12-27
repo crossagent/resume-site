@@ -6,10 +6,10 @@
 
 - **中文版（默认）**：
   - `/`：AI 作品集总览，明确按两条主线展开——**Part 01 已在组织中使用**（配表 Agent、知识库与 Bug 自动归因 + 落地方法论与工具链原则）与 **Part 02 个人独立研究**（**CausalStage — AI 真人秀的 UGC 框架** & **Nano Studio — 操作 Agent 的通用工作流框架** + 实践成果入口）。
-  - `/nano-studio/`：Nano Studio（操作 Agent 的通用工作流框架）设计理念与核心生产机制。
+  - `/#nano-studio`：首页的 Nano Studio 区块包含三张概念图、两张可放大的脱敏工作台截图和需要密码的工作台入口。旧详情页地址跳转到该区块。
   - `/practice/`：三个真实实践时间线——影视镜头自检修正、数字人「头模空间对齐」136 编号锚点人机协同界面、CausalStage 在 UE 5 中的 5 轮实机迭代与前后对照。
 - **English Version**：
-  - `/en/`、`/en/nano-studio/`、`/en/practice/`：与中文版逐页镜像，顶部导航栏支持一键在当前页面无损切换 `EN` / `中文`，并自带 `canonical` 与 `hreflang` 标记。
+  - `/en/`、`/en/#nano-studio`、`/en/practice/`：与中文版逐页镜像，顶部导航栏支持一键在当前页面无损切换 `EN` / `中文`，并自带 `canonical` 与 `hreflang` 标记。
 
 两个部署目标（Cloudflare Pages 正式站 `/` 与 GitHub Pages 备用站 `/resume-site/`）使用同一源码、自动适配 `base`。
 

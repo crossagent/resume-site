@@ -13,7 +13,7 @@ const { lang = 'zh', embedded = false } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const media = (name: string) => base + '/nano-studio/' + name;
-const nanoHref = localizePath(base, lang, '/nano-studio/');
+const nanoHref = localizePath(base, lang, '/#nano-studio');
 const causalHref = localizePath(base, lang, '/causal-stage/');
 ---
 
@@ -78,7 +78,7 @@ const causalHref = localizePath(base, lang, '/causal-stage/');
         href={nanoHref}
         class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-alabaster hover:text-vermilion transition-colors"
       >
-        <span>{isEn ? 'Nano Studio Overview' : 'Nano Studio 专题介绍'}</span>
+        <span>{isEn ? 'Nano Studio Overview' : '了解 Nano Studio'}</span>
         <ArrowUpRight class="size-4 text-vermilion" />
       </a>
     </div>

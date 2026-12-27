@@ -11,7 +11,7 @@ const { lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const homeHref = localizePath(base, lang, '/');
-const nanoHref = localizePath(base, lang, '/nano-studio/');
+const nanoHref = localizePath(base, lang, '/#nano-studio');
 
 const showModules = isEn
   ? [
@@ -228,15 +228,15 @@ const showModules = isEn
       </h2>
       <p class="text-sm text-stone-muted mt-1.5 max-w-2xl leading-relaxed">
         {isEn
-          ? 'See how human experience workflows, automated validation gates, and auto progress reporting drive real production outputs.'
-          : '了解如何用人类经验工作流实现「AI 干、人类审、进度自动汇报」，并体验 UE 数字人实机对照。'}
+          ? 'See how Nano Studio tracks dependencies, task status, and review criteria for a short film.'
+          : '以短片制作为例，查看 Nano Studio 如何跟踪任务依赖、制作进度和验收标准。'}
       </p>
     </div>
     <a
       href={nanoHref}
       class="inline-flex items-center gap-2 rounded-full bg-alabaster text-void px-5 py-2.5 text-sm font-medium hover:bg-white transition-colors"
     >
-      <span>{isEn ? 'Explore Nano Studio' : '查看 Nano Studio 介绍页'}</span>
+      <span>{isEn ? 'Explore Nano Studio' : '了解 Nano Studio'}</span>
       <ArrowUpRight class="size-4" />
     </a>
   </div>

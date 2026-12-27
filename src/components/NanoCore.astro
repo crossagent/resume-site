@@ -2,10 +2,9 @@
 import { ArrowRight, Check, Circle, CircleDashed, CircleX, FileText, RotateCw } from '@lucide/astro';
 import type { Locale } from '../data/portfolio';
 
-interface Props { lang: Locale; embedded: boolean }
-const { lang, embedded } = Astro.props;
+interface Props { lang: Locale }
+const { lang } = Astro.props;
 const isEn = lang === 'en';
-const Heading = embedded ? 'h3' : 'h2';
 const example = isEn ? 'Example' : '示例';
 
 // The same illustrative short film as the public product page.
@@ -41,7 +40,7 @@ const workspaces = isEn ? [
 <div class="nano-core grid gap-9 lg:grid-cols-3 lg:gap-5">
   <section>
     <div>
-      <Heading>{isEn ? 'Progress at a glance' : '过程清晰，一目了然'}</Heading>
+      <h3>{isEn ? 'Progress at a glance' : '过程清晰，一目了然'}</h3>
       <p>{isEn
         ? 'Break a plan into checkpoints. See what’s passed and what’s still underway.'
         : '把计划拆成一个个检查点，随时查看哪些已通过，哪些还在进行。'}</p>
@@ -70,7 +69,7 @@ const workspaces = isEn ? [
 
   <section>
     <div>
-      <Heading>{isEn ? 'Quality under control' : '质量可控'}</Heading>
+      <h3>{isEn ? 'Quality under control' : '质量可控'}</h3>
       <p>{isEn
         ? 'Each submission gets an independent review. If it fails, AI revises and resubmits until it passes.'
         : '每次提交都按标准独立验收。未通过时，AI 会根据反馈继续迭代，直到达标。'}</p>
@@ -91,7 +90,7 @@ const workspaces = isEn ? [
 
   <section>
     <div>
-      <Heading>{isEn ? 'Parallel production' : '并行生产'}</Heading>
+      <h3>{isEn ? 'Parallel production' : '并行生产'}</h3>
       <p>{isEn
         ? 'Editing, voiceover and color grading run in parallel. Each has separate workspaces for production and review.'
         : '剪辑、配音、调色同时推进。每项工作都有独立的制作和验收空间。'}</p>
@@ -122,7 +121,7 @@ const workspaces = isEn ? [
 
 <style>
   section { display: grid; gap: 1.25rem; }
-  h2, h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+  h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
   p { margin-top: .5rem; font-size: .875rem; line-height: 1.65; color: var(--color-stone-muted); text-wrap: pretty; }
   figure { display: flex; flex-direction: column; padding: 1.25rem; font-size: .8125rem; }
   figcaption {
