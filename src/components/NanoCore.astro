@@ -32,9 +32,9 @@ const checkpoints = isEn ? [
       </svg>
       <svg class="loop-narrow" viewBox="0 0 320 338" aria-hidden="true">
         <defs><marker id="nano-arrow-narrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
-        <path d="M210 121L245 181" marker-end="url(#nano-arrow-narrow)" />
-        <path d="M177 256H143" marker-end="url(#nano-arrow-narrow)" />
-        <path d="M75 181L110 121" marker-end="url(#nano-arrow-narrow)" />
+        <path d="M110 121L75 181" marker-end="url(#nano-arrow-narrow)" />
+        <path d="M143 256H177" marker-end="url(#nano-arrow-narrow)" />
+        <path d="M245 181L210 121" marker-end="url(#nano-arrow-narrow)" />
       </svg>
       <ol class="agent-list">
         {agents.map((agent, i) => (
@@ -150,8 +150,8 @@ const checkpoints = isEn ? [
     .agent-list { position: absolute; inset: 0; display: block; padding: 0; }
     .agent-node { position: absolute; width: 45%; padding: .4rem; }
     .agent-0 { top: 0; left: 27.5%; }
-    .agent-1 { top: 56%; right: 0; }
-    .agent-2 { top: 56%; left: 0; }
+    .agent-1 { top: 56%; left: 0; }
+    .agent-2 { top: 56%; right: 0; }
     .agent-node h3 { font-size: clamp(12px, 3.65vw, 15px); }
     .agent-node p { font-size: 11px; }
     .agent-scope { font-size: 10px; }
