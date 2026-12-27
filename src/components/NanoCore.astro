@@ -1,168 +1,162 @@
 ---
-import { type Locale } from '../data/portfolio';
+import { ArrowRight, Check, Circle, CircleDashed, CircleX, FileText, RotateCw } from '@lucide/astro';
+import type { Locale } from '../data/portfolio';
 
-interface Props { lang?: Locale }
-const { lang = 'zh' } = Astro.props;
+interface Props { lang: Locale; embedded: boolean }
+const { lang, embedded } = Astro.props;
 const isEn = lang === 'en';
+const Heading = embedded ? 'h3' : 'h2';
+const example = isEn ? 'Example' : '示例';
 
-const agents = [
-  { name: 'Planner Agent', icon: '01', scope: isEn ? 'Unified planning MCP' : '统一规划 MCP', role: isEn ? 'Organize & report' : '组织与汇报' },
-  { name: 'Working Agent', icon: '02', scope: isEn ? 'Machine-specific MCP' : '机器定制 MCP', role: isEn ? 'Standardized, sustainable delivery' : '标准化的可持续交付' },
-  { name: 'Validation Agent', icon: '03', scope: isEn ? 'Machine-specific MCP' : '机器定制 MCP', role: isEn ? 'Process acceptance standards' : '工序验收标准' },
+// The same illustrative short film as the public product page.
+const states = {
+  passed: { label: isEn ? 'Passed' : '已通过', icon: Check },
+  active: { label: isEn ? 'In progress' : '进行中', icon: CircleDashed },
+  pending: { label: isEn ? 'Not started' : '未开始', icon: Circle },
+};
+const checkpoints = [
+  { name: isEn ? 'Voiceover script' : '旁白脚本', state: 'passed' },
+  { name: isEn ? 'Storyboard' : '分镜设计', state: 'passed' },
+  { name: isEn ? 'Video edit' : '画面剪辑', state: 'active' },
+  { name: isEn ? 'Final export' : '成片输出', state: 'pending' },
+] as const;
+const passed = checkpoints.filter(cp => cp.state === 'passed').length;
+const review = [
+  { icon: FileText, step: isEn ? 'Draft' : '制作', note: isEn ? 'Submit draft captions' : '提交首版字幕' },
+  { icon: CircleX, step: isEn ? 'Review' : '独立验收', note: isEn ? 'Failed · Captions lag' : '未通过 · 字幕滞后', tone: 'failed' },
+  { icon: RotateCw, step: isEn ? 'Revise' : '自迭代', note: isEn ? 'Retime and resubmit' : '对齐旁白，重新提交' },
+  { icon: Check, step: isEn ? 'Passed' : '通过', note: isEn ? 'Recheck · In sync' : '复验 · 音画同步', tone: 'passed' },
 ];
-
-// Redacted historical records from the Tripo digital-human project's stored validation snapshots.
-const checkpoints = isEn ? [
-  { title: 'Turnaround consistency', state: 'Published', tone: 'passed', task: 'Review hair and shaved turnarounds', check: 'Passed · front / side / back alignment' },
-  { title: 'Spatial alignment', state: 'Published', tone: 'passed', task: 'Align high-detail head to MetaHuman', check: 'Passed · 0.24–0.61 cm vertical residuals' },
-  { title: 'Face texture bake', state: 'Completed', tone: 'review', task: 'Bake face Base Color', check: 'Passed overall · projection coverage flagged' },
+const workspaces = isEn ? [
+  ['Video editing', 'Check transitions'],
+  ['Voiceover', 'Check pronunciation'],
+  ['Color grading', 'Compare tones'],
 ] : [
-  { title: '正侧背一致性', state: '已发布', tone: 'passed', task: '确认有发与光头三视图', check: '通过 · 正侧背叠图复核' },
-  { title: '空间对齐', state: '已发布', tone: 'passed', task: '高精度头模与 MetaHuman 对齐', check: '通过 · 垂直残差 0.24–0.61 cm' },
-  { title: '面部贴图烘焙', state: '已完成', tone: 'review', task: '烘焙面部 Base Color', check: '总体通过 · 投射命中率提示复核' },
+  ['画面剪辑', '检查转场'],
+  ['旁白配音', '核对读音'],
+  ['镜头调色', '比对色调'],
 ];
 ---
-<div class="nano-core space-y-6 sm:space-y-8">
-  <figure class="agent-figure" aria-label={isEn ? 'Planner dispatches to Working, Working sends deliverables to Validation, and Validation reports back to Planner.' : 'Planner 分派任务给 Working，Working 提交交付物给 Validation，Validation 回传结果给 Planner。'}>
-    <div class="agent-track">
-      <svg class="loop-wide" viewBox="0 0 720 260" aria-hidden="true">
-        <defs><marker id="nano-arrow-wide" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
-        <path d="M213 90H267" marker-end="url(#nano-arrow-wide)" /><path d="M453 90H507" marker-end="url(#nano-arrow-wide)" />
-        <path d="M600 183V202Q600 218 584 218H136Q120 218 120 202V183" marker-end="url(#nano-arrow-wide)" />
-      </svg>
-      <svg class="loop-narrow" viewBox="0 0 320 338" aria-hidden="true">
-        <defs><marker id="nano-arrow-narrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
-        <path d="M110 121L75 181" marker-end="url(#nano-arrow-narrow)" />
-        <path d="M143 256H177" marker-end="url(#nano-arrow-narrow)" />
-        <path d="M245 181L210 121" marker-end="url(#nano-arrow-narrow)" />
-      </svg>
-      <ol class="agent-list">
-        {agents.map((agent, i) => (
-          <li class:list={['agent-node', 'agent-' + i]}>
-            <span class="agent-index">{agent.icon}</span>
-            <h3>{agent.name}</h3>
-            <p>{agent.role}</p>
-            <span class="agent-scope">{agent.scope}</span>
+
+<div class="nano-core grid gap-9 lg:grid-cols-3 lg:gap-5">
+  <section>
+    <div>
+      <Heading>{isEn ? 'Progress at a glance' : '过程清晰，一目了然'}</Heading>
+      <p>{isEn
+        ? 'Break a plan into checkpoints. See what’s passed and what’s still underway.'
+        : '把计划拆成一个个检查点，随时查看哪些已通过，哪些还在进行。'}</p>
+    </div>
+    <figure class="studio-card rounded-2xl">
+      <figcaption>Plan · {isEn ? 'Spring short film' : '春日短片'} <span>{example}</span></figcaption>
+      <div class="flex justify-between items-center text-xs text-stone-muted mb-2">
+        <span>{isEn ? 'Checkpoints passed' : 'Checkpoint 已通过'}</span>
+        <span class="font-mono text-alabaster">{passed} / {checkpoints.length}</span>
+      </div>
+      <progress value={passed} max={checkpoints.length} aria-label={isEn ? 'Checkpoints passed' : '已通过的检查点'} />
+      <ol class="plan">
+        {checkpoints.map(cp => {
+          const { icon: Icon, label } = states[cp.state];
+          return (
+            <li>
+              <Icon aria-hidden="true" class:list={['size-4', cp.state]} />
+              {cp.name}
+              <span class:list={['ml-auto text-xs', cp.state]}>{label}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </figure>
+  </section>
+
+  <section>
+    <div>
+      <Heading>{isEn ? 'Quality under control' : '质量可控'}</Heading>
+      <p>{isEn
+        ? 'Each submission gets an independent review. If it fails, AI revises and resubmits until it passes.'
+        : '每次提交都按标准独立验收。未通过时，AI 会根据反馈继续迭代，直到达标。'}</p>
+    </div>
+    <figure class="studio-card rounded-2xl">
+      <figcaption>Checkpoint · {isEn ? 'Captions' : '字幕'} <span>{example}</span></figcaption>
+      <ol class="review">
+        {review.map(({ icon: Icon, step, note, tone }) => (
+          <li>
+            <Icon aria-hidden="true" class:list={['size-4 text-stone-muted', tone]} />
+            <span class={tone}>{step}</span>
+            <span class="text-stone-muted">{note}</span>
           </li>
         ))}
       </ol>
-      <span class="loop-label">{isEn ? 'RESULTS → PLANNER' : '验收结果回传 PLANNER'}</span>
-    </div>
-  </figure>
+    </figure>
+  </section>
 
-  <div class="agent-evidence-grid">
-    <div class="evidence-panel">
-      <p class="planner-kicker">WORKING / MCP</p>
-      <div class="tool-strip" aria-label={isEn ? 'Tool capability examples' : '工具能力示例'}>
-        <span><b>UE</b>Unreal Engine</span><span><b>Bl</b>Blender</span><span><b>✂</b>{isEn ? 'CapCut' : '剪映'}</span>
-      </div>
-      <p>{isEn ? 'Machine-specific MCP links production tools · capability examples' : '定制 MCP 连接本机工具 · 能力示例'}</p>
+  <section>
+    <div>
+      <Heading>{isEn ? 'Parallel production' : '并行生产'}</Heading>
+      <p>{isEn
+        ? 'Editing, voiceover and color grading run in parallel. Each has separate workspaces for production and review.'
+        : '剪辑、配音、调色同时推进。每项工作都有独立的制作和验收空间。'}</p>
     </div>
-    <div class="evidence-panel">
-      <p class="planner-kicker">VALIDATION / {isEn ? 'RECORD' : '真实记录'}</p>
-      <div class="validation-record">
-        <span>{isEn ? 'Matrix delta' : '矩阵差值'} <b>0.0</b> <i>✓</i></span>
-        <span>{isEn ? 'Texture' : '纹理规格'} <b>4096² RGB</b> <i>✓</i></span>
-        <span>{isEn ? 'Projection hit rate' : '投射命中率'} <b>91% / 99.9%</b> <i class="warning">!</i></span>
-      </div>
-      <p>{isEn ? 'Historical texture bake · failed gates return to Working for iteration.' : '历史面部贴图烘焙 · 未通过工序退回 Working 自迭代。'}</p>
-    </div>
-  </div>
-  <section class="studio-card planner-board rounded-2xl" aria-label={isEn ? 'Condensed historical Planner view' : 'Planner 历史记录精简视图'}>
-    <div class="planner-header">
-      <div>
-        <p class="planner-kicker">PLANNER / CHECKPOINTS</p>
-        <h3>{isEn ? 'Checkpoint view' : '以 Checkpoint 为核心的 Planner 视图'}</h3>
-        <p class="planner-goal">{isEn ? 'Goal · UE digital human' : 'Goal · UE 数字人生成'}</p>
-      </div>
-      <span class="sample-label">{isEn ? 'Historical records · condensed view' : '历史记录 · 精简视图（非实时）'}</span>
-    </div>
-    <div class="planner-checkpoints">
-      {checkpoints.map((cp, i) => (
-        <details class="checkpoint" open={i === 1}>
-          <summary>
-            <span class="checkpoint-index">CP 0{i + 1}</span>
-            <span class="checkpoint-title">{cp.title}</span>
-            <span class:list={['checkpoint-state', cp.tone]}><span class="state-dot"></span>{cp.state}</span>
-            <span class="checkpoint-chevron" aria-hidden="true">⌄</span>
-          </summary>
-          <div class="checkpoint-details">
-            <div><span>TASK</span><p>{cp.task}</p></div>
-            <div><span>VALIDATION</span><p>{cp.check}</p></div>
-          </div>
-        </details>
-      ))}
-    </div>
+    <figure class="studio-card rounded-2xl">
+      <figcaption>{isEn ? 'Parallel workspaces' : '并行工作区'} <span>{example}</span></figcaption>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Working<br />Workspace</th>
+            <th aria-label={isEn ? 'To' : '提交至'}></th>
+            <th scope="col">Validation<br />Workspace</th>
+          </tr>
+        </thead>
+        <tbody>
+          {workspaces.map(([work, validation]) => (
+            <tr>
+              <td>{work}</td>
+              <td><ArrowRight aria-hidden="true" class="size-4 mx-auto text-stone-muted" /></td>
+              <td>{validation}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
   </section>
 </div>
 
 <style>
-  .agent-figure { margin: 0; padding: .2rem 0 0; }
-  .agent-track { max-width: 720px; aspect-ratio: 720 / 260; margin: 0 auto; position: relative; }
-  .agent-list { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: 0; align-items: start; justify-items: center; }
-  .agent-node { width: 75%; aspect-ratio: 1; border: 1px solid #44413e; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .8rem; background: radial-gradient(ellipse at 50% 18%, #24211f, #111114 76%); }
-  .agent-0 { border-color: #a4694f; background: radial-gradient(ellipse at 50% 16%, #30231d, #151213 75%); }
-  .agent-index { color: #e99673; font: 11px/1.4 var(--font-mono); letter-spacing: .13em; margin-bottom: .4rem; }
-  .agent-node h3 { margin: 0; font-size: clamp(14px, 2.2vw, 19px); color: var(--color-alabaster); font-weight: 600; white-space: nowrap; letter-spacing: -.025em; }
-  .agent-node p { color: var(--color-alabaster); margin: .4rem 0; font-size: clamp(11px, 1.5vw, 14px); line-height: 1.4; text-wrap: balance; }
-  .agent-scope { color: var(--color-stone-muted); font-size: clamp(10px, 1.3vw, 12px); line-height: 1.35; }
-  .loop-wide,.loop-narrow { position: absolute; width: 100%; height: 100%; inset: 0; color: #bc856e; pointer-events: none; }
-  .loop-wide > path,.loop-narrow > path { fill: none; stroke: currentColor; stroke-width: 1.15; }
-  .loop-narrow { display: none; }
-  .loop-label { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--color-stone-muted); font: 10px/1.5 var(--font-mono); letter-spacing: .1em; }
-  .agent-evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-  .evidence-panel { border-top: 1px solid #393538; padding: .9rem .1rem 0; }
-  .evidence-panel > p:last-child { font-size: 11px; color: var(--color-stone-muted); margin-top: .65rem; }
-  .tool-strip { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .tool-strip span { display: flex; align-items: center; gap: .4rem; font-size: 12px; color: var(--color-alabaster); padding: .4rem .55rem; border: 1px solid #393538; border-radius: .4rem; background: #151519; }
-  .tool-strip b { color: #e8d5c4; font: 600 12px/1 var(--font-mono); }
-  .validation-record { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; }
-  .validation-record span { color: var(--color-stone-muted); font-size: 11px; white-space: nowrap; }
-  .validation-record b { color: var(--color-alabaster); font: 12px/1.4 var(--font-mono); margin-left: .2rem; }
-  .validation-record i { color: #99c3a7; font-style: normal; }
-  .validation-record i.warning { color: #e6a780; }
-  .planner-board { padding: clamp(1rem, 3vw, 1.7rem); }
-  .planner-header { display: flex; justify-content: space-between; align-items: flex-start; gap: .65rem; flex-wrap: wrap; padding-bottom: 1rem; }
-  .planner-kicker { font: 11px/1.5 var(--font-mono); color: #e99673; letter-spacing: .12em; margin-bottom: .35rem; }
-  .planner-header h3 { font-size: clamp(1.05rem, 2.6vw, 1.4rem); color: var(--color-alabaster); font-weight: 500; }
-  .planner-goal { color: var(--color-stone-muted); font-size: 13px; margin-top: .45rem; }
-  .sample-label { color: var(--color-stone-muted); border: 1px solid #3a3737; border-radius: 30px; padding: .3rem .6rem; font-size: 11px; white-space: nowrap; }
-  .planner-checkpoints { border: 1px solid #343135; border-radius: .65rem; overflow: clip; }
-  .checkpoint + .checkpoint { border-top: 1px solid #343135; }
-  .checkpoint summary { cursor: pointer; display: grid; grid-template-columns: 4rem 1fr auto 1rem; gap: .75rem; align-items: center; padding: .85rem 1rem; min-height: 48px; list-style: none; background: #151519; }
-  .checkpoint summary::-webkit-details-marker { display: none; }
-  .checkpoint summary:focus-visible { outline: 2px solid var(--color-vermilion); outline-offset: -2px; }
-  .checkpoint[open] summary { background: #1b1919; }
-  .checkpoint-index { font: 11px/1.4 var(--font-mono); color: #e99673; }
-  .checkpoint-title { color: var(--color-alabaster); font-size: 14px; font-weight: 500; }
-  .checkpoint-state { display: flex; gap: .45rem; align-items: center; white-space: nowrap; font-size: 12px; color: var(--color-stone-muted); }
-  .checkpoint-state.passed { color: #99c3a7; }
-  .checkpoint-state.review { color: #e6a780; }
-  .state-dot { height: 6px; width: 6px; border-radius: 50%; background: currentColor; }
-  .checkpoint-chevron { color: var(--color-stone-muted); transition: transform .15s; text-align: center; }
-  .checkpoint[open] .checkpoint-chevron { transform: rotate(180deg); }
-  .checkpoint-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: .75rem 1rem .95rem 5.75rem; background: #0d0d10; }
-  .checkpoint-details span { color: var(--color-stone-muted); font: 10px/1.4 var(--font-mono); letter-spacing: .1em; }
-  .checkpoint-details p { color: var(--color-alabaster); font-size: 13px; margin-top: .25rem; }
-  @media (max-width: 639px) {
-    .agent-evidence-grid { grid-template-columns: 1fr; }
-    .agent-track { width: min(100%, 340px); aspect-ratio: 320 / 338; margin-bottom: 1rem; }
-    .agent-list { position: absolute; inset: 0; display: block; padding: 0; }
-    .agent-node { position: absolute; width: 45%; padding: .4rem; }
-    .agent-0 { top: 0; left: 27.5%; }
-    .agent-1 { top: 56%; left: 0; }
-    .agent-2 { top: 56%; right: 0; }
-    .agent-node h3 { font-size: clamp(12px, 3.65vw, 15px); }
-    .agent-node p { font-size: 11px; }
-    .agent-scope { font-size: 10px; }
-    .agent-index { margin-bottom: .25rem; }
-    .loop-wide { display: none; }
-    .loop-narrow { display: block; }
-    .loop-label { bottom: -14px; font-size: 9px; }
-    .checkpoint summary { grid-template-columns: 2.65rem minmax(0, 1fr) auto .65rem; gap: .4rem; padding-inline: .65rem; }
-    .checkpoint-title { font-size: 13px; }
-    .checkpoint-state { font-size: 11px; gap: .3rem; }
-    .checkpoint-details { padding: .8rem .75rem; gap: .75rem; }
-    .checkpoint-details p { font-size: 12px; }
+  section { display: grid; gap: 1.25rem; }
+  h2, h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+  p { margin-top: .5rem; font-size: .875rem; line-height: 1.65; color: var(--color-stone-muted); text-wrap: pretty; }
+  figure { display: flex; flex-direction: column; padding: 1.25rem; font-size: .8125rem; }
+  figcaption {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    color: var(--color-warm-serif); font-weight: 500; font-size: .875rem;
+    padding-bottom: 1rem; border-bottom: 1px solid #ffffff17; margin-bottom: 1rem;
+  }
+  figcaption span { font: .6875rem/1.5 var(--font-mono); color: var(--color-stone-muted); }
+  .passed { color: #9bc9af; }
+  .active, .failed { color: #f29b78; }
+  .pending { color: var(--color-stone-muted); }
+  progress { appearance: none; width: 100%; height: 4px; border: none; border-radius: 2px; overflow: hidden; background: #343438; margin-bottom: .75rem; }
+  progress::-webkit-progress-bar { background: #343438; }
+  progress::-webkit-progress-value { background: #9bc9af; }
+  progress::-moz-progress-bar { background: #9bc9af; }
+  ol { display: grid; flex: 1; grid-auto-rows: 1fr; }
+  li { display: flex; align-items: center; gap: .625rem; min-height: 2.25rem; }
+  .review li { display: grid; grid-template-columns: 1rem 4.25rem 1fr; position: relative; min-height: 3.125rem; }
+  .review li + li::before { content: ''; position: absolute; left: .5rem; top: calc(-50% + .875rem); bottom: calc(50% + .875rem); width: 1px; background: #ffffff26; }
+  table { table-layout: fixed; text-align: center; border-collapse: separate; border-spacing: 0 .5rem; margin: -.5rem 0; flex: 1; }
+  th { font: .75rem/1.4 var(--font-mono); color: #f29b78; padding-bottom: .25rem; }
+  th:nth-child(2) { width: 12%; }
+  th:last-child { color: #9bc9af; }
+  td { height: 2.75rem; padding: .25rem; line-height: 1.35; }
+  td:first-child { border-radius: .5rem; background: #e85d2a10; }
+  td:last-child { border-radius: .5rem; background: #9bc9af10; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    section { grid-template-columns: 2fr 3fr; align-items: center; }
+  }
+  @media (min-width: 1024px) {
+    section { grid-template-rows: subgrid; grid-row: span 2; }
+  }
+  @media (max-width: 359px) {
+    figure { padding: 1rem .75rem; font-size: .75rem; }
+    .review li { grid-template-columns: 1rem 3.5rem 1fr; gap: .5rem; }
   }
 </style>
