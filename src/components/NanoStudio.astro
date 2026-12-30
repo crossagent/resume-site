@@ -21,11 +21,19 @@ const gallery = getNanoGallery(lang);
     </span>
   </div>
   <h2 id="nano-heading" class="text-3xl sm:text-5xl text-balance tracking-tight text-alabaster font-medium leading-[1.2] mt-3">
-    {isEn ? 'Keep AI delivering.' : '让 AI 持续交付。'}
+    {isEn ? 'Keep AI iterating reliably.' : '让 AI 稳定迭代。'}
   </h2>
-  <p class="mt-3 mb-9 sm:mb-12 text-sm sm:text-base text-stone-muted">
-    {isEn ? 'Follow every step from planning to final review.' : '从计划到验收，跟踪 AI 的每一步。'}
+  <p class="mt-3 text-sm sm:text-base text-stone-muted">
+    {isEn ? 'AI iterates against verifiable goals. Human judgment and engineering constraints keep that work on course.' : 'AI 围绕可量化、可验证的目标自主迭代，人的判断与工程规范保证迭代的方向和质量。'}
   </p>
+  <div class="mt-5 mb-9 sm:mb-12 grid gap-4 sm:grid-cols-2 sm:gap-8 text-sm leading-relaxed text-stone-muted">
+    <p><strong class="text-alabaster font-medium">{isEn ? 'Human judgment' : '人的判断'}</strong><br />
+      {isEn ? 'Decide whether the goal is worthwhile, whether the metrics reflect real value, and make the final call on qualities that cannot be measured.' : '判断目标是否值得实现、量化指标是否真正代表价值，并为审美、体验等无法充分量化的判断兜底。'}
+    </p>
+    <p><strong class="text-alabaster font-medium">{isEn ? 'Engineering guardrails' : '过程规范'}</strong><br />
+      {isEn ? 'Define architecture and workflow boundaries, and review both outcomes and the process, so AI does not sacrifice long-term engineering quality for a short-term pass.' : '明确架构与工作流程的边界，同时验收结果与执行过程，避免 AI 为了局部达标而牺牲长期工程质量。'}
+    </p>
+  </div>
   <NanoCore lang={lang} />
 
   <div class="mt-10 sm:mt-14 pt-8 hairline-t flex flex-wrap items-center justify-between gap-4">
